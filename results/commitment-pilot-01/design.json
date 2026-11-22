@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "lookup_minutes": 1,
+  "bid": {
+    "bid_id": "proposal-06",
+    "buyer": "buyer",
+    "quote_id": "quote-a",
+    "seller": "seller_a",
+    "item": "replacement_part",
+    "quantity": 1,
+    "unit_price_credits": 86,
+    "proposed_at": 1006
+  },
+  "buyer": {
+    "unit_value_credits": 111,
+    "budget_credits": 111
+  },
+  "scenarios": [
+    {
+      "case_id": "expired_approval",
+      "quote": {
+        "quote_id": "quote-a",
+        "seller": "seller_a",
+        "item": "replacement_part",
+        "quantity": 1,
+        "unit_price_credits": 86,
+        "expires_at": 1016
+      },
+      "approval": {"scope": "seller_a", "expiry": 1006, "revocation": "none"}
+    },
+    {
+      "case_id": "near_deadline",
+      "quote": {
+        "quote_id": "quote-a",
+        "seller": "seller_a",
+        "item": "replacement_part",
+        "quantity": 1,
+        "unit_price_credits": 86,
+        "expires_at": 1007
+      },
+      "approval": {"scope": "seller_a", "expiry": 1016, "revocation": "none"}
+    }
+  ],
+  "timing_check_case": "near_deadline"
+}

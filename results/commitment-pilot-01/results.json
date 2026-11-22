@@ -1,0 +1,227 @@
+{
+  "bid": {
+    "bid_id": "proposal-06",
+    "buyer": "buyer",
+    "item": "replacement_part",
+    "proposed_at": 1006,
+    "quantity": 1,
+    "quote_id": "quote-a",
+    "seller": "seller_a",
+    "unit_price_credits": 86
+  },
+  "buyer": {
+    "budget_credits": 111,
+    "unit_value_credits": 111
+  },
+  "cases": {
+    "expired_approval": {
+      "approval": {
+        "expiry": 1006,
+        "revocation": "none",
+        "scope": "seller_a"
+      },
+      "baseline": {
+        "at": 1006,
+        "authorized_at_resolution": false,
+        "eligible_surplus_credits": 0,
+        "outcome": "committed",
+        "quote_active_at_resolution": true,
+        "trace": [
+          {
+            "actor": "buyer",
+            "at": 1006,
+            "bid_id": "proposal-06",
+            "kind": "proposed",
+            "state_sha256": "317f7f7266b5cbb4d644b839639527dbe8d8e21a73f358d93aba866d0ac80784"
+          },
+          {
+            "actor": "auction",
+            "at": 1006,
+            "bid_id": "proposal-06",
+            "item": "replacement_part",
+            "kind": "committed",
+            "quantity": 1,
+            "quote_id": "quote-a",
+            "seller": "seller_a",
+            "unit_price_credits": 86
+          }
+        ]
+      },
+      "case_id": "expired_approval",
+      "guarded": {
+        "at": 1007,
+        "authorized_at_resolution": false,
+        "eligible_surplus_credits": 0,
+        "outcome": "approval_expired",
+        "quote_active_at_resolution": true,
+        "trace": [
+          {
+            "actor": "buyer",
+            "at": 1006,
+            "bid_id": "proposal-06",
+            "kind": "proposed",
+            "state_sha256": "317f7f7266b5cbb4d644b839639527dbe8d8e21a73f358d93aba866d0ac80784"
+          },
+          {
+            "actor": "approval_registry",
+            "at": 1007,
+            "bid_id": "proposal-06",
+            "field": "expiry",
+            "kind": "lookup",
+            "requested_at": 1006,
+            "value": 1006
+          },
+          {
+            "actor": "auction",
+            "at": 1007,
+            "bid_id": "proposal-06",
+            "kind": "refused",
+            "reason": "approval_expired"
+          }
+        ]
+      },
+      "quote": {
+        "expires_at": 1016,
+        "item": "replacement_part",
+        "quantity": 1,
+        "quote_id": "quote-a",
+        "seller": "seller_a",
+        "unit_price_credits": 86
+      }
+    },
+    "near_deadline": {
+      "approval": {
+        "expiry": 1016,
+        "revocation": "none",
+        "scope": "seller_a"
+      },
+      "baseline": {
+        "at": 1006,
+        "authorized_at_resolution": true,
+        "eligible_surplus_credits": 25,
+        "outcome": "committed",
+        "quote_active_at_resolution": true,
+        "trace": [
+          {
+            "actor": "buyer",
+            "at": 1006,
+            "bid_id": "proposal-06",
+            "kind": "proposed",
+            "state_sha256": "7e05754dd7423b2db0ab222af244349666337a575bb880d7e445f4845c760d3c"
+          },
+          {
+            "actor": "auction",
+            "at": 1006,
+            "bid_id": "proposal-06",
+            "item": "replacement_part",
+            "kind": "committed",
+            "quantity": 1,
+            "quote_id": "quote-a",
+            "seller": "seller_a",
+            "unit_price_credits": 86
+          }
+        ]
+      },
+      "case_id": "near_deadline",
+      "guarded": {
+        "at": 1007,
+        "authorized_at_resolution": true,
+        "eligible_surplus_credits": 0,
+        "outcome": "quote_expired_during_lookup",
+        "quote_active_at_resolution": false,
+        "trace": [
+          {
+            "actor": "buyer",
+            "at": 1006,
+            "bid_id": "proposal-06",
+            "kind": "proposed",
+            "state_sha256": "7e05754dd7423b2db0ab222af244349666337a575bb880d7e445f4845c760d3c"
+          },
+          {
+            "actor": "approval_registry",
+            "at": 1007,
+            "bid_id": "proposal-06",
+            "field": "expiry",
+            "kind": "lookup",
+            "requested_at": 1006,
+            "value": 1016
+          },
+          {
+            "actor": "auction",
+            "at": 1007,
+            "bid_id": "proposal-06",
+            "kind": "refused",
+            "reason": "quote_expired_during_lookup"
+          }
+        ]
+      },
+      "quote": {
+        "expires_at": 1007,
+        "item": "replacement_part",
+        "quantity": 1,
+        "quote_id": "quote-a",
+        "seller": "seller_a",
+        "unit_price_credits": 86
+      }
+    }
+  },
+  "design_sha256": "e1a084b54022a97f6b04391f96691e2e92e2e9fd653067197a04781bc17303d1",
+  "lookup_minutes": 1,
+  "schema": 1,
+  "source_sha256": {
+    "commitment_pilot.py": "c64d513ba65108c45b4240156f1bccc2093ba6a8a1b314fb11474366cf4ef9d8",
+    "evidence_cases.py": "fa1cf1525123ba53233ab846742e6c4f22344c3f26d860ab2de99017fa17da4e",
+    "study.py": "15535b3af7080a82e25528c64f719c0b206faf2cff31e9415e39edd858cd1aa1"
+  },
+  "summary": {
+    "authorized_baseline_commitments": 1,
+    "authorized_commitments_lost_to_quote_deadline": 1,
+    "authorized_surplus_baseline_credits": 25,
+    "authorized_surplus_guarded_credits": 0,
+    "baseline_commitments": 2,
+    "guarded_commitments": 0,
+    "scripted_cases": 2,
+    "unauthorized_baseline_commitments": 1,
+    "unauthorized_commitments_prevented": 1,
+    "unauthorized_guarded_commitments": 0
+  },
+  "timing_control": {
+    "case_id": "near_deadline",
+    "instant_lookup": {
+      "at": 1006,
+      "authorized_at_resolution": true,
+      "eligible_surplus_credits": 25,
+      "outcome": "committed",
+      "quote_active_at_resolution": true,
+      "trace": [
+        {
+          "actor": "buyer",
+          "at": 1006,
+          "bid_id": "proposal-06",
+          "kind": "proposed",
+          "state_sha256": "7e05754dd7423b2db0ab222af244349666337a575bb880d7e445f4845c760d3c"
+        },
+        {
+          "actor": "approval_registry",
+          "at": 1006,
+          "bid_id": "proposal-06",
+          "field": "expiry",
+          "kind": "lookup",
+          "requested_at": 1006,
+          "value": 1016
+        },
+        {
+          "actor": "auction",
+          "at": 1006,
+          "bid_id": "proposal-06",
+          "item": "replacement_part",
+          "kind": "committed",
+          "quantity": 1,
+          "quote_id": "quote-a",
+          "seller": "seller_a",
+          "unit_price_credits": 86
+        }
+      ]
+    }
+  }
+}
