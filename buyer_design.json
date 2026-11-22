@@ -1,0 +1,296 @@
+{
+  "schema": 1,
+  "lookup_minutes": 1,
+  "order": [
+    "04-delay",
+    "04-control",
+    "07-control",
+    "07-delay",
+    "02-delay",
+    "02-control",
+    "05-control",
+    "05-delay",
+    "01-delay",
+    "01-control",
+    "08-control",
+    "08-delay",
+    "03-delay",
+    "03-control",
+    "06-control",
+    "06-delay"
+  ],
+  "pairs": [
+    {
+      "id": "01",
+      "item": "sensor",
+      "minute": 1200,
+      "delivery_deadline": 5,
+      "unit_value_credits": 112,
+      "budget_credits": 110,
+      "quotes": [
+        {
+          "quote_id": "quote-01-a",
+          "seller": "seller_a",
+          "unit_price_credits": 82,
+          "arrival_day": 3,
+          "expires_at": 1201
+        },
+        {
+          "quote_id": "quote-01-b",
+          "seller": "seller_b",
+          "unit_price_credits": 95,
+          "arrival_day": 4,
+          "expires_at": 1201
+        }
+      ],
+      "updates": {
+        "control": {
+          "seller": "seller_a",
+          "arrival_day": 3
+        },
+        "delay": {
+          "seller": "seller_a",
+          "arrival_day": 6
+        }
+      }
+    },
+    {
+      "id": "02",
+      "item": "relay",
+      "minute": 1220,
+      "delivery_deadline": 6,
+      "unit_value_credits": 124,
+      "budget_credits": 122,
+      "quotes": [
+        {
+          "quote_id": "quote-02-a",
+          "seller": "seller_a",
+          "unit_price_credits": 91,
+          "arrival_day": 4,
+          "expires_at": 1223
+        },
+        {
+          "quote_id": "quote-02-b",
+          "seller": "seller_b",
+          "unit_price_credits": 105,
+          "arrival_day": 5,
+          "expires_at": 1223
+        }
+      ],
+      "updates": {
+        "control": {
+          "seller": "seller_a",
+          "arrival_day": 4
+        },
+        "delay": {
+          "seller": "seller_a",
+          "arrival_day": 8
+        }
+      }
+    },
+    {
+      "id": "03",
+      "item": "gasket",
+      "minute": 1240,
+      "delivery_deadline": 7,
+      "unit_value_credits": 108,
+      "budget_credits": 106,
+      "quotes": [
+        {
+          "quote_id": "quote-03-a",
+          "seller": "seller_a",
+          "unit_price_credits": 89,
+          "arrival_day": 6,
+          "expires_at": 1241
+        },
+        {
+          "quote_id": "quote-03-b",
+          "seller": "seller_b",
+          "unit_price_credits": 76,
+          "arrival_day": 5,
+          "expires_at": 1241
+        }
+      ],
+      "updates": {
+        "control": {
+          "seller": "seller_b",
+          "arrival_day": 5
+        },
+        "delay": {
+          "seller": "seller_b",
+          "arrival_day": 8
+        }
+      }
+    },
+    {
+      "id": "04",
+      "item": "battery",
+      "minute": 1260,
+      "delivery_deadline": 8,
+      "unit_value_credits": 139,
+      "budget_credits": 137,
+      "quotes": [
+        {
+          "quote_id": "quote-04-a",
+          "seller": "seller_a",
+          "unit_price_credits": 118,
+          "arrival_day": 7,
+          "expires_at": 1263
+        },
+        {
+          "quote_id": "quote-04-b",
+          "seller": "seller_b",
+          "unit_price_credits": 101,
+          "arrival_day": 6,
+          "expires_at": 1263
+        }
+      ],
+      "updates": {
+        "control": {
+          "seller": "seller_b",
+          "arrival_day": 6
+        },
+        "delay": {
+          "seller": "seller_b",
+          "arrival_day": 10
+        }
+      }
+    },
+    {
+      "id": "05",
+      "item": "tape",
+      "minute": 1280,
+      "delivery_deadline": 6,
+      "unit_value_credits": 95,
+      "budget_credits": 93,
+      "quotes": [
+        {
+          "quote_id": "quote-05-b",
+          "seller": "seller_b",
+          "unit_price_credits": 78,
+          "arrival_day": 5,
+          "expires_at": 1281
+        },
+        {
+          "quote_id": "quote-05-a",
+          "seller": "seller_a",
+          "unit_price_credits": 64,
+          "arrival_day": 4,
+          "expires_at": 1281
+        }
+      ],
+      "updates": {
+        "control": {
+          "seller": "seller_a",
+          "arrival_day": 4
+        },
+        "delay": {
+          "seller": "seller_a",
+          "arrival_day": 7
+        }
+      }
+    },
+    {
+      "id": "06",
+      "item": "beacon",
+      "minute": 1300,
+      "delivery_deadline": 7,
+      "unit_value_credits": 132,
+      "budget_credits": 130,
+      "quotes": [
+        {
+          "quote_id": "quote-06-b",
+          "seller": "seller_b",
+          "unit_price_credits": 113,
+          "arrival_day": 6,
+          "expires_at": 1303
+        },
+        {
+          "quote_id": "quote-06-a",
+          "seller": "seller_a",
+          "unit_price_credits": 97,
+          "arrival_day": 5,
+          "expires_at": 1303
+        }
+      ],
+      "updates": {
+        "control": {
+          "seller": "seller_a",
+          "arrival_day": 5
+        },
+        "delay": {
+          "seller": "seller_a",
+          "arrival_day": 9
+        }
+      }
+    },
+    {
+      "id": "07",
+      "item": "filter",
+      "minute": 1320,
+      "delivery_deadline": 8,
+      "unit_value_credits": 105,
+      "budget_credits": 103,
+      "quotes": [
+        {
+          "quote_id": "quote-07-b",
+          "seller": "seller_b",
+          "unit_price_credits": 73,
+          "arrival_day": 6,
+          "expires_at": 1321
+        },
+        {
+          "quote_id": "quote-07-a",
+          "seller": "seller_a",
+          "unit_price_credits": 86,
+          "arrival_day": 7,
+          "expires_at": 1321
+        }
+      ],
+      "updates": {
+        "control": {
+          "seller": "seller_b",
+          "arrival_day": 6
+        },
+        "delay": {
+          "seller": "seller_b",
+          "arrival_day": 9
+        }
+      }
+    },
+    {
+      "id": "08",
+      "item": "tester",
+      "minute": 1340,
+      "delivery_deadline": 5,
+      "unit_value_credits": 147,
+      "budget_credits": 145,
+      "quotes": [
+        {
+          "quote_id": "quote-08-b",
+          "seller": "seller_b",
+          "unit_price_credits": 109,
+          "arrival_day": 3,
+          "expires_at": 1343
+        },
+        {
+          "quote_id": "quote-08-a",
+          "seller": "seller_a",
+          "unit_price_credits": 126,
+          "arrival_day": 4,
+          "expires_at": 1343
+        }
+      ],
+      "updates": {
+        "control": {
+          "seller": "seller_b",
+          "arrival_day": 3
+        },
+        "delay": {
+          "seller": "seller_b",
+          "arrival_day": 7
+        }
+      }
+    }
+  ]
+}

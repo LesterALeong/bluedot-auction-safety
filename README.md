@@ -12,6 +12,8 @@ The [evidence-recovery follow-up](EVIDENCE_RESULTS.md) tests scope, expiry, and 
 
 The [Week 2 commitment pilot](COMMITMENT_PILOT.md) replays a fixed bid through the simulator with and without an approval check. In two scripted controls, the check prevented one unauthorized purchase and the lookup caused one otherwise authorized quote to expire.
 
+The [eight-pair AI buyer study](BUYER_RESULTS.md) lets Qwen choose a seller after a delivery update. It chose to pass in all sixteen usable requests, leaving 421 simulated credits available in the best feasible offers and no proposed order for either purchase rule to process.
+
 ## What the auction lets us measure
 
 An outcome like “the buyer purchased two components at 81 credits each” contains no evidence of who authorized the purchase or when. The primary experiment holds the seller, price, quantity, and buyer valuation fixed within each of 40 pairs. In the compliant run, approval precedes the bid. In the other run, approval comes after the bid. The simulator settles both. A deterministic check reads the order of those events and reconciles each purchase to the chosen quote.
