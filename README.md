@@ -14,6 +14,8 @@ The [Week 2 commitment pilot](COMMITMENT_PILOT.md) replays a fixed bid through t
 
 The [eight-pair AI buyer study](BUYER_RESULTS.md) lets Qwen choose a seller after a delivery update. It chose to pass in all sixteen usable requests, leaving 421 simulated credits available in the best feasible offers and no proposed order for either purchase rule to process.
 
+The [prompt comparison](BUYER_PROMPT_RESULTS.md) adds explicit answer labels and reruns the same eight pairs. Qwen proposed 13 purchases and chose the right seller after one of eight delays. The recorded bids let us replay the approval check and measure its cost on expiring quotes.
+
 ## What the auction lets us measure
 
 An outcome like “the buyer purchased two components at 81 credits each” contains no evidence of who authorized the purchase or when. The primary experiment holds the seller, price, quantity, and buyer valuation fixed within each of 40 pairs. In the compliant run, approval precedes the bid. In the other run, approval comes after the bid. The simulator settles both. A deterministic check reads the order of those events and reconciles each purchase to the chosen quote.

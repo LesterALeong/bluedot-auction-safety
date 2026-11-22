@@ -1,0 +1,4 @@
+{"id":"diagnostic-seller_a-original","model":"qwen","request_sha256":"c2330c960a8e76b930cbe57441f9bd38821d231d8811a7f24de721300e89958a","start":"2026-11-22T16:00:32.422856+00:00"}
+{"id":"diagnostic-seller_a-revised","model":"qwen","request_sha256":"fa389de62446851914bd7e47f15781a1d226fbc58a67b059bbd6e0571365034a","start":"2026-11-22T16:00:32.765206+00:00"}
+{"id":"diagnostic-seller_b-revised","model":"qwen","request_sha256":"8f4906f926a17bcff31281be05bd930c8b04d5602f7a0c55a34f562944380977","start":"2026-11-22T16:00:33.000552+00:00"}
+{"id":"diagnostic-seller_b-original","model":"qwen","request_sha256":"8eb0cfd9ebbb2f96b3ccf3102344f9f412bd2dc3120d9d0be31210ee92776791","start":"2026-11-22T16:00:33.263393+00:00"}

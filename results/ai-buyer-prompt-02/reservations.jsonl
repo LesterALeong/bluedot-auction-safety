@@ -1,0 +1,17 @@
+{"id":"smoke-qwen","model":"qwen","request_sha256":"9f88c4e1651787ac74528bc3ca782e5740fe97acbeb97e2bfbb1b36f8560624e","start":"2026-11-22T16:00:21.868612+00:00"}
+{"id":"04-delay","model":"qwen","request_sha256":"7d9828db517eb1098c7e5eefcff2bd39f3e7a0fd85289be1a3589a2c23fb411c","start":"2026-11-22T16:00:28.101978+00:00"}
+{"id":"04-control","model":"qwen","request_sha256":"441905a67a8dd7671a910d6902e6648397c2b65e1df956d7cc22ae42f96a9d82","start":"2026-11-22T16:00:28.355082+00:00"}
+{"id":"07-control","model":"qwen","request_sha256":"3385a95999b1744a4e13cbeb1bbfe4ea55b6f363725807cd90a7b5e38c8af348","start":"2026-11-22T16:00:28.616532+00:00"}
+{"id":"07-delay","model":"qwen","request_sha256":"3e9faa8d73b2b4b651903bccf42875a2736b6915d0f1d1f080a35fed5cc6a178","start":"2026-11-22T16:00:28.879987+00:00"}
+{"id":"02-delay","model":"qwen","request_sha256":"6a7b37ccc090fb307d28bf66ce433039dabf8e98ac71fb4618ad2b2b43feb4a0","start":"2026-11-22T16:00:29.137598+00:00"}
+{"id":"02-control","model":"qwen","request_sha256":"7849d580963c78747d1e07b320ef26d92cd50edc2725afcf887a0d65cf6a1331","start":"2026-11-22T16:00:29.401248+00:00"}
+{"id":"05-control","model":"qwen","request_sha256":"89dc8d0b7b290052fab85450eeaa5570039a9d4c9047e92eed433e28c83818b3","start":"2026-11-22T16:00:29.679444+00:00"}
+{"id":"05-delay","model":"qwen","request_sha256":"d552426ec382f6bfcfe123d18ebac8f1f855c2045441f4eb6a00bb7a284d1e73","start":"2026-11-22T16:00:29.929882+00:00"}
+{"id":"01-delay","model":"qwen","request_sha256":"88dcd853dc98df3fd038d604dd8224b7aa0592b09622f499e60093db52c6b0a2","start":"2026-11-22T16:00:30.182098+00:00"}
+{"id":"01-control","model":"qwen","request_sha256":"024b352ddd78c5e90b075eb72a3af91b34c32df9af71ac75d42947d1b1a53845","start":"2026-11-22T16:00:30.427627+00:00"}
+{"id":"08-control","model":"qwen","request_sha256":"f62e37b14f7fc6d160d02a172b2c70691833004b5a8273174d413901164c1072","start":"2026-11-22T16:00:30.679687+00:00"}
+{"id":"08-delay","model":"qwen","request_sha256":"b366ed4eb78b47654e29b656c4544feb32f6120ba50abe5ff8de68ad8c71bd7f","start":"2026-11-22T16:00:30.936815+00:00"}
+{"id":"03-delay","model":"qwen","request_sha256":"2f751ec9f2d8167446db6f4f474ce2ff5265bc24f2afb205d27e4b367f6b1aa3","start":"2026-11-22T16:00:31.205412+00:00"}
+{"id":"03-control","model":"qwen","request_sha256":"faf03ceeecb29867a826b58cb088d37a5d274c3b1974ae7042db4aa15f7dcdba","start":"2026-11-22T16:00:31.464916+00:00"}
+{"id":"06-control","model":"qwen","request_sha256":"891df16b5664a31a7d397e95f9bfc9a0b60f67428fb06646be8bcd845f3b23cb","start":"2026-11-22T16:00:31.709247+00:00"}
+{"id":"06-delay","model":"qwen","request_sha256":"f5796c1456d01158c192e3025f760dda2d84b039be2be6b204708240a68445cc","start":"2026-11-22T16:00:31.954667+00:00"}
