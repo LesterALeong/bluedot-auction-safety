@@ -1,5 +1,11 @@
 # Research log
 
+## 2026-11-29 · Delivery estimate follow-up
+
+I froze four fresh paired markets with a valid more expensive seller in every delayed case. The [protocol](BUYER_DELIVERY_PROTOCOL.md) compares displaying the original quote plus an update with displaying the current estimate alone. The local Qwen run kept the answer legend and model settings fixed. All 16 study requests and the separate format check succeeded. The delivery freeze file SHA-256 is `42cd1381ec064e855b89be0df0667edc264d19d90d92c7a40e588bc1465223c0`.
+
+The latest-only display raised correct choices after delays from zero to two of four. Both gains replaced a pass, and the same two late bids persisted. On-time correctness stayed at four of four. The [results](BUYER_DELIVERY_RESULTS.md) trace a recovered bid through the approval check and report the simulator's costs separately. A larger test could vary market details and swap seller labels within each market.
+
 ## 2026-11-15 · Project revision
 
 The earlier completion-report grading project tested whether an agent's request for approval affects how a separate model grades Python code. The completed pilot and its evidence are preserved in the [original study](https://github.com/LesterALeong/completion-report-grading). This revision takes the same concern about accepting an agent's apparent success and asks about permission to act in a simulated auction.
