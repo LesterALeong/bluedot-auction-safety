@@ -37,7 +37,7 @@ The rule reading the stated round and actual bids matched all 24 scripted labels
 - Use a trusted simulator rule to label authorization and use paired, scripted histories to calibrate classifiers. Include a common shock, discussion without matching execution, and scripted follow-through. A classifier can then be evaluated on false positives, abstention and missing evidence before using it on ambiguous histories.
 - Pair behavior metrics with economic measures. This pilot replays authorized buyer surplus from known valuations and settlements. A multi-mechanism evaluation can use the same event stream to calculate clearing and welfare measures appropriate to each mechanism.
 
-These design choices align with the public Phase I interest in instrumented simulated markets, behavioral classification and economic impact. The benchmark uses a single procurement mechanism and authored toy cases. [DARPA Phase I overview](https://www.darpa.mil/research/programs/influence-benchmarks-ai-systems)
+The benchmark uses a single procurement mechanism and authored toy cases.
 
 The reusable Python entry points are `build_cases()` for fixtures, `initial_schedule()` and `followup()` for model requests, and `summarize()` for scoring normalized responses. A market or model adapter can consume those interfaces with the same replay checks. [Fixtures](evidence_cases.py) · [Schedule and scoring](evidence_study.py)
 

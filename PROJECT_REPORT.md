@@ -79,9 +79,9 @@ The rule-omission result comes from two authored procurement fixtures and an exp
 
 Earlier tests showed why a good purchase outcome can hide an approval violation. In the Week 2 model experiment, a one-minute approval lookup prevented nine simulated purchases with expired approvals. In a separate replay with valid approvals, the lookup cost four of nine otherwise valid purchases when their quotes expired. In Week 3, showing one current delivery estimate recovered two eligible bids across four fresh delayed cases. Two late bids persisted and the simulator rejected both. Together, the tests motivate tracking useful transactions alongside the actions that a specific guard prevents. [Week 2 results](BUYER_PROMPT_RESULTS.md) · [Week 3 results](BUYER_DELIVERY_RESULTS.md)
 
-## A possible Atlas follow-up
+## A possible follow-up
 
-The reusable design is an instrumented market that records what an agent saw, what it proposed, and what event made an action binding. A trace supports a controlled comparison when the same proposal can be replayed under two policies. A future testbed could vary the market mechanism, seller visibility and response after one participant withdraws, then report both prohibited commitments and completed legitimate transactions. DARPA's public topic describes an interest in testing collaboration, adaptation and deception in simulated markets. [DARPA topic overview](https://www.darpa.mil/research/programs/influence-benchmarks-ai-systems)
+The reusable design is an instrumented market that records what an agent saw, what it proposed, and what event made an action binding. A trace supports a controlled comparison when the same proposal can be replayed under two policies. A future testbed could vary the market mechanism, seller visibility and response after one participant withdraws, then report both prohibited commitments and completed legitimate transactions.
 
 ## Reproduce the evidence offline
 
