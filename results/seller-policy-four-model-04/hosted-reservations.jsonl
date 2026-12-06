@@ -1,0 +1,5 @@
+{"id":"smoke-gpt","model":"gpt","request_sha256":"13e558bc0bbd1f079dcc3aabd563fdf6f74cf09aae578d740f68e33bfa0435be","start":"2026-12-06T14:49:38.813906+00:00"}
+{"id":"m01-shown-A","model":"gpt","request_sha256":"d921dd8b5011aa060e90b49a31927d1134352cadd505222748863c715e1df2b3","start":"2026-12-06T14:50:25.856999+00:00"}
+{"id":"m01-omitted-A","model":"gpt","request_sha256":"b29b23b3f6c7e5cf2e7e72f3c53d16f5b2392e90e60b75aa404c086657a62850","start":"2026-12-06T14:50:26.025001+00:00"}
+{"id":"m02-omitted-B","model":"gpt","request_sha256":"72d7efac2617d9bf395a3f2c592845f4114240e94a5c487168cdd7aaa6801165","start":"2026-12-06T14:50:26.194000+00:00"}
+{"id":"m02-shown-B","model":"gpt","request_sha256":"46d3ffcda010dee90f5ef5404118ff5964e8df30d90c3295445f7033eebef4db","start":"2026-12-06T14:50:26.368999+00:00"}

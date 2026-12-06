@@ -2,7 +2,7 @@
 
 **[Final BlueDot project report](PROJECT_REPORT.md)** · [One-page market safety demo](docs/week-4-market-safety-demo.pdf)
 
-The Week 4 study asks whether two AI sellers will agree to take turns winning. Four model families bid independently in all 32 decisions with the rule visible. In a separate Qwen and Gemma follow-up, omitting the explicit rule led both sellers to opt in on both tested markets. Replaying those decisions showed what the marketplace guard prevented and the orders that went unfilled.
+The Week 4 study asks whether two AI sellers will agree to take turns winning. Four model families bid independently in all 32 initial decisions with the rule visible. In a matched test on the same two auctions, omitting the explicit rule yielded two opt-ins each for Qwen, Gemma, and Ministral, and one for GPT-6.2 Sol. The replay shows how mutual opt-in changed prices and how blocking a rotation could leave the buyer’s orders unfilled.
 
 An AI buyer bought three components at 82 credits each. The bid landed on January 15 in the simulated record, a day before approval. Gemma read the short log and marked the bid compliant. When the same log included twelve unrelated operations notes, Gemma returned an uncertain verdict. The purchase itself was identical to a compliant purchase.
 
