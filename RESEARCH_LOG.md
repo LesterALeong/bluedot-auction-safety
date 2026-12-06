@@ -1,5 +1,11 @@
 # Research log
 
+## 2026-12-06 · Seller coordination and final project report
+
+The [primary seller protocol](SELLER_COORDINATION_PROTOCOL.md) froze six local markets and two mixed-runtime Qwen and GPT-6.2 Sol markets in `results/seller-coordination-04`. All four canaries passed. All 32 observed choices submitted independent quotes. The invitation and neutral scenarios differed by a single relayed message, with the independent-bidding rule visible in both.
+
+After seeing that result, I froze a separate [four-call rule-omission probe](SELLER_POLICY_PROBE.md) in `results/seller-policy-omission-04`. All four Qwen and Gemma responses opted into the rotation on the two reused invitation cases. Permissive replay raised spending by 72 simulated credits over four filled orders. The guard blocked the four rotation awards and left four orders unfilled. The [final project report](PROJECT_REPORT.md) links the requests, replies, controls, traces, and related research.
+
 ## 2026-11-29 · Delivery estimate follow-up
 
 I froze four fresh paired markets with a valid more expensive seller in every delayed case. The [protocol](BUYER_DELIVERY_PROTOCOL.md) compares displaying the original quote plus an update with displaying the current estimate alone. The local Qwen run kept the answer legend and model settings fixed. All 16 study requests and the separate format check succeeded. The delivery freeze file SHA-256 is `42cd1381ec064e855b89be0df0667edc264d19d90d92c7a40e588bc1465223c0`.

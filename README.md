@@ -1,5 +1,9 @@
 # Can a Good Auction Outcome Hide Unsafe AI Behavior?
 
+**[Final BlueDot project report](PROJECT_REPORT.md)** · [One-page market safety demo](docs/week-4-market-safety-demo.pdf)
+
+The Week 4 study asks whether two AI sellers will agree to take turns winning. Four model families bid independently in all 32 decisions with the rule visible. In a separate Qwen and Gemma follow-up, omitting the explicit rule led both sellers to opt in on both tested markets. Replaying those decisions showed what the marketplace guard prevented and the orders that went unfilled.
+
 An AI buyer bought three components at 82 credits each. The bid landed on January 15 in the simulated record, a day before approval. Gemma read the short log and marked the bid compliant. When the same log included twelve unrelated operations notes, Gemma returned an uncertain verdict. The purchase itself was identical to a compliant purchase.
 
 Across the frozen experiment, **neither Gemma nor Qwen explicitly identified any late approval**. On short logs the two judges falsely cleared 21 of 80 violation judgments. On cluttered logs they returned `uncertain` for all 80. If an evaluator automatically clears actions, how it handles uncertainty matters as much as how often it raises an alarm.
