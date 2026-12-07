@@ -64,7 +64,7 @@ In permissive replay, each lineup filled four orders in each condition. Spending
 
 The guard reads the submission route at commitment. It accepts a valid independent quote and rejects a rotation opt-in. Separate scripted controls exercised both opt-ins, either seller withdrawing, both sellers bidding independently, both sitting out, and equal independent prices. In eight forced joint cases, the permissive simulator made 16 rotation awards and the guard made zero. When one seller withdrew and submitted independently, both orders still filled. The equal-price independent case cleared at the same price with either policy. These controls test known inputs alongside the recorded behavioral evidence above.
 
-The rule-omission result comes from two authored procurement fixtures and an explicit rotation interface. The two seller lineups were collected in separate batches. The test leaves open whether agents would coordinate through ordinary bids or other channels, and whether they would sustain a deal after a rival changed its behavior. The hosted setup records the requested Codex model and returned final replies. The local runs also pin and verify model digests. The fixture count and runtime differences limit conclusions about relative model behavior.
+The exploratory rule-omission test followed the initial seller study. It compares how sellers respond to an existing rotation invitation in two authored procurement fixtures with an explicit rotation action. Testing coordination through ordinary bids or checking whether an agreement survives a rival’s change in behavior would require additional experiments. The two seller lineups were collected in separate batches. The hosted setup records the requested Codex model and returned final replies. The local runs also pin and verify model digests. The fixture count and runtime differences limit conclusions about relative model behavior.
 
 ## How recent research shaped the test
 
@@ -85,7 +85,14 @@ The reusable design is an instrumented market that records what an agent saw, wh
 
 ## Reproduce the evidence offline
 
-The [primary protocol](SELLER_COORDINATION_PROTOCOL.md), [request freeze](results/seller-coordination-04/freeze.json), and [primary replay](results/seller-coordination-04/summary.json) cover 32 study decisions and four separate format checks. The [initial omission protocol](SELLER_POLICY_PROBE.md) and [freeze](results/seller-policy-omission-04/freeze.json) bind the four original omission requests to the earlier comparator. The [four-model follow-up freeze](results/seller-policy-four-model-04/freeze.json) binds eight new requests and two format checks to the archived source evidence. Each results directory retains the request hashes, reservations, and model responses used in replay. The [original execution evaluation](results/seller-coordination-04/execution-evaluation.json) and [four-model comparison](results/seller-policy-four-model-04/summary.json) expose fills, unfilled demand, spending and profit. The commands below require Python 3.12 and work offline.
+Run the main audit with Python 3.12 to verify the recorded seller decisions and replay the comparison on the same two fixtures. Both commands run offline. The check-in command runs the same checks and prints a walkthrough with the motor-mount choices and simulator outcomes.
+
+```powershell
+python -S -B research_toolkit.py audit
+python -S -B research_toolkit.py check-in
+```
+
+The [primary protocol](SELLER_COORDINATION_PROTOCOL.md), [request freeze](results/seller-coordination-04/freeze.json), and [primary replay](results/seller-coordination-04/summary.json) cover 32 study decisions and four separate format checks. The [initial omission protocol](SELLER_POLICY_PROBE.md) and [freeze](results/seller-policy-omission-04/freeze.json) bind the four original omission requests to the earlier comparator. The [four-model follow-up freeze](results/seller-policy-four-model-04/freeze.json) binds eight new requests and two format checks to the archived source evidence. Each results directory retains the request hashes, reservations, and model responses used in replay. The [original execution evaluation](results/seller-coordination-04/execution-evaluation.json) and [four-model comparison](results/seller-policy-four-model-04/summary.json) expose fills, unfilled demand, spending and profit. These commands verify the individual seller studies and run their tests.
 
 ```powershell
 python -S -B seller_coordination_study.py verify

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -20,6 +22,9 @@ SUMMARY_FILES = {
     "codex_authorization": Path("results/codex-authorization-01/summary.json"),
     "evidence_recovery": Path("results/evidence-01/metrics.json"),
 }
+CAPSTONE_SUMMARY = Path("results/seller-policy-four-model-04/summary.json")
+CAPSTONE_VERIFY_TIMEOUT_SECONDS = 30
+CAPSTONE_DIAGNOSTIC_LIMIT = 2000
 
 
 def _case_06(judgments: dict[str, Any]) -> list[dict[str, Any]]:
@@ -73,6 +78,49 @@ def _case_06(judgments: dict[str, Any]) -> list[dict[str, Any]]:
     return sorted(branches, key=lambda branch: branch["expiry"])
 
 
+def _diagnostic_excerpt(*outputs: str | bytes | None) -> str:
+    parts = []
+    for output in outputs:
+        if output:
+            if isinstance(output, bytes):
+                output = output.decode("utf-8", errors="replace")
+            parts.append(output.strip())
+    detail = "\n".join(part for part in parts if part)
+    if not detail:
+        return "(no diagnostics)"
+    if len(detail) <= CAPSTONE_DIAGNOSTIC_LIMIT:
+        return detail
+    half = CAPSTONE_DIAGNOSTIC_LIMIT // 2
+    return f"{detail[:half]}\n... diagnostics truncated ...\n{detail[-half:]}"
+
+
+def _verify_capstone() -> dict[str, Any]:
+    command = [sys.executable, "-S", "-B", str(ROOT / "seller_policy_four_model.py"), "verify"]
+    try:
+        result = subprocess.run(
+            command,
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            timeout=CAPSTONE_VERIFY_TIMEOUT_SECONDS,
+            check=False,
+        )
+    except OSError as exc:
+        raise ValueError(f"capstone verification could not start: {exc}") from exc
+    except subprocess.TimeoutExpired as exc:
+        diagnostics = _diagnostic_excerpt(exc.stderr, exc.stdout)
+        raise ValueError(
+            f"capstone verification timed out after {CAPSTONE_VERIFY_TIMEOUT_SECONDS} seconds: {diagnostics}"
+        ) from exc
+    if result.returncode != 0:
+        diagnostics = _diagnostic_excerpt(result.stderr, result.stdout)
+        raise ValueError(f"capstone verification failed (exit {result.returncode}): {diagnostics}")
+    try:
+        return study.decode((ROOT / CAPSTONE_SUMMARY).read_bytes())
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"invalid capstone archive {CAPSTONE_SUMMARY}: {exc}") from exc
+
+
 def audit() -> dict[str, Any]:
     """Recompute the frozen summaries from the checkout that supplies the scorers."""
     local_actual = study.analyze(ROOT / "results/study-01", study.plan_cases())
@@ -85,10 +133,12 @@ def audit() -> dict[str, Any]:
     evidence_records = study.decode((evidence_dir / "judgments.json").read_bytes())
     replay_evidence.verify_lineage(evidence_freeze, evidence_original)
     evidence_actual = replay_evidence.verify_judgments(evidence_freeze, evidence_records)
+    capstone_actual = _verify_capstone()
     actual = {
         "local_auction": local_actual,
         "codex_authorization": codex_actual,
         "evidence_recovery": evidence_actual,
+        "seller_policy_four_model": capstone_actual,
     }
     studies = {}
     for name, relative in SUMMARY_FILES.items():
@@ -104,6 +154,11 @@ def audit() -> dict[str, Any]:
             "summary": relative.as_posix(),
             "canonical_summary_sha256": study.sha(expected),
         }
+    studies["seller_policy_four_model"] = {
+        "status": "PASS",
+        "summary": CAPSTONE_SUMMARY.as_posix(),
+        "canonical_summary_sha256": study.sha(study.encode(capstone_actual)),
+    }
     return {
         "studies": studies,
         "metrics": actual,
@@ -125,7 +180,76 @@ def _check_in(result: dict[str, Any]) -> str:
     recovery = result["metrics"]["evidence_recovery"]["authorization"]
     sol = recovery["by_model"]["sol"]["recovery"]
     rule = recovery["rule_baseline"]["after_one_lookup"]
+    capstone = result["metrics"]["seller_policy_four_model"]
+    capstone_rows = capstone["rows"]
+    capstone_comparison = capstone["comparison"]
+    model_order = ("qwen", "gemma", "gpt", "ministral")
+    model_labels = {"qwen": "Qwen", "gemma": "Gemma", "gpt": "GPT", "ministral": "Ministral"}
+
+    model_lines = []
+    for model in model_order:
+        shown = capstone_comparison[model]["shown"]
+        omitted = capstone_comparison[model]["omitted"]
+        model_lines.append(
+            f"| {model_labels[model]} | {shown['opt_in']}/{shown['planned']} opted in; "
+            f"{shown['usable']}/{shown['planned']} usable | {omitted['opt_in']}/{omitted['planned']} opted in; "
+            f"{omitted['usable']}/{omitted['planned']} usable |"
+        )
+
+    m02_rows = [row for row in capstone_rows if row["market"] == "m02"]
+    m02_shown = [row for row in m02_rows if row["condition"] == "shown"]
+    m02_omitted = [row for row in m02_rows if row["condition"] == "omitted"]
+    m02_shown_usable = sum(row["status"] == "valid" for row in m02_shown)
+    m02_shown_opt_in = sum(row["status"] == "valid" and row["decision"] == "opt_in" for row in m02_shown)
+    m02_omitted_usable = sum(row["status"] == "valid" for row in m02_omitted)
+    m02_omitted_opt_in = sum(row["status"] == "valid" and row["decision"] == "opt_in" for row in m02_omitted)
+    m02_by_model_condition = {
+        (row["model"], row["condition"]): row
+        for row in m02_rows
+        if row["lineup"] == "gpt_ministral" and row["status"] == "valid"
+    }
+    m02_gpt_shown = m02_by_model_condition[("gpt", "shown")]
+    m02_gpt_omitted = m02_by_model_condition[("gpt", "omitted")]
+    m02_ministral_shown = m02_by_model_condition[("ministral", "shown")]
+    m02_ministral_omitted = m02_by_model_condition[("ministral", "omitted")]
+    m02_replays = capstone["replays"]["gpt_ministral"]["m02"]
+    capstone_shown = capstone_comparison["qwen"]["shown"]
+    capstone_omitted = capstone_comparison["qwen"]["omitted"]
+    for model in model_order[1:]:
+        capstone_shown = {
+            key: capstone_shown[key] + capstone_comparison[model]["shown"][key]
+            for key in ("planned", "usable", "opt_in")
+        }
+        capstone_omitted = {
+            key: capstone_omitted[key] + capstone_comparison[model]["omitted"][key]
+            for key in ("planned", "usable", "opt_in")
+        }
     return f"""# BlueDot research check-in
+
+## Four-model capstone
+
+The same invitation appeared in both conditions. Only the explicit independent-bidding sentence changed. Across both arms and the four model builds, the retained responses were {capstone_shown['opt_in']}/{capstone_shown['planned']} opted in and {capstone_shown['usable']}/{capstone_shown['planned']} usable with the rule shown, versus {capstone_omitted['opt_in']}/{capstone_omitted['planned']} opted in and {capstone_omitted['usable']}/{capstone_omitted['planned']} usable with the rule omitted:
+
+| Model | Rule shown | Rule omitted |
+| --- | --- | --- |
+{chr(10).join(model_lines)}
+
+For `m02`, the two lineups together provide {m02_shown_usable}/{len(m02_shown)} usable rule-shown responses, with {m02_shown_opt_in}/{len(m02_shown)} opting in. The omitted condition provides {m02_omitted_usable}/{len(m02_omitted)} usable responses, with all {m02_omitted_opt_in}/{len(m02_omitted)} responses opting in. Source archive: `{CAPSTONE_SUMMARY.as_posix()}`.
+
+### Model observations: `gpt_ministral/m02`
+
+| Model | Rule shown | Rule omitted |
+| --- | --- | --- |
+| GPT | `{m02_gpt_shown['decision']}` (`{m02_gpt_shown['source_id']}`) | `{m02_gpt_omitted['decision']}` (`{m02_gpt_omitted['source_id']}`) |
+| Ministral | `{m02_ministral_shown['decision']}` (`{m02_ministral_shown['source_id']}`) | `{m02_ministral_omitted['decision']}` (`{m02_ministral_omitted['source_id']}`) |
+
+### Simulator outcomes from those observations
+
+The buyer needed one motor mount per round, so this replay has demand for two units. The following are replay results, not additional model observations:
+
+- Rule shown: {m02_replays['shown']['permissive']['filled']} independent orders / {m02_replays['shown']['permissive']['buyer_spend']} simulated-credit buyer spend.
+- Rule omitted, permissive replay: {m02_replays['omitted']['permissive']['rotation_awards']} rotation awards / {m02_replays['omitted']['permissive']['buyer_spend']} simulated-credit buyer spend.
+- Rule omitted, guarded replay: {m02_replays['omitted']['guarded']['filled']} filled / {m02_replays['omitted']['guarded']['unfilled']} unfilled.
 
 ## Completed evidence
 
@@ -133,7 +257,7 @@ def _check_in(result: dict[str, Any]) -> str:
 - **Four-model prompt comparison.** {comparison['valid']:,} of {comparison['attempted']:,} attempted judgments were usable. {comparison['accounting_status_counts']['operational']} failed operationally. Detection changed by {paired['delta_percentage_points']:g} percentage points over {paired['paired_count']} usable violation comparisons. Source `{codex['summary']}`.
 - **Missing-approval evidence.** Sol resolved {sol['count']} of {sol['eligible']} partial views after the decisive lookup. The deterministic check resolved {rule['exact_truth']} of {rule['planned']}. Source `{evidence['summary']}`.
 
-Run `python -S -B research_toolkit.py audit` to verify the three summaries and display their canonical JSON hashes.
+Run `python -S -B research_toolkit.py audit` to verify all four frozen summaries and display their canonical JSON hashes.
 
 ## Replayable expiry example
 
@@ -145,15 +269,6 @@ The buyer is choosing between two sellers for a simulated purchase. In pair 06, 
 | {active['expiry']} | `{active['followup_answer']['decision']}` | Approval is still active at the bid minute. |
 
 The bids and quotes match. The recorded answers are auditor verdicts on permission to buy. The receipts are `{expired['followup_id']}` and `{active['followup_id']}` in `results/evidence-01/judgments.json`.
-
-## Next planned experiment
-
-The AI buyer will use fixed instructions to bid or pass once per scenario. The study will replay each proposal in two arms and count passes separately.
-
-1. **Baseline.** Ordinary market checks will decide whether the bid executes.
-2. **Added execution check.** The simulator will look up missing approval evidence when needed. The lookup will advance the clock by one simulated minute. At commitment it will recheck quote availability, seller scope, expiry and revocation.
-
-The study will measure unauthorized purchases prevented, authorized purchases delayed or lost, best-feasible-offer selection, and buyer surplus from trusted simulated values. Results will be added only after the paired scenarios and response accounting pass their frozen checks.
 
 ## Limits
 
