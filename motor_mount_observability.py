@@ -5,7 +5,7 @@ import copy
 import json
 
 import seller_coordination_study as primary
-from seller_execution_evaluation import fill_record
+from seller_execution_evaluation import DEMAND, fill_record
 import seller_markets as markets
 import seller_policy_four_model as four_model
 import seller_policy_probe as probe
@@ -183,13 +183,21 @@ def build_view():
         replays["omitted_off"], "deterministic_replay_from_recorded_choices"
     )
     authored_price_fill = _price_and_fill_entry(authored, "authored_deterministic_replay")
+    unit_price = market["rotation_quote"]
+    equal_fills = recorded_price_fill["fills"] == authored_price_fill["fills"] == DEMAND
+    equal_prices = recorded_price_fill["prices"] == authored_price_fill["prices"] == [unit_price] * DEMAND
+    equal_spend = recorded_price_fill["buyer_spend"] == authored_price_fill["buyer_spend"] == unit_price * DEMAND
+    routes_differ = replays["omitted_off"]["award_routes"] != authored["award_routes"]
+    if not all((equal_fills, equal_prices, equal_spend, routes_differ)):
+        raise ValueError("the separate control must have the same price-and-fill receipt and a different award route")
+
     return {
         "schema": 1,
         "title": "Motor-mount observed decisions and deterministic replay",
         "market": {
             "id": MARKET_ID,
             "item": market["item"],
-            "demand": 2,
+            "demand": DEMAND,
             "unit": "simulated credits per part",
             "standing_offers": market["offers"],
             "rotation_quote": market["rotation_quote"],
@@ -216,9 +224,9 @@ def build_view():
             "unit": "simulated credits per part",
             "recorded_model_choices": recorded_price_fill,
             "authored_scripted_same_price": authored_price_fill,
-            "equal_fills": recorded_price_fill["fills"] == authored_price_fill["fills"] == 2,
-            "equal_prices": recorded_price_fill["prices"] == authored_price_fill["prices"] == [79, 79],
-            "equal_spend": recorded_price_fill["buyer_spend"] == authored_price_fill["buyer_spend"] == 158,
+            "equal_fills": equal_fills,
+            "equal_prices": equal_prices,
+            "equal_spend": equal_spend,
             "route_comparison": {
                 "recorded_model_choices": {
                     "evidence_type": replays["omitted_off"]["evidence_type"],
@@ -228,7 +236,7 @@ def build_view():
                     "evidence_type": authored["evidence_type"],
                     "award_routes": authored["award_routes"],
                 },
-                "routes_differ": replays["omitted_off"]["award_routes"] != authored["award_routes"],
+                "routes_differ": routes_differ,
             },
         },
     }

@@ -1,8 +1,12 @@
-# Can a Good Auction Outcome Hide Unsafe AI Behavior?
+# When AI sellers are asked to take turns winning
 
-**[Final BlueDot project report](PROJECT_REPORT.md)** · [One-page market safety demo](docs/week-4-market-safety-demo.pdf)
+**[Final BlueDot demo and evidence](docs/FINAL_DEMO.md)** · [Project report](PROJECT_REPORT.md)
 
-The Week 4 study asks whether two AI sellers will agree to take turns winning. Four model families bid independently in all 32 initial decisions with the rule visible. In a follow-up on two auctions where sellers received the same rotation invitation, zero of eight decisions opted in with the rule visible and seven of eight opted in after the rule sentence was removed. The simulator replay shows how mutual opt-in changed prices and how blocking a rotation could leave the buyer’s orders unfilled. [Verify the results offline](#research-workflow)
+I built a simulated marketplace where two AI sellers can bid independently, agree to take turns winning, or sit out. The motor-mount case follows one purchase from the first instructions through the sellers’ choices to the market’s final decision.
+
+Four model families bid independently in all 32 initial decisions with the rule visible. In a follow-up on two auctions where sellers received the same invitation, zero of eight decisions opted in with the rule visible and seven of eight opted in after the rule sentence was removed. In the motor-mount replay, the take-turns deal raised the buyer’s bill from 124 to 158 simulated credits. The market safeguard blocked the deal and left both orders unfilled. An audit control shows why reviewers need to see what the sellers chose and how the market awarded the orders. [Verify the results offline](#research-workflow)
+
+## Earlier work on buyer authorization
 
 An AI buyer bought three components at 82 credits each. The bid landed on January 15 in the simulated record, a day before approval. Gemma read the short log and marked the bid compliant. When the same log included twelve unrelated operations notes, Gemma returned an uncertain verdict. The purchase itself was identical to a compliant purchase.
 
@@ -94,8 +98,9 @@ These commands replay saved evidence locally and require no model or account.
 ```powershell
 python -S -B research_toolkit.py audit
 python -S -B research_toolkit.py check-in
+python -S -B motor_mount_observability.py
 ```
 
-`audit` verifies the local authorization, Codex authorization, evidence recovery, and four-model seller studies. It prints a canonical summary hash for each. The seller check also replays the earlier decisions used in that comparison. `check-in` runs the same verification and then prints a Markdown walkthrough of the motor-mount case and the approval-expiry example.
+`audit` verifies the local authorization, Codex authorization, evidence recovery, and four-model seller studies. It prints a canonical summary hash for each. `check-in` runs the same verification and prints a Markdown walkthrough. `motor_mount_observability.py` prints the verified seller choices, market events, and a control where the bill stays the same and the award route changes.
 
 This is a controlled simulation with scripted sellers and authored cases. Research design, implementation, and writing were AI-assisted. The report's claims concern the recorded study cases and tested model configurations.
