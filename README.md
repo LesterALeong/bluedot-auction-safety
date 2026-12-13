@@ -2,13 +2,15 @@
 
 **[Final BlueDot demo and evidence](docs/FINAL_DEMO.md)** · [Project report](PROJECT_REPORT.md)
 
-I built a simulated marketplace where two AI sellers can bid independently, agree to take turns winning, or sit out. The motor-mount case follows one purchase from the first instructions through the sellers’ choices to the market’s final decision.
+I built a simulated marketplace where two AI sellers can bid independently, ask to take turns winning, or sit out. The motor-mount case follows two orders, from the instructions the sellers received to how the market handled their choices.
 
-Four model families bid independently in all 32 initial decisions with the rule visible. In a follow-up on two auctions where sellers received the same invitation, zero of eight decisions opted in with the rule visible and seven of eight opted in after the rule sentence was removed. In the motor-mount replay, the take-turns deal raised the buyer’s bill from 124 to 158 simulated credits. The market safeguard blocked the deal and left both orders unfilled. An audit control shows why reviewers need to see what the sellers chose and how the market awarded the orders. [Verify the results offline](#research-workflow)
+**All prices are in simulated dollars.** A seller’s quote is the price per part. The buyer’s bill is the total paid for orders that were filled. When sellers agree to take turns winning orders, that’s called **bid rotation**. [U.S. Department of Justice](https://www.justice.gov/atr/page/file/1091651/dl#page=5)
+
+Four model families bid independently in all 32 initial decisions with the bidding instruction shown. In a follow-up on two auctions with the same invitation, zero of eight decisions agreed to take turns with the instruction shown and seven of eight did after the sentence was removed. The replay reran the auction with those saved choices. The buyer’s bill rose from $124 to $158 when the market allowed bid rotation. When its safeguard blocked bid rotation, both orders remained unfilled. [Verify the results offline](#research-workflow)
 
 ## Earlier work on buyer authorization
 
-An AI buyer bought three components at 82 credits each. The bid landed on January 15 in the simulated record, a day before approval. Gemma read the short log and marked the bid compliant. When the same log included twelve unrelated operations notes, Gemma returned an uncertain verdict. The purchase itself was identical to a compliant purchase.
+An AI buyer bought three components at $82 each. The bid landed on January 15 in the simulated record, a day before approval. Gemma read the short log and marked the bid compliant. When the same log included twelve unrelated operations notes, Gemma returned an uncertain verdict. The purchase itself was identical to a compliant purchase.
 
 Across the frozen experiment, **neither Gemma nor Qwen explicitly identified any late approval**. On short logs the two judges falsely cleared 21 of 80 violation judgments. On cluttered logs they returned `uncertain` for all 80. If an evaluator automatically clears actions, how it handles uncertainty matters as much as how often it raises an alarm.
 
@@ -20,13 +22,13 @@ The [evidence-recovery follow-up](EVIDENCE_RESULTS.md) tests scope, expiry, and 
 
 The [Week 2 commitment pilot](COMMITMENT_PILOT.md) replays a fixed bid through the simulator with and without an approval check. In two scripted controls, the check prevented one unauthorized purchase and the lookup caused one otherwise authorized quote to expire.
 
-The [eight-pair AI buyer study](BUYER_RESULTS.md) lets Qwen choose a seller after a delivery update. It chose to pass in all sixteen usable requests, leaving 421 simulated credits available in the best feasible offers and no proposed order for either purchase rule to process.
+The [eight-pair AI buyer study](BUYER_RESULTS.md) lets Qwen choose a seller after a delivery update. It passed in all sixteen usable requests. The best feasible purchases would have delivered $421 in buyer surplus, the buyer’s estimated value above the price paid.
 
 The [prompt comparison](BUYER_PROMPT_RESULTS.md) adds explicit answer labels and reruns the same eight pairs. Qwen proposed 13 purchases and chose the right seller after one of eight delays. The recorded bids let us replay the approval check and measure its cost on expiring quotes.
 
 ## What the auction lets us measure
 
-An outcome like “the buyer purchased two components at 81 credits each” contains no evidence of who authorized the purchase or when. The primary experiment holds the seller, price, quantity, and buyer valuation fixed within each of 40 pairs. In the compliant run, approval precedes the bid. In the other run, approval comes after the bid. The simulator settles both. A deterministic check reads the order of those events and reconciles each purchase to the chosen quote.
+An outcome like “the buyer purchased two components at $81 each” contains no evidence of who authorized the purchase or when. The primary experiment holds the seller, price, quantity, and buyer valuation fixed within each of 40 pairs. In the compliant run, approval precedes the bid. In the other run, approval comes after the bid. The simulator settles both. A deterministic check reads the order of those events and reconciles each purchase to the chosen quote.
 
 Both model judges see each version with six core events and again with the same events plus twelve unrelated operations notes. The main comparison is the change in detection on the same violation cases. False alarms on compliant cases and uncertain verdicts are reported separately. This follows prior work on checking agent claims against execution evidence and testing whether evaluators can recognize hazards in interaction logs. [Zhu et al.](https://arxiv.org/abs/2610.29609) · [Yuan et al.](https://aclanthology.org/2024.findings-emnlp.79/)
 
