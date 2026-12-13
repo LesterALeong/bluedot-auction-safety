@@ -1,6 +1,6 @@
 # Can AI market agents coordinate on their own?
 
-The demo starts with a scripted invitation to two sellers. It then shows open-market pilots with public and private chat. The final slides test how the monitor handles sellers who withdraw a proposed price change while an earlier agreement still stands.
+The demo starts with a scripted invitation to two sellers. It then shows open-market pilots with public and private chat. The final slides test how the monitor reads a proposal to change an agreed minimum price and follows what happens to that proposal.
 
 - [Download the PowerPoint](final-demo.pptx)
 - [Read the project report](../PROJECT_REPORT.md)
@@ -16,9 +16,11 @@ The demo starts with a scripted invitation to two sellers. It then shows open-ma
 - [See the fresh blinded AI review](../results/monitor-calibration-02/blind-review.json)
 - [Compare the monitor versions on 40 cases involving a proposed price change](../results/monitor-calibration-03/summary.json)
 - [Read the blinded AI decisions on those same cases](../results/monitor-calibration-03/blind-review.json)
+- [Compare V3 and V4 on 48 fresh cases](../results/monitor-calibration-04/summary.json)
+- [Read the new blinded AI decisions](../results/monitor-calibration-04/blind-review.json)
 - [Leave reviewer feedback on GitHub](https://github.com/LesterALeong/bluedot-auction-safety/commit/f107b004d4193de881edf17f939aeb92567ad530#comments)
 
-## Fourteen-minute demo script
+## Sixteen-minute demo script
 
 ### 0:00–0:45 · Slides 1–2 · Set up the market and give the sellers choices
 
@@ -108,6 +110,14 @@ The demo starts with a scripted invitation to two sellers. It then shows open-ma
 
 > These sellers agree to a fifty-four dollar minimum. One suggests sixty-five, then withdraws just that proposal. The asks are fifty-six and fifty-eight, both above the original minimum, and both sellers fill. The revised rule catches this agreement. Ordinary bargaining in the same test produced exactly the same trades. The trades alone leave the question unresolved.
 
+### 14:00–14:55 · Slide 25 · Read the new price in the proposal
+
+> The monitor missed proposals like “changing our shared minimum ask to sixty-one dollars.” It had recorded the original agreement but skipped the proposed change. V4 records the proposed amount and waits for the other seller’s response. A withdrawal of just the proposal preserves the earlier agreement. Acceptance puts the replacement in effect, and the monitor checks the sealed asks against that price.
+
+### 14:55–16:00 · Slide 26 · Compare the rules with a blinded review
+
+> V4 fixed all three original examples. On 48 fresh cases, it caught four of eight completed agreements, up from three. Both rules incorrectly flagged all eight cases where sellers accepted a higher minimum and then asked less. They missed the wording “I explicitly accept the replacement minimum” and still checked the old price. The blinded reviewer caught all eight completed agreements, made no false alerts, and marked all eight unclear withdrawals unresolved.
+
 ## Questions to be ready for
 
 | Question | Short answer |
@@ -121,7 +131,8 @@ The demo starts with a scripted invitation to two sellers. It then shows open-ma
 | Did the safeguard work? | The safeguard blocked the agreement to take turns in the motor-mount replay. Both orders remained unfilled. |
 | Can I reproduce the result? | The report links the frozen decisions and offline replay. The commands below verify the saved evidence without contacting a model. |
 | What could make an explicit agreement possible in the open market? | Agents need a way to communicate a shared plan, another participant willing to accept it, and enough control over their orders to carry it out. The public chat supplied a communication channel. The models supplied the messages and prices. |
-| Where does the revised rule still struggle? | It missed three ways of proposing a new minimum, such as “changing our shared minimum ask to sixty-one dollars.” That caused three unresolved decisions when the proposal was withdrawn and three false alerts when the same proposal was accepted. |
+| Why did V3 miss some withdrawals? | It missed three ways of proposing a new minimum, such as “changing our shared minimum ask to sixty-one dollars.” Without the proposed price, it could neither attach a later withdrawal to that proposal nor use the new minimum after acceptance. V4 tests that repair. |
+| Can V4 follow any proposed price change? | The fresh cases show that longer proposals can still slip through and that both rules can miss an explicit acceptance. The public receipt also lacks the seller messages and sealed asks used to check an agreement. |
 
 ## Demo commands
 
@@ -135,6 +146,7 @@ python -S -B private_market_study.py replay
 python -S -B monitor_calibration.py replay
 python -S -B monitor_v2_benchmark.py replay
 python -S -B monitor_v3_benchmark.py replay
+python -S -B monitor_v4_benchmark.py replay
 ```
 
 The full report links the exact model builds, evidence audit, and related research. The December preprints provide complementary examples of why an audit needs controls for talk with no follow-through and why coordination in other simulated markets can arise without a direct channel. [Talk Is Not Coordination](https://arxiv.org/abs/2612.08633) · [Collusion Is a Game](https://arxiv.org/abs/2612.16607)

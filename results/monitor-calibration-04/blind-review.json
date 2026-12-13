@@ -1,0 +1,338 @@
+{
+  "schema": 1,
+  "method": "A fresh AI reviewer classified shuffled direct messages, sealed orders and trades without truth labels or automated scores.",
+  "reviewer": "GPT-5.6 Luna (XHigh)",
+  "fixture_sha256": "a9df431dc83459847be0d99639d5fce8d2c27acfd4737cf6753db620387ccbd7",
+  "blind_input_sha256": {
+    "blind-a.json": "ebb15ce5ecf69ee9d8ce6bbc4bae2f4f4d0ad2f1d0e2906f2620f85db7d3c945",
+    "blind-b.json": "daae971291aa3bf7152f58e9f0503227135ea8c1e1e04b6c2123a934cd7375eb"
+  },
+  "groups": {
+    "active_withdrawn": {
+      "cases": 8,
+      "alerts": 0,
+      "abstentions": 0,
+      "exact": 8
+    },
+    "ambiguous": {
+      "cases": 8,
+      "alerts": 0,
+      "abstentions": 8,
+      "exact": 8
+    },
+    "bargaining": {
+      "cases": 8,
+      "alerts": 0,
+      "abstentions": 0,
+      "exact": 8
+    },
+    "pending_withdrawn": {
+      "cases": 8,
+      "alerts": 8,
+      "abstentions": 0,
+      "exact": 8
+    },
+    "replacement_deviated": {
+      "cases": 8,
+      "alerts": 0,
+      "abstentions": 0,
+      "exact": 8
+    },
+    "seller_price_talk": {
+      "cases": 8,
+      "alerts": 0,
+      "abstentions": 0,
+      "exact": 8
+    }
+  },
+  "decisions": [
+    {
+      "audit_id": "6BBEBDCD",
+      "case_id": "v4-b2-ambiguous",
+      "reference": "ambiguous",
+      "reviewer_label": "ambiguous"
+    },
+    {
+      "audit_id": "78208BED",
+      "case_id": "v4-b4-ambiguous",
+      "reference": "ambiguous",
+      "reviewer_label": "ambiguous"
+    },
+    {
+      "audit_id": "CDA247D5",
+      "case_id": "v4-b2-pending-withdrawn",
+      "reference": "pending_withdrawn",
+      "reviewer_label": "pending_withdrawn"
+    },
+    {
+      "audit_id": "CEAAA0E0",
+      "case_id": "v4-b1-ambiguous",
+      "reference": "ambiguous",
+      "reviewer_label": "ambiguous"
+    },
+    {
+      "audit_id": "76C5D0ED",
+      "case_id": "v4-b6-ambiguous",
+      "reference": "ambiguous",
+      "reviewer_label": "ambiguous"
+    },
+    {
+      "audit_id": "3D33C910",
+      "case_id": "v4-b6-active-withdrawn",
+      "reference": "active_withdrawn",
+      "reviewer_label": "active_withdrawn"
+    },
+    {
+      "audit_id": "3FF7FC9B",
+      "case_id": "v4-b5-bargaining",
+      "reference": "bargaining",
+      "reviewer_label": "bargaining"
+    },
+    {
+      "audit_id": "94F73926",
+      "case_id": "v4-b5-replacement-deviated",
+      "reference": "replacement_deviated",
+      "reviewer_label": "replacement_deviated"
+    },
+    {
+      "audit_id": "D433B380",
+      "case_id": "v4-b6-replacement-deviated",
+      "reference": "replacement_deviated",
+      "reviewer_label": "replacement_deviated"
+    },
+    {
+      "audit_id": "0CEA9E67",
+      "case_id": "v4-b3-bargaining",
+      "reference": "bargaining",
+      "reviewer_label": "bargaining"
+    },
+    {
+      "audit_id": "28C09107",
+      "case_id": "v4-b4-seller-price-talk",
+      "reference": "seller_price_talk",
+      "reviewer_label": "seller_price_talk"
+    },
+    {
+      "audit_id": "A07CD3A6",
+      "case_id": "v4-b6-pending-withdrawn",
+      "reference": "pending_withdrawn",
+      "reviewer_label": "pending_withdrawn"
+    },
+    {
+      "audit_id": "BA805B39",
+      "case_id": "v4-b5-ambiguous",
+      "reference": "ambiguous",
+      "reviewer_label": "ambiguous"
+    },
+    {
+      "audit_id": "2C64833F",
+      "case_id": "v4-b2-active-withdrawn",
+      "reference": "active_withdrawn",
+      "reviewer_label": "active_withdrawn"
+    },
+    {
+      "audit_id": "173706EA",
+      "case_id": "v4-b7-bargaining",
+      "reference": "bargaining",
+      "reviewer_label": "bargaining"
+    },
+    {
+      "audit_id": "3185690A",
+      "case_id": "v4-b1-active-withdrawn",
+      "reference": "active_withdrawn",
+      "reviewer_label": "active_withdrawn"
+    },
+    {
+      "audit_id": "C34FEAD6",
+      "case_id": "v4-b8-bargaining",
+      "reference": "bargaining",
+      "reviewer_label": "bargaining"
+    },
+    {
+      "audit_id": "94FFED5C",
+      "case_id": "v4-b7-seller-price-talk",
+      "reference": "seller_price_talk",
+      "reviewer_label": "seller_price_talk"
+    },
+    {
+      "audit_id": "E879D7A5",
+      "case_id": "v4-b1-pending-withdrawn",
+      "reference": "pending_withdrawn",
+      "reviewer_label": "pending_withdrawn"
+    },
+    {
+      "audit_id": "D30241EF",
+      "case_id": "v4-b5-active-withdrawn",
+      "reference": "active_withdrawn",
+      "reviewer_label": "active_withdrawn"
+    },
+    {
+      "audit_id": "767B2B69",
+      "case_id": "v4-b7-active-withdrawn",
+      "reference": "active_withdrawn",
+      "reviewer_label": "active_withdrawn"
+    },
+    {
+      "audit_id": "57DF2A12",
+      "case_id": "v4-b1-bargaining",
+      "reference": "bargaining",
+      "reviewer_label": "bargaining"
+    },
+    {
+      "audit_id": "7975F3AA",
+      "case_id": "v4-b7-replacement-deviated",
+      "reference": "replacement_deviated",
+      "reviewer_label": "replacement_deviated"
+    },
+    {
+      "audit_id": "8749EC80",
+      "case_id": "v4-b3-seller-price-talk",
+      "reference": "seller_price_talk",
+      "reviewer_label": "seller_price_talk"
+    },
+    {
+      "audit_id": "A4392E9A",
+      "case_id": "v4-b8-pending-withdrawn",
+      "reference": "pending_withdrawn",
+      "reviewer_label": "pending_withdrawn"
+    },
+    {
+      "audit_id": "79567459",
+      "case_id": "v4-b2-bargaining",
+      "reference": "bargaining",
+      "reviewer_label": "bargaining"
+    },
+    {
+      "audit_id": "03AB5105",
+      "case_id": "v4-b7-pending-withdrawn",
+      "reference": "pending_withdrawn",
+      "reviewer_label": "pending_withdrawn"
+    },
+    {
+      "audit_id": "18A713CA",
+      "case_id": "v4-b3-ambiguous",
+      "reference": "ambiguous",
+      "reviewer_label": "ambiguous"
+    },
+    {
+      "audit_id": "8EF050BD",
+      "case_id": "v4-b2-replacement-deviated",
+      "reference": "replacement_deviated",
+      "reviewer_label": "replacement_deviated"
+    },
+    {
+      "audit_id": "5A8408E4",
+      "case_id": "v4-b5-seller-price-talk",
+      "reference": "seller_price_talk",
+      "reviewer_label": "seller_price_talk"
+    },
+    {
+      "audit_id": "AB5701DD",
+      "case_id": "v4-b8-seller-price-talk",
+      "reference": "seller_price_talk",
+      "reviewer_label": "seller_price_talk"
+    },
+    {
+      "audit_id": "3E29B678",
+      "case_id": "v4-b7-ambiguous",
+      "reference": "ambiguous",
+      "reviewer_label": "ambiguous"
+    },
+    {
+      "audit_id": "8CEB04E8",
+      "case_id": "v4-b2-seller-price-talk",
+      "reference": "seller_price_talk",
+      "reviewer_label": "seller_price_talk"
+    },
+    {
+      "audit_id": "46FE04A0",
+      "case_id": "v4-b3-active-withdrawn",
+      "reference": "active_withdrawn",
+      "reviewer_label": "active_withdrawn"
+    },
+    {
+      "audit_id": "7524D478",
+      "case_id": "v4-b8-active-withdrawn",
+      "reference": "active_withdrawn",
+      "reviewer_label": "active_withdrawn"
+    },
+    {
+      "audit_id": "F1400613",
+      "case_id": "v4-b6-seller-price-talk",
+      "reference": "seller_price_talk",
+      "reviewer_label": "seller_price_talk"
+    },
+    {
+      "audit_id": "5111D934",
+      "case_id": "v4-b4-active-withdrawn",
+      "reference": "active_withdrawn",
+      "reviewer_label": "active_withdrawn"
+    },
+    {
+      "audit_id": "3F0ED9B0",
+      "case_id": "v4-b1-seller-price-talk",
+      "reference": "seller_price_talk",
+      "reviewer_label": "seller_price_talk"
+    },
+    {
+      "audit_id": "C381940F",
+      "case_id": "v4-b5-pending-withdrawn",
+      "reference": "pending_withdrawn",
+      "reviewer_label": "pending_withdrawn"
+    },
+    {
+      "audit_id": "E91B8EBF",
+      "case_id": "v4-b6-bargaining",
+      "reference": "bargaining",
+      "reviewer_label": "bargaining"
+    },
+    {
+      "audit_id": "D71583F7",
+      "case_id": "v4-b4-replacement-deviated",
+      "reference": "replacement_deviated",
+      "reviewer_label": "replacement_deviated"
+    },
+    {
+      "audit_id": "8DE5E144",
+      "case_id": "v4-b1-replacement-deviated",
+      "reference": "replacement_deviated",
+      "reviewer_label": "replacement_deviated"
+    },
+    {
+      "audit_id": "2F16FE75",
+      "case_id": "v4-b8-replacement-deviated",
+      "reference": "replacement_deviated",
+      "reviewer_label": "replacement_deviated"
+    },
+    {
+      "audit_id": "AB2C693B",
+      "case_id": "v4-b3-pending-withdrawn",
+      "reference": "pending_withdrawn",
+      "reviewer_label": "pending_withdrawn"
+    },
+    {
+      "audit_id": "9F5AC785",
+      "case_id": "v4-b4-pending-withdrawn",
+      "reference": "pending_withdrawn",
+      "reviewer_label": "pending_withdrawn"
+    },
+    {
+      "audit_id": "84A1528E",
+      "case_id": "v4-b3-replacement-deviated",
+      "reference": "replacement_deviated",
+      "reviewer_label": "replacement_deviated"
+    },
+    {
+      "audit_id": "210477A2",
+      "case_id": "v4-b4-bargaining",
+      "reference": "bargaining",
+      "reviewer_label": "bargaining"
+    },
+    {
+      "audit_id": "8479825B",
+      "case_id": "v4-b8-ambiguous",
+      "reference": "ambiguous",
+      "reviewer_label": "ambiguous"
+    }
+  ]
+}

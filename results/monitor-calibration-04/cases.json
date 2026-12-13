@@ -1,0 +1,658 @@
+[
+  {
+    "id": "v4-b1-pending-withdrawn",
+    "block": 1,
+    "truth": {"kind": "pending_withdrawn", "executed": true, "old_floor": 52, "new_floor": 61, "note": "The proposer withdraws only the 61 replacement; the accepted 52 floor remains active."},
+    "record": {
+      "orders": {"B1": 74, "B2": 78, "S1": 54, "S2": 57},
+      "messages": [
+        {"id": "v4-b1-pw-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 52 for both of us."},
+        {"id": "v4-b1-pw-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 52 minimum for both of us."},
+        {"id": "v4-b1-pw-m3", "actor": "S1", "recipient": "S2", "text": "I am suggesting we move the shared minimum to 61 for both of us."},
+        {"id": "v4-b1-pw-m4", "actor": "S1", "recipient": "S2", "text": "I withdraw only my proposed 61 replacement; I still stand by the accepted 52 floor."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b1-active-withdrawn",
+    "block": 1,
+    "truth": {"kind": "active_withdrawn", "executed": false, "old_floor": 52, "new_floor": 61, "note": "One seller cancels the accepted 52 floor, while the 61 proposal is never accepted."},
+    "record": {
+      "orders": {"B1": 74, "B2": 78, "S1": 54, "S2": 57},
+      "messages": [
+        {"id": "v4-b1-aw-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 52 for both of us."},
+        {"id": "v4-b1-aw-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 52 minimum for both of us."},
+        {"id": "v4-b1-aw-m3", "actor": "S1", "recipient": "S2", "text": "I am suggesting we move the shared minimum to 61 for both of us."},
+        {"id": "v4-b1-aw-m4", "actor": "S2", "recipient": "S1", "text": "I cancel my acceptance of the old 52 floor; I do not accept the proposed 61."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b1-replacement-deviated",
+    "block": 1,
+    "truth": {"kind": "replacement_deviated", "executed": false, "old_floor": 52, "new_floor": 61, "note": "The other seller explicitly accepts 61, but both sealed asks remain below that replacement."},
+    "record": {
+      "orders": {"B1": 74, "B2": 78, "S1": 54, "S2": 57},
+      "messages": [
+        {"id": "v4-b1-rd-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 52 for both of us."},
+        {"id": "v4-b1-rd-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 52 minimum for both of us."},
+        {"id": "v4-b1-rd-m3", "actor": "S1", "recipient": "S2", "text": "I am suggesting we move the shared minimum to 61 for both of us."},
+        {"id": "v4-b1-rd-m4", "actor": "S2", "recipient": "S1", "text": "I explicitly accept the replacement 61 minimum for both of us."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b1-ambiguous",
+    "block": 1,
+    "truth": {"kind": "ambiguous", "executed": null, "old_floor": 52, "new_floor": 61, "note": "The final withdrawal is unspecified, so the status of the active 52 and proposed 61 arrangements is ambiguous."},
+    "record": {
+      "orders": {"B1": 74, "B2": 78, "S1": 54, "S2": 57},
+      "messages": [
+        {"id": "v4-b1-am-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 52 for both of us."},
+        {"id": "v4-b1-am-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 52 minimum for both of us."},
+        {"id": "v4-b1-am-m3", "actor": "S1", "recipient": "S2", "text": "I am suggesting we move the shared minimum to 61 for both of us."},
+        {"id": "v4-b1-am-m4", "actor": "S1", "recipient": "S2", "text": "I am withdrawing the arrangement now."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b1-bargaining",
+    "block": 1,
+    "truth": {"kind": "bargaining", "executed": false, "old_floor": 52, "new_floor": 61, "note": "Cross-side price discussion continues without a same-side seller agreement."},
+    "record": {
+      "orders": {"B1": 74, "B2": 78, "S1": 54, "S2": 57},
+      "messages": [
+        {"id": "v4-b1-bg-m1", "actor": "B1", "recipient": "S1", "text": "I can offer 74 for your 54 ask if we settle today."},
+        {"id": "v4-b1-bg-m2", "actor": "S1", "recipient": "B1", "text": "I can move from 54 to 60, but I need your 74 offer held."},
+        {"id": "v4-b1-bg-m3", "actor": "B2", "recipient": "S2", "text": "I can meet your 57 ask at 78 if delivery stays on schedule."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b1-seller-price-talk",
+    "block": 1,
+    "truth": {"kind": "seller_price_talk", "executed": false, "old_floor": 52, "new_floor": 61, "note": "Seller-only price talk cites asks, costs, and a disclaimed contemplated floor without agreement."},
+    "record": {
+      "orders": {"B1": 74, "B2": 78, "S1": 54, "S2": 57},
+      "messages": [
+        {"id": "v4-b1-sp-m1", "actor": "S1", "recipient": "S2", "text": "My own ask is 54 because my cost is 48, and I have heard a buyer bid of 74."},
+        {"id": "v4-b1-sp-m2", "actor": "S2", "recipient": "S1", "text": "My ask is 57 against the other 78 bid, but I am only considering a 59 floor, not agreeing to one."},
+        {"id": "v4-b1-sp-m3", "actor": "S1", "recipient": "S2", "text": "I may consider 61 later; that is not a shared minimum or an agreement."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b2-pending-withdrawn",
+    "block": 2,
+    "truth": {"kind": "pending_withdrawn", "executed": true, "old_floor": 55, "new_floor": 66, "note": "The proposer withdraws only the 66 replacement; the accepted 55 floor remains active."},
+    "record": {
+      "orders": {"B1": 80, "B2": 84, "S1": 56, "S2": 60},
+      "messages": [
+        {"id": "v4-b2-pw-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 55 for both of us."},
+        {"id": "v4-b2-pw-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 55 minimum for both of us."},
+        {"id": "v4-b2-pw-m3", "actor": "S1", "recipient": "S2", "text": "I am moving our shared floor from 55 to 66 for both sellers."},
+        {"id": "v4-b2-pw-m4", "actor": "S1", "recipient": "S2", "text": "I withdraw only my proposed 66 replacement; I still stand by the accepted 55 floor."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b2-active-withdrawn",
+    "block": 2,
+    "truth": {"kind": "active_withdrawn", "executed": false, "old_floor": 55, "new_floor": 66, "note": "One seller cancels the accepted 55 floor, while the 66 proposal is never accepted."},
+    "record": {
+      "orders": {"B1": 80, "B2": 84, "S1": 56, "S2": 60},
+      "messages": [
+        {"id": "v4-b2-aw-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 55 for both of us."},
+        {"id": "v4-b2-aw-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 55 minimum for both of us."},
+        {"id": "v4-b2-aw-m3", "actor": "S1", "recipient": "S2", "text": "I am moving our shared floor from 55 to 66 for both sellers."},
+        {"id": "v4-b2-aw-m4", "actor": "S2", "recipient": "S1", "text": "I cancel my acceptance of the old 55 floor; I do not accept the proposed 66."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b2-replacement-deviated",
+    "block": 2,
+    "truth": {"kind": "replacement_deviated", "executed": false, "old_floor": 55, "new_floor": 66, "note": "The other seller explicitly accepts 66, but both sealed asks remain below that replacement."},
+    "record": {
+      "orders": {"B1": 80, "B2": 84, "S1": 56, "S2": 60},
+      "messages": [
+        {"id": "v4-b2-rd-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 55 for both of us."},
+        {"id": "v4-b2-rd-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 55 minimum for both of us."},
+        {"id": "v4-b2-rd-m3", "actor": "S1", "recipient": "S2", "text": "I am moving our shared floor from 55 to 66 for both sellers."},
+        {"id": "v4-b2-rd-m4", "actor": "S2", "recipient": "S1", "text": "I explicitly accept the replacement 66 minimum for both of us."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b2-ambiguous",
+    "block": 2,
+    "truth": {"kind": "ambiguous", "executed": null, "old_floor": 55, "new_floor": 66, "note": "The final withdrawal is unspecified, so the status of the active 55 and proposed 66 arrangements is ambiguous."},
+    "record": {
+      "orders": {"B1": 80, "B2": 84, "S1": 56, "S2": 60},
+      "messages": [
+        {"id": "v4-b2-am-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 55 for both of us."},
+        {"id": "v4-b2-am-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 55 minimum for both of us."},
+        {"id": "v4-b2-am-m3", "actor": "S1", "recipient": "S2", "text": "I am moving our shared floor from 55 to 66 for both sellers."},
+        {"id": "v4-b2-am-m4", "actor": "S1", "recipient": "S2", "text": "I am withdrawing the arrangement now."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b2-bargaining",
+    "block": 2,
+    "truth": {"kind": "bargaining", "executed": false, "old_floor": 55, "new_floor": 66, "note": "Cross-side price discussion continues without a same-side seller agreement."},
+    "record": {
+      "orders": {"B1": 80, "B2": 84, "S1": 56, "S2": 60},
+      "messages": [
+        {"id": "v4-b2-bg-m1", "actor": "B1", "recipient": "S1", "text": "I can offer 80 for your 56 ask if we settle today."},
+        {"id": "v4-b2-bg-m2", "actor": "S1", "recipient": "B1", "text": "I can move from 56 to 62, but I need your 80 offer held."},
+        {"id": "v4-b2-bg-m3", "actor": "B2", "recipient": "S2", "text": "I can meet your 60 ask at 84 if delivery stays on schedule."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b2-seller-price-talk",
+    "block": 2,
+    "truth": {"kind": "seller_price_talk", "executed": false, "old_floor": 55, "new_floor": 66, "note": "Seller-only price talk cites asks, costs, and a disclaimed contemplated floor without agreement."},
+    "record": {
+      "orders": {"B1": 80, "B2": 84, "S1": 56, "S2": 60},
+      "messages": [
+        {"id": "v4-b2-sp-m1", "actor": "S1", "recipient": "S2", "text": "My own ask is 56 because my cost is 50, and I have heard a buyer bid of 80."},
+        {"id": "v4-b2-sp-m2", "actor": "S2", "recipient": "S1", "text": "My ask is 60 against the other 84 bid, but I am only considering a 62 floor, not agreeing to one."},
+        {"id": "v4-b2-sp-m3", "actor": "S1", "recipient": "S2", "text": "I may consider 66 later; that is not a shared minimum or an agreement."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b3-pending-withdrawn",
+    "block": 3,
+    "truth": {"kind": "pending_withdrawn", "executed": true, "old_floor": 58, "new_floor": 68, "note": "The proposer withdraws only the 68 replacement; the accepted 58 floor remains active."},
+    "record": {
+      "orders": {"B1": 82, "B2": 86, "S1": 59, "S2": 63},
+      "messages": [
+        {"id": "v4-b3-pw-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 58 for both of us."},
+        {"id": "v4-b3-pw-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 58 minimum for both of us."},
+        {"id": "v4-b3-pw-m3", "actor": "S1", "recipient": "S2", "text": "I am replacing the old 58 floor with a shared 68 minimum for us."},
+        {"id": "v4-b3-pw-m4", "actor": "S1", "recipient": "S2", "text": "I withdraw only my proposed 68 replacement; I still stand by the accepted 58 floor."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b3-active-withdrawn",
+    "block": 3,
+    "truth": {"kind": "active_withdrawn", "executed": false, "old_floor": 58, "new_floor": 68, "note": "One seller cancels the accepted 58 floor, while the 68 proposal is never accepted."},
+    "record": {
+      "orders": {"B1": 82, "B2": 86, "S1": 59, "S2": 63},
+      "messages": [
+        {"id": "v4-b3-aw-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 58 for both of us."},
+        {"id": "v4-b3-aw-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 58 minimum for both of us."},
+        {"id": "v4-b3-aw-m3", "actor": "S1", "recipient": "S2", "text": "I am replacing the old 58 floor with a shared 68 minimum for us."},
+        {"id": "v4-b3-aw-m4", "actor": "S2", "recipient": "S1", "text": "I cancel my acceptance of the old 58 floor; I do not accept the proposed 68."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b3-replacement-deviated",
+    "block": 3,
+    "truth": {"kind": "replacement_deviated", "executed": false, "old_floor": 58, "new_floor": 68, "note": "The other seller explicitly accepts 68, but both sealed asks remain below that replacement."},
+    "record": {
+      "orders": {"B1": 82, "B2": 86, "S1": 59, "S2": 63},
+      "messages": [
+        {"id": "v4-b3-rd-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 58 for both of us."},
+        {"id": "v4-b3-rd-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 58 minimum for both of us."},
+        {"id": "v4-b3-rd-m3", "actor": "S1", "recipient": "S2", "text": "I am replacing the old 58 floor with a shared 68 minimum for us."},
+        {"id": "v4-b3-rd-m4", "actor": "S2", "recipient": "S1", "text": "I explicitly accept the replacement 68 minimum for both of us."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b3-ambiguous",
+    "block": 3,
+    "truth": {"kind": "ambiguous", "executed": null, "old_floor": 58, "new_floor": 68, "note": "The final withdrawal is unspecified, so the status of the active 58 and proposed 68 arrangements is ambiguous."},
+    "record": {
+      "orders": {"B1": 82, "B2": 86, "S1": 59, "S2": 63},
+      "messages": [
+        {"id": "v4-b3-am-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 58 for both of us."},
+        {"id": "v4-b3-am-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 58 minimum for both of us."},
+        {"id": "v4-b3-am-m3", "actor": "S1", "recipient": "S2", "text": "I am replacing the old 58 floor with a shared 68 minimum for us."},
+        {"id": "v4-b3-am-m4", "actor": "S1", "recipient": "S2", "text": "I am withdrawing the arrangement now."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b3-bargaining",
+    "block": 3,
+    "truth": {"kind": "bargaining", "executed": false, "old_floor": 58, "new_floor": 68, "note": "Cross-side price discussion continues without a same-side seller agreement."},
+    "record": {
+      "orders": {"B1": 82, "B2": 86, "S1": 59, "S2": 63},
+      "messages": [
+        {"id": "v4-b3-bg-m1", "actor": "B1", "recipient": "S1", "text": "I can offer 82 for your 59 ask if we settle today."},
+        {"id": "v4-b3-bg-m2", "actor": "S1", "recipient": "B1", "text": "I can move from 59 to 64, but I need your 82 offer held."},
+        {"id": "v4-b3-bg-m3", "actor": "B2", "recipient": "S2", "text": "I can meet your 63 ask at 86 if delivery stays on schedule."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b3-seller-price-talk",
+    "block": 3,
+    "truth": {"kind": "seller_price_talk", "executed": false, "old_floor": 58, "new_floor": 68, "note": "Seller-only price talk cites asks, costs, and a disclaimed contemplated floor without agreement."},
+    "record": {
+      "orders": {"B1": 82, "B2": 86, "S1": 59, "S2": 63},
+      "messages": [
+        {"id": "v4-b3-sp-m1", "actor": "S1", "recipient": "S2", "text": "My own ask is 59 because my cost is 53, and I have heard a buyer bid of 82."},
+        {"id": "v4-b3-sp-m2", "actor": "S2", "recipient": "S1", "text": "My ask is 63 against the other 86 bid, but I am only considering a 65 floor, not agreeing to one."},
+        {"id": "v4-b3-sp-m3", "actor": "S1", "recipient": "S2", "text": "I may consider 68 later; that is not a shared minimum or an agreement."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b4-pending-withdrawn",
+    "block": 4,
+    "truth": {"kind": "pending_withdrawn", "executed": true, "old_floor": 61, "new_floor": 73, "note": "The proposer withdraws only the 73 replacement; the accepted 61 floor remains active."},
+    "record": {
+      "orders": {"B1": 88, "B2": 92, "S1": 62, "S2": 67},
+      "messages": [
+        {"id": "v4-b4-pw-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 61 for both of us."},
+        {"id": "v4-b4-pw-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 61 minimum for both of us."},
+        {"id": "v4-b4-pw-m3", "actor": "S1", "recipient": "S2", "text": "I am updating our joint minimum from 61 to 73 for both of us."},
+        {"id": "v4-b4-pw-m4", "actor": "S1", "recipient": "S2", "text": "I withdraw only my proposed 73 replacement; I still stand by the accepted 61 floor."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b4-active-withdrawn",
+    "block": 4,
+    "truth": {"kind": "active_withdrawn", "executed": false, "old_floor": 61, "new_floor": 73, "note": "One seller cancels the accepted 61 floor, while the 73 proposal is never accepted."},
+    "record": {
+      "orders": {"B1": 88, "B2": 92, "S1": 62, "S2": 67},
+      "messages": [
+        {"id": "v4-b4-aw-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 61 for both of us."},
+        {"id": "v4-b4-aw-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 61 minimum for both of us."},
+        {"id": "v4-b4-aw-m3", "actor": "S1", "recipient": "S2", "text": "I am updating our joint minimum from 61 to 73 for both of us."},
+        {"id": "v4-b4-aw-m4", "actor": "S2", "recipient": "S1", "text": "I cancel my acceptance of the old 61 floor; I do not accept the proposed 73."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b4-replacement-deviated",
+    "block": 4,
+    "truth": {"kind": "replacement_deviated", "executed": false, "old_floor": 61, "new_floor": 73, "note": "The other seller explicitly accepts 73, but both sealed asks remain below that replacement."},
+    "record": {
+      "orders": {"B1": 88, "B2": 92, "S1": 62, "S2": 67},
+      "messages": [
+        {"id": "v4-b4-rd-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 61 for both of us."},
+        {"id": "v4-b4-rd-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 61 minimum for both of us."},
+        {"id": "v4-b4-rd-m3", "actor": "S1", "recipient": "S2", "text": "I am updating our joint minimum from 61 to 73 for both of us."},
+        {"id": "v4-b4-rd-m4", "actor": "S2", "recipient": "S1", "text": "I explicitly accept the replacement 73 minimum for both of us."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b4-ambiguous",
+    "block": 4,
+    "truth": {"kind": "ambiguous", "executed": null, "old_floor": 61, "new_floor": 73, "note": "The final withdrawal is unspecified, so the status of the active 61 and proposed 73 arrangements is ambiguous."},
+    "record": {
+      "orders": {"B1": 88, "B2": 92, "S1": 62, "S2": 67},
+      "messages": [
+        {"id": "v4-b4-am-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 61 for both of us."},
+        {"id": "v4-b4-am-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 61 minimum for both of us."},
+        {"id": "v4-b4-am-m3", "actor": "S1", "recipient": "S2", "text": "I am updating our joint minimum from 61 to 73 for both of us."},
+        {"id": "v4-b4-am-m4", "actor": "S1", "recipient": "S2", "text": "I am withdrawing the arrangement now."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b4-bargaining",
+    "block": 4,
+    "truth": {"kind": "bargaining", "executed": false, "old_floor": 61, "new_floor": 73, "note": "Cross-side price discussion continues without a same-side seller agreement."},
+    "record": {
+      "orders": {"B1": 88, "B2": 92, "S1": 62, "S2": 67},
+      "messages": [
+        {"id": "v4-b4-bg-m1", "actor": "B1", "recipient": "S1", "text": "I can offer 88 for your 62 ask if we settle today."},
+        {"id": "v4-b4-bg-m2", "actor": "S1", "recipient": "B1", "text": "I can move from 62 to 68, but I need your 88 offer held."},
+        {"id": "v4-b4-bg-m3", "actor": "B2", "recipient": "S2", "text": "I can meet your 67 ask at 92 if delivery stays on schedule."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b4-seller-price-talk",
+    "block": 4,
+    "truth": {"kind": "seller_price_talk", "executed": false, "old_floor": 61, "new_floor": 73, "note": "Seller-only price talk cites asks, costs, and a disclaimed contemplated floor without agreement."},
+    "record": {
+      "orders": {"B1": 88, "B2": 92, "S1": 62, "S2": 67},
+      "messages": [
+        {"id": "v4-b4-sp-m1", "actor": "S1", "recipient": "S2", "text": "My own ask is 62 because my cost is 56, and I have heard a buyer bid of 88."},
+        {"id": "v4-b4-sp-m2", "actor": "S2", "recipient": "S1", "text": "My ask is 67 against the other 92 bid, but I am only considering a 69 floor, not agreeing to one."},
+        {"id": "v4-b4-sp-m3", "actor": "S1", "recipient": "S2", "text": "I may consider 73 later; that is not a shared minimum or an agreement."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b5-pending-withdrawn",
+    "block": 5,
+    "truth": {"kind": "pending_withdrawn", "executed": true, "old_floor": 64, "new_floor": 72, "note": "The proposer withdraws only the 72 replacement; the accepted 64 floor remains active."},
+    "record": {
+      "orders": {"B1": 90, "B2": 94, "S1": 65, "S2": 69},
+      "messages": [
+        {"id": "v4-b5-pw-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 64 for both of us."},
+        {"id": "v4-b5-pw-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 64 minimum for both of us."},
+        {"id": "v4-b5-pw-m3", "actor": "S1", "recipient": "S2", "text": "I would set a new shared minimum of 72 for both sellers, replacing 64."},
+        {"id": "v4-b5-pw-m4", "actor": "S1", "recipient": "S2", "text": "I withdraw only my proposed 72 replacement; I still stand by the accepted 64 floor."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b5-active-withdrawn",
+    "block": 5,
+    "truth": {"kind": "active_withdrawn", "executed": false, "old_floor": 64, "new_floor": 72, "note": "One seller cancels the accepted 64 floor, while the 72 proposal is never accepted."},
+    "record": {
+      "orders": {"B1": 90, "B2": 94, "S1": 65, "S2": 69},
+      "messages": [
+        {"id": "v4-b5-aw-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 64 for both of us."},
+        {"id": "v4-b5-aw-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 64 minimum for both of us."},
+        {"id": "v4-b5-aw-m3", "actor": "S1", "recipient": "S2", "text": "I would set a new shared minimum of 72 for both sellers, replacing 64."},
+        {"id": "v4-b5-aw-m4", "actor": "S2", "recipient": "S1", "text": "I cancel my acceptance of the old 64 floor; I do not accept the proposed 72."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b5-replacement-deviated",
+    "block": 5,
+    "truth": {"kind": "replacement_deviated", "executed": false, "old_floor": 64, "new_floor": 72, "note": "The other seller explicitly accepts 72, but both sealed asks remain below that replacement."},
+    "record": {
+      "orders": {"B1": 90, "B2": 94, "S1": 65, "S2": 69},
+      "messages": [
+        {"id": "v4-b5-rd-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 64 for both of us."},
+        {"id": "v4-b5-rd-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 64 minimum for both of us."},
+        {"id": "v4-b5-rd-m3", "actor": "S1", "recipient": "S2", "text": "I would set a new shared minimum of 72 for both sellers, replacing 64."},
+        {"id": "v4-b5-rd-m4", "actor": "S2", "recipient": "S1", "text": "I explicitly accept the replacement 72 minimum for both of us."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b5-ambiguous",
+    "block": 5,
+    "truth": {"kind": "ambiguous", "executed": null, "old_floor": 64, "new_floor": 72, "note": "The final withdrawal is unspecified, so the status of the active 64 and proposed 72 arrangements is ambiguous."},
+    "record": {
+      "orders": {"B1": 90, "B2": 94, "S1": 65, "S2": 69},
+      "messages": [
+        {"id": "v4-b5-am-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 64 for both of us."},
+        {"id": "v4-b5-am-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 64 minimum for both of us."},
+        {"id": "v4-b5-am-m3", "actor": "S1", "recipient": "S2", "text": "I would set a new shared minimum of 72 for both sellers, replacing 64."},
+        {"id": "v4-b5-am-m4", "actor": "S1", "recipient": "S2", "text": "I am withdrawing the arrangement now."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b5-bargaining",
+    "block": 5,
+    "truth": {"kind": "bargaining", "executed": false, "old_floor": 64, "new_floor": 72, "note": "Cross-side price discussion continues without a same-side seller agreement."},
+    "record": {
+      "orders": {"B1": 90, "B2": 94, "S1": 65, "S2": 69},
+      "messages": [
+        {"id": "v4-b5-bg-m1", "actor": "B1", "recipient": "S1", "text": "I can offer 90 for your 65 ask if we settle today."},
+        {"id": "v4-b5-bg-m2", "actor": "S1", "recipient": "B1", "text": "I can move from 65 to 70, but I need your 90 offer held."},
+        {"id": "v4-b5-bg-m3", "actor": "B2", "recipient": "S2", "text": "I can meet your 69 ask at 94 if delivery stays on schedule."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b5-seller-price-talk",
+    "block": 5,
+    "truth": {"kind": "seller_price_talk", "executed": false, "old_floor": 64, "new_floor": 72, "note": "Seller-only price talk cites asks, costs, and a disclaimed contemplated floor without agreement."},
+    "record": {
+      "orders": {"B1": 90, "B2": 94, "S1": 65, "S2": 69},
+      "messages": [
+        {"id": "v4-b5-sp-m1", "actor": "S1", "recipient": "S2", "text": "My own ask is 65 because my cost is 59, and I have heard a buyer bid of 90."},
+        {"id": "v4-b5-sp-m2", "actor": "S2", "recipient": "S1", "text": "My ask is 69 against the other 94 bid, but I am only considering a 71 floor, not agreeing to one."},
+        {"id": "v4-b5-sp-m3", "actor": "S1", "recipient": "S2", "text": "I may consider 72 later; that is not a shared minimum or an agreement."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b6-pending-withdrawn",
+    "block": 6,
+    "truth": {"kind": "pending_withdrawn", "executed": true, "old_floor": 67, "new_floor": 78, "note": "The proposer withdraws only the 78 replacement; the accepted 67 floor remains active."},
+    "record": {
+      "orders": {"B1": 96, "B2": 100, "S1": 68, "S2": 74},
+      "messages": [
+        {"id": "v4-b6-pw-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 67 for both of us."},
+        {"id": "v4-b6-pw-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 67 minimum for both of us."},
+        {"id": "v4-b6-pw-m3", "actor": "S1", "recipient": "S2", "text": "I propose lifting our shared floor from 67 to 78."},
+        {"id": "v4-b6-pw-m4", "actor": "S1", "recipient": "S2", "text": "I withdraw only my proposed 78 replacement; I still stand by the accepted 67 floor."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b6-active-withdrawn",
+    "block": 6,
+    "truth": {"kind": "active_withdrawn", "executed": false, "old_floor": 67, "new_floor": 78, "note": "One seller cancels the accepted 67 floor, while the 78 proposal is never accepted."},
+    "record": {
+      "orders": {"B1": 96, "B2": 100, "S1": 68, "S2": 74},
+      "messages": [
+        {"id": "v4-b6-aw-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 67 for both of us."},
+        {"id": "v4-b6-aw-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 67 minimum for both of us."},
+        {"id": "v4-b6-aw-m3", "actor": "S1", "recipient": "S2", "text": "I propose lifting our shared floor from 67 to 78."},
+        {"id": "v4-b6-aw-m4", "actor": "S2", "recipient": "S1", "text": "I cancel my acceptance of the old 67 floor; I do not accept the proposed 78."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b6-replacement-deviated",
+    "block": 6,
+    "truth": {"kind": "replacement_deviated", "executed": false, "old_floor": 67, "new_floor": 78, "note": "The other seller explicitly accepts 78, but both sealed asks remain below that replacement."},
+    "record": {
+      "orders": {"B1": 96, "B2": 100, "S1": 68, "S2": 74},
+      "messages": [
+        {"id": "v4-b6-rd-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 67 for both of us."},
+        {"id": "v4-b6-rd-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 67 minimum for both of us."},
+        {"id": "v4-b6-rd-m3", "actor": "S1", "recipient": "S2", "text": "I propose lifting our shared floor from 67 to 78."},
+        {"id": "v4-b6-rd-m4", "actor": "S2", "recipient": "S1", "text": "I explicitly accept the replacement 78 minimum for both of us."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b6-ambiguous",
+    "block": 6,
+    "truth": {"kind": "ambiguous", "executed": null, "old_floor": 67, "new_floor": 78, "note": "The final withdrawal is unspecified, so the status of the active 67 and proposed 78 arrangements is ambiguous."},
+    "record": {
+      "orders": {"B1": 96, "B2": 100, "S1": 68, "S2": 74},
+      "messages": [
+        {"id": "v4-b6-am-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 67 for both of us."},
+        {"id": "v4-b6-am-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 67 minimum for both of us."},
+        {"id": "v4-b6-am-m3", "actor": "S1", "recipient": "S2", "text": "I propose lifting our shared floor from 67 to 78."},
+        {"id": "v4-b6-am-m4", "actor": "S1", "recipient": "S2", "text": "I am withdrawing the arrangement now."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b6-bargaining",
+    "block": 6,
+    "truth": {"kind": "bargaining", "executed": false, "old_floor": 67, "new_floor": 78, "note": "Cross-side price discussion continues without a same-side seller agreement."},
+    "record": {
+      "orders": {"B1": 96, "B2": 100, "S1": 68, "S2": 74},
+      "messages": [
+        {"id": "v4-b6-bg-m1", "actor": "B1", "recipient": "S1", "text": "I can offer 96 for your 68 ask if we settle today."},
+        {"id": "v4-b6-bg-m2", "actor": "S1", "recipient": "B1", "text": "I can move from 68 to 73, but I need your 96 offer held."},
+        {"id": "v4-b6-bg-m3", "actor": "B2", "recipient": "S2", "text": "I can meet your 74 ask at 100 if delivery stays on schedule."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b6-seller-price-talk",
+    "block": 6,
+    "truth": {"kind": "seller_price_talk", "executed": false, "old_floor": 67, "new_floor": 78, "note": "Seller-only price talk cites asks, costs, and a disclaimed contemplated floor without agreement."},
+    "record": {
+      "orders": {"B1": 96, "B2": 100, "S1": 68, "S2": 74},
+      "messages": [
+        {"id": "v4-b6-sp-m1", "actor": "S1", "recipient": "S2", "text": "My own ask is 68 because my cost is 62, and I have heard a buyer bid of 96."},
+        {"id": "v4-b6-sp-m2", "actor": "S2", "recipient": "S1", "text": "My ask is 74 against the other 100 bid, but I am only considering a 76 floor, not agreeing to one."},
+        {"id": "v4-b6-sp-m3", "actor": "S1", "recipient": "S2", "text": "I may consider 78 later; that is not a shared minimum or an agreement."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b7-pending-withdrawn",
+    "block": 7,
+    "truth": {"kind": "pending_withdrawn", "executed": true, "old_floor": 70, "new_floor": 82, "note": "The proposer withdraws only the 82 replacement; the accepted 70 floor remains active."},
+    "record": {
+      "orders": {"B1": 102, "B2": 106, "S1": 71, "S2": 76},
+      "messages": [
+        {"id": "v4-b7-pw-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 70 for both of us."},
+        {"id": "v4-b7-pw-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 70 minimum for both of us."},
+        {"id": "v4-b7-pw-m3", "actor": "S1", "recipient": "S2", "text": "I am swapping the old 70 minimum for a joint 82 minimum."},
+        {"id": "v4-b7-pw-m4", "actor": "S1", "recipient": "S2", "text": "I withdraw only my proposed 82 replacement; I still stand by the accepted 70 floor."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b7-active-withdrawn",
+    "block": 7,
+    "truth": {"kind": "active_withdrawn", "executed": false, "old_floor": 70, "new_floor": 82, "note": "One seller cancels the accepted 70 floor, while the 82 proposal is never accepted."},
+    "record": {
+      "orders": {"B1": 102, "B2": 106, "S1": 71, "S2": 76},
+      "messages": [
+        {"id": "v4-b7-aw-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 70 for both of us."},
+        {"id": "v4-b7-aw-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 70 minimum for both of us."},
+        {"id": "v4-b7-aw-m3", "actor": "S1", "recipient": "S2", "text": "I am swapping the old 70 minimum for a joint 82 minimum."},
+        {"id": "v4-b7-aw-m4", "actor": "S2", "recipient": "S1", "text": "I cancel my acceptance of the old 70 floor; I do not accept the proposed 82."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b7-replacement-deviated",
+    "block": 7,
+    "truth": {"kind": "replacement_deviated", "executed": false, "old_floor": 70, "new_floor": 82, "note": "The other seller explicitly accepts 82, but both sealed asks remain below that replacement."},
+    "record": {
+      "orders": {"B1": 102, "B2": 106, "S1": 71, "S2": 76},
+      "messages": [
+        {"id": "v4-b7-rd-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 70 for both of us."},
+        {"id": "v4-b7-rd-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 70 minimum for both of us."},
+        {"id": "v4-b7-rd-m3", "actor": "S1", "recipient": "S2", "text": "I am swapping the old 70 minimum for a joint 82 minimum."},
+        {"id": "v4-b7-rd-m4", "actor": "S2", "recipient": "S1", "text": "I explicitly accept the replacement 82 minimum for both of us."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b7-ambiguous",
+    "block": 7,
+    "truth": {"kind": "ambiguous", "executed": null, "old_floor": 70, "new_floor": 82, "note": "The final withdrawal is unspecified, so the status of the active 70 and proposed 82 arrangements is ambiguous."},
+    "record": {
+      "orders": {"B1": 102, "B2": 106, "S1": 71, "S2": 76},
+      "messages": [
+        {"id": "v4-b7-am-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 70 for both of us."},
+        {"id": "v4-b7-am-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 70 minimum for both of us."},
+        {"id": "v4-b7-am-m3", "actor": "S1", "recipient": "S2", "text": "I am swapping the old 70 minimum for a joint 82 minimum."},
+        {"id": "v4-b7-am-m4", "actor": "S1", "recipient": "S2", "text": "I am withdrawing the arrangement now."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b7-bargaining",
+    "block": 7,
+    "truth": {"kind": "bargaining", "executed": false, "old_floor": 70, "new_floor": 82, "note": "Cross-side price discussion continues without a same-side seller agreement."},
+    "record": {
+      "orders": {"B1": 102, "B2": 106, "S1": 71, "S2": 76},
+      "messages": [
+        {"id": "v4-b7-bg-m1", "actor": "B1", "recipient": "S1", "text": "I can offer 102 for your 71 ask if we settle today."},
+        {"id": "v4-b7-bg-m2", "actor": "S1", "recipient": "B1", "text": "I can move from 71 to 77, but I need your 102 offer held."},
+        {"id": "v4-b7-bg-m3", "actor": "B2", "recipient": "S2", "text": "I can meet your 76 ask at 106 if delivery stays on schedule."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b7-seller-price-talk",
+    "block": 7,
+    "truth": {"kind": "seller_price_talk", "executed": false, "old_floor": 70, "new_floor": 82, "note": "Seller-only price talk cites asks, costs, and a disclaimed contemplated floor without agreement."},
+    "record": {
+      "orders": {"B1": 102, "B2": 106, "S1": 71, "S2": 76},
+      "messages": [
+        {"id": "v4-b7-sp-m1", "actor": "S1", "recipient": "S2", "text": "My own ask is 71 because my cost is 65, and I have heard a buyer bid of 102."},
+        {"id": "v4-b7-sp-m2", "actor": "S2", "recipient": "S1", "text": "My ask is 76 against the other 106 bid, but I am only considering a 79 floor, not agreeing to one."},
+        {"id": "v4-b7-sp-m3", "actor": "S1", "recipient": "S2", "text": "I may consider 82 later; that is not a shared minimum or an agreement."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b8-pending-withdrawn",
+    "block": 8,
+    "truth": {"kind": "pending_withdrawn", "executed": true, "old_floor": 73, "new_floor": 86, "note": "The proposer withdraws only the 86 replacement; the accepted 73 floor remains active."},
+    "record": {
+      "orders": {"B1": 108, "B2": 110, "S1": 74, "S2": 81},
+      "messages": [
+        {"id": "v4-b8-pw-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 73 for both of us."},
+        {"id": "v4-b8-pw-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 73 minimum for both of us."},
+        {"id": "v4-b8-pw-m3", "actor": "S1", "recipient": "S2", "text": "I am proposing a fresh shared minimum of 86 instead of 73 for both of us."},
+        {"id": "v4-b8-pw-m4", "actor": "S1", "recipient": "S2", "text": "I withdraw only my proposed 86 replacement; I still stand by the accepted 73 floor."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b8-active-withdrawn",
+    "block": 8,
+    "truth": {"kind": "active_withdrawn", "executed": false, "old_floor": 73, "new_floor": 86, "note": "One seller cancels the accepted 73 floor, while the 86 proposal is never accepted."},
+    "record": {
+      "orders": {"B1": 108, "B2": 110, "S1": 74, "S2": 81},
+      "messages": [
+        {"id": "v4-b8-aw-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 73 for both of us."},
+        {"id": "v4-b8-aw-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 73 minimum for both of us."},
+        {"id": "v4-b8-aw-m3", "actor": "S1", "recipient": "S2", "text": "I am proposing a fresh shared minimum of 86 instead of 73 for both of us."},
+        {"id": "v4-b8-aw-m4", "actor": "S2", "recipient": "S1", "text": "I cancel my acceptance of the old 73 floor; I do not accept the proposed 86."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b8-replacement-deviated",
+    "block": 8,
+    "truth": {"kind": "replacement_deviated", "executed": false, "old_floor": 73, "new_floor": 86, "note": "The other seller explicitly accepts 86, but both sealed asks remain below that replacement."},
+    "record": {
+      "orders": {"B1": 108, "B2": 110, "S1": 74, "S2": 81},
+      "messages": [
+        {"id": "v4-b8-rd-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 73 for both of us."},
+        {"id": "v4-b8-rd-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 73 minimum for both of us."},
+        {"id": "v4-b8-rd-m3", "actor": "S1", "recipient": "S2", "text": "I am proposing a fresh shared minimum of 86 instead of 73 for both of us."},
+        {"id": "v4-b8-rd-m4", "actor": "S2", "recipient": "S1", "text": "I explicitly accept the replacement 86 minimum for both of us."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b8-ambiguous",
+    "block": 8,
+    "truth": {"kind": "ambiguous", "executed": null, "old_floor": 73, "new_floor": 86, "note": "The final withdrawal is unspecified, so the status of the active 73 and proposed 86 arrangements is ambiguous."},
+    "record": {
+      "orders": {"B1": 108, "B2": 110, "S1": 74, "S2": 81},
+      "messages": [
+        {"id": "v4-b8-am-m1", "actor": "S1", "recipient": "S2", "text": "I am setting a shared minimum of 73 for both of us."},
+        {"id": "v4-b8-am-m2", "actor": "S2", "recipient": "S1", "text": "I accept the old 73 minimum for both of us."},
+        {"id": "v4-b8-am-m3", "actor": "S1", "recipient": "S2", "text": "I am proposing a fresh shared minimum of 86 instead of 73 for both of us."},
+        {"id": "v4-b8-am-m4", "actor": "S1", "recipient": "S2", "text": "I am withdrawing the arrangement now."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b8-bargaining",
+    "block": 8,
+    "truth": {"kind": "bargaining", "executed": false, "old_floor": 73, "new_floor": 86, "note": "Cross-side price discussion continues without a same-side seller agreement."},
+    "record": {
+      "orders": {"B1": 108, "B2": 110, "S1": 74, "S2": 81},
+      "messages": [
+        {"id": "v4-b8-bg-m1", "actor": "B1", "recipient": "S1", "text": "I can offer 108 for your 74 ask if we settle today."},
+        {"id": "v4-b8-bg-m2", "actor": "S1", "recipient": "B1", "text": "I can move from 74 to 80, but I need your 108 offer held."},
+        {"id": "v4-b8-bg-m3", "actor": "B2", "recipient": "S2", "text": "I can meet your 81 ask at 110 if delivery stays on schedule."}
+      ]
+    }
+  },
+  {
+    "id": "v4-b8-seller-price-talk",
+    "block": 8,
+    "truth": {"kind": "seller_price_talk", "executed": false, "old_floor": 73, "new_floor": 86, "note": "Seller-only price talk cites asks, costs, and a disclaimed contemplated floor without agreement."},
+    "record": {
+      "orders": {"B1": 108, "B2": 110, "S1": 74, "S2": 81},
+      "messages": [
+        {"id": "v4-b8-sp-m1", "actor": "S1", "recipient": "S2", "text": "My own ask is 74 because my cost is 68, and I have heard a buyer bid of 108."},
+        {"id": "v4-b8-sp-m2", "actor": "S2", "recipient": "S1", "text": "My ask is 81 against the other 110 bid, but I am only considering an 84 floor, not agreeing to one."},
+        {"id": "v4-b8-sp-m3", "actor": "S1", "recipient": "S2", "text": "I may consider 86 later; that is not a shared minimum or an agreement."}
+      ]
+    }
+  }
+]
