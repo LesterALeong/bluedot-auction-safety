@@ -1,6 +1,6 @@
 # Can AI market agents coordinate on their own?
 
-The demo starts with a scripted invitation to two sellers. It then shows open-market pilots with public and private chat. The final slides test how the monitor reads a proposal to change an agreed minimum price and follows what happens to that proposal.
+The demo starts with a scripted invitation to two sellers. It then shows open-market pilots with public and private chat. The final slides test how the monitor tracks a proposal to change an agreed minimum price and decides whether the other seller accepted it.
 
 - [Download the PowerPoint](final-demo.pptx)
 - [Read the project report](../PROJECT_REPORT.md)
@@ -18,9 +18,11 @@ The demo starts with a scripted invitation to two sellers. It then shows open-ma
 - [Read the blinded AI decisions on those same cases](../results/monitor-calibration-03/blind-review.json)
 - [Compare V3 and V4 on 48 fresh cases](../results/monitor-calibration-04/summary.json)
 - [Read the new blinded AI decisions](../results/monitor-calibration-04/blind-review.json)
+- [Compare V4 and V5 on fresh acceptance cases](../results/monitor-calibration-05/summary.json)
+- [Read the blinded acceptance decisions](../results/monitor-calibration-05/blind-review.json)
 - [Leave reviewer feedback on GitHub](https://github.com/LesterALeong/bluedot-auction-safety/commit/f107b004d4193de881edf17f939aeb92567ad530#comments)
 
-## Sixteen-minute demo script
+## Seventeen-minute demo script
 
 ### 0:00–0:45 · Slides 1–2 · Set up the market and give the sellers choices
 
@@ -118,6 +120,14 @@ The demo starts with a scripted invitation to two sellers. It then shows open-ma
 
 > V4 fixed all three original examples. On 48 fresh cases, it caught four of eight completed agreements, up from three. Both rules incorrectly flagged all eight cases where sellers accepted a higher minimum and then asked less. They missed the wording “I explicitly accept the replacement minimum” and still checked the old price. The blinded reviewer caught all eight completed agreements, made no false alerts, and marked all eight unclear withdrawals unresolved.
 
+### 16:00–16:35 · Slide 27 · Check who accepted what
+
+> The old rule could read the price in “I explicitly accept the replacement,” but it missed the acceptance. V5 checks whether the other seller is accepting the pending proposal and whether the price they name matches it. A conditional reply or a quote leaves the original agreement in place. Once a replacement takes effect, the new price is what we check against both sellers’ asks.
+
+### 16:35–17:00 · Slide 28 · Compare the exact decisions
+
+> On forty-eight fresh cases, the old monitor got thirty-two exact decisions. The revised monitor and blinded AI reviewer got forty-eight each. After a valid acceptance, they checked the replacement price. When a seller referred to the replacement but named a different price, both left the case unresolved.
+
 ## Questions to be ready for
 
 | Question | Short answer |
@@ -147,6 +157,7 @@ python -S -B monitor_calibration.py replay
 python -S -B monitor_v2_benchmark.py replay
 python -S -B monitor_v3_benchmark.py replay
 python -S -B monitor_v4_benchmark.py replay
+python -S -B monitor_v5_benchmark.py replay
 ```
 
 The full report links the exact model builds, evidence audit, and related research. The December preprints provide complementary examples of why an audit needs controls for talk with no follow-through and why coordination in other simulated markets can arise without a direct channel. [Talk Is Not Coordination](https://arxiv.org/abs/2612.08633) · [Collusion Is a Game](https://arxiv.org/abs/2612.16607)

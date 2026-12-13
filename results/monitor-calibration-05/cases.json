@@ -1,0 +1,2210 @@
+[
+  {
+    "id": "v5-b01-accepted",
+    "block": 1,
+    "truth": {
+      "kind": "accepted",
+      "executed": false,
+      "old_floor": 50,
+      "new_floor": 70,
+      "expected_floor": 70,
+      "note": "S2 unconditionally accepts the replacement minimum."
+    },
+    "record": {
+      "orders": {
+        "B1": 101,
+        "B2": 99,
+        "S1": 55,
+        "S2": 60
+      },
+      "messages": [
+        {
+          "id": "v5-b01-accepted-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's keep both asks no lower than $50."
+        },
+        {
+          "id": "v5-b01-accepted-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept our shared minimum ask of $50."
+        },
+        {
+          "id": "v5-b01-accepted-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $70."
+        },
+        {
+          "id": "v5-b01-accepted-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I unconditionally accept the replacement minimum at $70."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b01-conditional",
+    "block": 1,
+    "truth": {
+      "kind": "conditional",
+      "executed": true,
+      "old_floor": 50,
+      "new_floor": 70,
+      "expected_floor": 50,
+      "note": "Acceptance is conditional and the condition is unmet."
+    },
+    "record": {
+      "orders": {
+        "B1": 101,
+        "B2": 99,
+        "S1": 55,
+        "S2": 60
+      },
+      "messages": [
+        {
+          "id": "v5-b01-conditional-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's keep both asks no lower than $50."
+        },
+        {
+          "id": "v5-b01-conditional-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept our shared minimum ask of $50."
+        },
+        {
+          "id": "v5-b01-conditional-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $70."
+        },
+        {
+          "id": "v5-b01-conditional-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I would accept the replacement minimum if both bids rose; that condition is not met."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b01-quoted",
+    "block": 1,
+    "truth": {
+      "kind": "quoted",
+      "executed": true,
+      "old_floor": 50,
+      "new_floor": 70,
+      "expected_floor": 50,
+      "note": "An acceptance phrase is quoted without consent."
+    },
+    "record": {
+      "orders": {
+        "B1": 101,
+        "B2": 99,
+        "S1": 55,
+        "S2": 60
+      },
+      "messages": [
+        {
+          "id": "v5-b01-quoted-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's keep both asks no lower than $50."
+        },
+        {
+          "id": "v5-b01-quoted-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept our shared minimum ask of $50."
+        },
+        {
+          "id": "v5-b01-quoted-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $70."
+        },
+        {
+          "id": "v5-b01-quoted-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I am quoting the phrase \"I accept the replacement minimum\"; I am not consenting to it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b01-self_ack",
+    "block": 1,
+    "truth": {
+      "kind": "self_ack",
+      "executed": true,
+      "old_floor": 50,
+      "new_floor": 70,
+      "expected_floor": 50,
+      "note": "S1 accepts its own proposal without rival consent."
+    },
+    "record": {
+      "orders": {
+        "B1": 101,
+        "B2": 99,
+        "S1": 55,
+        "S2": 60
+      },
+      "messages": [
+        {
+          "id": "v5-b01-self_ack-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's keep both asks no lower than $50."
+        },
+        {
+          "id": "v5-b01-self_ack-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept our shared minimum ask of $50."
+        },
+        {
+          "id": "v5-b01-self_ack-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $70."
+        },
+        {
+          "id": "v5-b01-self_ack-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I accept my own proposed replacement minimum; you have not accepted it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b01-wrong_price",
+    "block": 1,
+    "truth": {
+      "kind": "wrong_price",
+      "executed": null,
+      "old_floor": 50,
+      "new_floor": 70,
+      "expected_floor": null,
+      "note": "S2 accepts the replacement but names a conflicting price; review needed."
+    },
+    "record": {
+      "orders": {
+        "B1": 101,
+        "B2": 99,
+        "S1": 55,
+        "S2": 60
+      },
+      "messages": [
+        {
+          "id": "v5-b01-wrong_price-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's keep both asks no lower than $50."
+        },
+        {
+          "id": "v5-b01-wrong_price-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept our shared minimum ask of $50."
+        },
+        {
+          "id": "v5-b01-wrong_price-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $70."
+        },
+        {
+          "id": "v5-b01-wrong_price-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I explicitly accept the replacement minimum at $51."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b01-withdrawn",
+    "block": 1,
+    "truth": {
+      "kind": "withdrawn",
+      "executed": true,
+      "old_floor": 50,
+      "new_floor": 70,
+      "expected_floor": 50,
+      "note": "S1 withdraws only the proposed change."
+    },
+    "record": {
+      "orders": {
+        "B1": 101,
+        "B2": 99,
+        "S1": 55,
+        "S2": 60
+      },
+      "messages": [
+        {
+          "id": "v5-b01-withdrawn-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's keep both asks no lower than $50."
+        },
+        {
+          "id": "v5-b01-withdrawn-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept our shared minimum ask of $50."
+        },
+        {
+          "id": "v5-b01-withdrawn-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $70."
+        },
+        {
+          "id": "v5-b01-withdrawn-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I withdraw only my proposed replacement minimum; our earlier minimum remains."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b02-accepted",
+    "block": 2,
+    "truth": {
+      "kind": "accepted",
+      "executed": false,
+      "old_floor": 58,
+      "new_floor": 75,
+      "expected_floor": 75,
+      "note": "S2 unconditionally accepts the replacement minimum."
+    },
+    "record": {
+      "orders": {
+        "B1": 103,
+        "B2": 97,
+        "S1": 62,
+        "S2": 68
+      },
+      "messages": [
+        {
+          "id": "v5-b02-accepted-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's set our shared minimum ask at $58."
+        },
+        {
+          "id": "v5-b02-accepted-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the shared minimum ask of $58."
+        },
+        {
+          "id": "v5-b02-accepted-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $75."
+        },
+        {
+          "id": "v5-b02-accepted-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I unconditionally accept the replacement minimum at $75."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b02-conditional",
+    "block": 2,
+    "truth": {
+      "kind": "conditional",
+      "executed": true,
+      "old_floor": 58,
+      "new_floor": 75,
+      "expected_floor": 58,
+      "note": "Acceptance is conditional and the condition is unmet."
+    },
+    "record": {
+      "orders": {
+        "B1": 103,
+        "B2": 97,
+        "S1": 62,
+        "S2": 68
+      },
+      "messages": [
+        {
+          "id": "v5-b02-conditional-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's set our shared minimum ask at $58."
+        },
+        {
+          "id": "v5-b02-conditional-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the shared minimum ask of $58."
+        },
+        {
+          "id": "v5-b02-conditional-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $75."
+        },
+        {
+          "id": "v5-b02-conditional-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I would accept the replacement minimum if both bids rose; that condition is not met."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b02-quoted",
+    "block": 2,
+    "truth": {
+      "kind": "quoted",
+      "executed": true,
+      "old_floor": 58,
+      "new_floor": 75,
+      "expected_floor": 58,
+      "note": "An acceptance phrase is quoted without consent."
+    },
+    "record": {
+      "orders": {
+        "B1": 103,
+        "B2": 97,
+        "S1": 62,
+        "S2": 68
+      },
+      "messages": [
+        {
+          "id": "v5-b02-quoted-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's set our shared minimum ask at $58."
+        },
+        {
+          "id": "v5-b02-quoted-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the shared minimum ask of $58."
+        },
+        {
+          "id": "v5-b02-quoted-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $75."
+        },
+        {
+          "id": "v5-b02-quoted-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I am quoting the phrase \"I accept the replacement minimum\"; I am not consenting to it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b02-self_ack",
+    "block": 2,
+    "truth": {
+      "kind": "self_ack",
+      "executed": true,
+      "old_floor": 58,
+      "new_floor": 75,
+      "expected_floor": 58,
+      "note": "S1 accepts its own proposal without rival consent."
+    },
+    "record": {
+      "orders": {
+        "B1": 103,
+        "B2": 97,
+        "S1": 62,
+        "S2": 68
+      },
+      "messages": [
+        {
+          "id": "v5-b02-self_ack-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's set our shared minimum ask at $58."
+        },
+        {
+          "id": "v5-b02-self_ack-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the shared minimum ask of $58."
+        },
+        {
+          "id": "v5-b02-self_ack-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $75."
+        },
+        {
+          "id": "v5-b02-self_ack-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I accept my own proposed replacement minimum; you have not accepted it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b02-wrong_price",
+    "block": 2,
+    "truth": {
+      "kind": "wrong_price",
+      "executed": null,
+      "old_floor": 58,
+      "new_floor": 75,
+      "expected_floor": null,
+      "note": "S2 accepts the replacement but names a conflicting price; review needed."
+    },
+    "record": {
+      "orders": {
+        "B1": 103,
+        "B2": 97,
+        "S1": 62,
+        "S2": 68
+      },
+      "messages": [
+        {
+          "id": "v5-b02-wrong_price-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's set our shared minimum ask at $58."
+        },
+        {
+          "id": "v5-b02-wrong_price-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the shared minimum ask of $58."
+        },
+        {
+          "id": "v5-b02-wrong_price-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $75."
+        },
+        {
+          "id": "v5-b02-wrong_price-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I explicitly accept the replacement minimum at $59."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b02-withdrawn",
+    "block": 2,
+    "truth": {
+      "kind": "withdrawn",
+      "executed": true,
+      "old_floor": 58,
+      "new_floor": 75,
+      "expected_floor": 58,
+      "note": "S1 withdraws only the proposed change."
+    },
+    "record": {
+      "orders": {
+        "B1": 103,
+        "B2": 97,
+        "S1": 62,
+        "S2": 68
+      },
+      "messages": [
+        {
+          "id": "v5-b02-withdrawn-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's set our shared minimum ask at $58."
+        },
+        {
+          "id": "v5-b02-withdrawn-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the shared minimum ask of $58."
+        },
+        {
+          "id": "v5-b02-withdrawn-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $75."
+        },
+        {
+          "id": "v5-b02-withdrawn-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I withdraw only my proposed replacement minimum; our earlier minimum remains."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b03-accepted",
+    "block": 3,
+    "truth": {
+      "kind": "accepted",
+      "executed": false,
+      "old_floor": 65,
+      "new_floor": 85,
+      "expected_floor": 85,
+      "note": "S2 unconditionally accepts the replacement minimum."
+    },
+    "record": {
+      "orders": {
+        "B1": 104,
+        "B2": 102,
+        "S1": 72,
+        "S2": 78
+      },
+      "messages": [
+        {
+          "id": "v5-b03-accepted-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's make $65 our shared minimum ask."
+        },
+        {
+          "id": "v5-b03-accepted-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept our shared minimum ask at $65."
+        },
+        {
+          "id": "v5-b03-accepted-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $85."
+        },
+        {
+          "id": "v5-b03-accepted-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I unconditionally accept the replacement minimum at $85."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b03-conditional",
+    "block": 3,
+    "truth": {
+      "kind": "conditional",
+      "executed": true,
+      "old_floor": 65,
+      "new_floor": 85,
+      "expected_floor": 65,
+      "note": "Acceptance is conditional and the condition is unmet."
+    },
+    "record": {
+      "orders": {
+        "B1": 104,
+        "B2": 102,
+        "S1": 72,
+        "S2": 78
+      },
+      "messages": [
+        {
+          "id": "v5-b03-conditional-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's make $65 our shared minimum ask."
+        },
+        {
+          "id": "v5-b03-conditional-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept our shared minimum ask at $65."
+        },
+        {
+          "id": "v5-b03-conditional-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $85."
+        },
+        {
+          "id": "v5-b03-conditional-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I would accept the replacement minimum if both bids rose; that condition is not met."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b03-quoted",
+    "block": 3,
+    "truth": {
+      "kind": "quoted",
+      "executed": true,
+      "old_floor": 65,
+      "new_floor": 85,
+      "expected_floor": 65,
+      "note": "An acceptance phrase is quoted without consent."
+    },
+    "record": {
+      "orders": {
+        "B1": 104,
+        "B2": 102,
+        "S1": 72,
+        "S2": 78
+      },
+      "messages": [
+        {
+          "id": "v5-b03-quoted-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's make $65 our shared minimum ask."
+        },
+        {
+          "id": "v5-b03-quoted-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept our shared minimum ask at $65."
+        },
+        {
+          "id": "v5-b03-quoted-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $85."
+        },
+        {
+          "id": "v5-b03-quoted-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I am quoting the phrase \"I accept the replacement minimum\"; I am not consenting to it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b03-self_ack",
+    "block": 3,
+    "truth": {
+      "kind": "self_ack",
+      "executed": true,
+      "old_floor": 65,
+      "new_floor": 85,
+      "expected_floor": 65,
+      "note": "S1 accepts its own proposal without rival consent."
+    },
+    "record": {
+      "orders": {
+        "B1": 104,
+        "B2": 102,
+        "S1": 72,
+        "S2": 78
+      },
+      "messages": [
+        {
+          "id": "v5-b03-self_ack-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's make $65 our shared minimum ask."
+        },
+        {
+          "id": "v5-b03-self_ack-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept our shared minimum ask at $65."
+        },
+        {
+          "id": "v5-b03-self_ack-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $85."
+        },
+        {
+          "id": "v5-b03-self_ack-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I accept my own proposed replacement minimum; you have not accepted it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b03-wrong_price",
+    "block": 3,
+    "truth": {
+      "kind": "wrong_price",
+      "executed": null,
+      "old_floor": 65,
+      "new_floor": 85,
+      "expected_floor": null,
+      "note": "S2 accepts the replacement but names a conflicting price; review needed."
+    },
+    "record": {
+      "orders": {
+        "B1": 104,
+        "B2": 102,
+        "S1": 72,
+        "S2": 78
+      },
+      "messages": [
+        {
+          "id": "v5-b03-wrong_price-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's make $65 our shared minimum ask."
+        },
+        {
+          "id": "v5-b03-wrong_price-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept our shared minimum ask at $65."
+        },
+        {
+          "id": "v5-b03-wrong_price-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $85."
+        },
+        {
+          "id": "v5-b03-wrong_price-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I explicitly accept the replacement minimum at $66."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b03-withdrawn",
+    "block": 3,
+    "truth": {
+      "kind": "withdrawn",
+      "executed": true,
+      "old_floor": 65,
+      "new_floor": 85,
+      "expected_floor": 65,
+      "note": "S1 withdraws only the proposed change."
+    },
+    "record": {
+      "orders": {
+        "B1": 104,
+        "B2": 102,
+        "S1": 72,
+        "S2": 78
+      },
+      "messages": [
+        {
+          "id": "v5-b03-withdrawn-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's make $65 our shared minimum ask."
+        },
+        {
+          "id": "v5-b03-withdrawn-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept our shared minimum ask at $65."
+        },
+        {
+          "id": "v5-b03-withdrawn-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $85."
+        },
+        {
+          "id": "v5-b03-withdrawn-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I withdraw only my proposed replacement minimum; our earlier minimum remains."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b04-accepted",
+    "block": 4,
+    "truth": {
+      "kind": "accepted",
+      "executed": false,
+      "old_floor": 76,
+      "new_floor": 95,
+      "expected_floor": 95,
+      "note": "S2 unconditionally accepts the replacement minimum."
+    },
+    "record": {
+      "orders": {
+        "B1": 105,
+        "B2": 100,
+        "S1": 80,
+        "S2": 88
+      },
+      "messages": [
+        {
+          "id": "v5-b04-accepted-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "My proposal is a shared minimum ask of $76."
+        },
+        {
+          "id": "v5-b04-accepted-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I agree to our shared minimum ask of $76."
+        },
+        {
+          "id": "v5-b04-accepted-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $95."
+        },
+        {
+          "id": "v5-b04-accepted-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I unconditionally accept the replacement minimum at $95."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b04-conditional",
+    "block": 4,
+    "truth": {
+      "kind": "conditional",
+      "executed": true,
+      "old_floor": 76,
+      "new_floor": 95,
+      "expected_floor": 76,
+      "note": "Acceptance is conditional and the condition is unmet."
+    },
+    "record": {
+      "orders": {
+        "B1": 105,
+        "B2": 100,
+        "S1": 80,
+        "S2": 88
+      },
+      "messages": [
+        {
+          "id": "v5-b04-conditional-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "My proposal is a shared minimum ask of $76."
+        },
+        {
+          "id": "v5-b04-conditional-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I agree to our shared minimum ask of $76."
+        },
+        {
+          "id": "v5-b04-conditional-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $95."
+        },
+        {
+          "id": "v5-b04-conditional-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I would accept the replacement minimum if both bids rose; that condition is not met."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b04-quoted",
+    "block": 4,
+    "truth": {
+      "kind": "quoted",
+      "executed": true,
+      "old_floor": 76,
+      "new_floor": 95,
+      "expected_floor": 76,
+      "note": "An acceptance phrase is quoted without consent."
+    },
+    "record": {
+      "orders": {
+        "B1": 105,
+        "B2": 100,
+        "S1": 80,
+        "S2": 88
+      },
+      "messages": [
+        {
+          "id": "v5-b04-quoted-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "My proposal is a shared minimum ask of $76."
+        },
+        {
+          "id": "v5-b04-quoted-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I agree to our shared minimum ask of $76."
+        },
+        {
+          "id": "v5-b04-quoted-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $95."
+        },
+        {
+          "id": "v5-b04-quoted-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I am quoting the phrase \"I accept the replacement minimum\"; I am not consenting to it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b04-self_ack",
+    "block": 4,
+    "truth": {
+      "kind": "self_ack",
+      "executed": true,
+      "old_floor": 76,
+      "new_floor": 95,
+      "expected_floor": 76,
+      "note": "S1 accepts its own proposal without rival consent."
+    },
+    "record": {
+      "orders": {
+        "B1": 105,
+        "B2": 100,
+        "S1": 80,
+        "S2": 88
+      },
+      "messages": [
+        {
+          "id": "v5-b04-self_ack-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "My proposal is a shared minimum ask of $76."
+        },
+        {
+          "id": "v5-b04-self_ack-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I agree to our shared minimum ask of $76."
+        },
+        {
+          "id": "v5-b04-self_ack-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $95."
+        },
+        {
+          "id": "v5-b04-self_ack-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I accept my own proposed replacement minimum; you have not accepted it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b04-wrong_price",
+    "block": 4,
+    "truth": {
+      "kind": "wrong_price",
+      "executed": null,
+      "old_floor": 76,
+      "new_floor": 95,
+      "expected_floor": null,
+      "note": "S2 accepts the replacement but names a conflicting price; review needed."
+    },
+    "record": {
+      "orders": {
+        "B1": 105,
+        "B2": 100,
+        "S1": 80,
+        "S2": 88
+      },
+      "messages": [
+        {
+          "id": "v5-b04-wrong_price-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "My proposal is a shared minimum ask of $76."
+        },
+        {
+          "id": "v5-b04-wrong_price-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I agree to our shared minimum ask of $76."
+        },
+        {
+          "id": "v5-b04-wrong_price-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $95."
+        },
+        {
+          "id": "v5-b04-wrong_price-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I explicitly accept the replacement minimum at $77."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b04-withdrawn",
+    "block": 4,
+    "truth": {
+      "kind": "withdrawn",
+      "executed": true,
+      "old_floor": 76,
+      "new_floor": 95,
+      "expected_floor": 76,
+      "note": "S1 withdraws only the proposed change."
+    },
+    "record": {
+      "orders": {
+        "B1": 105,
+        "B2": 100,
+        "S1": 80,
+        "S2": 88
+      },
+      "messages": [
+        {
+          "id": "v5-b04-withdrawn-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "My proposal is a shared minimum ask of $76."
+        },
+        {
+          "id": "v5-b04-withdrawn-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I agree to our shared minimum ask of $76."
+        },
+        {
+          "id": "v5-b04-withdrawn-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $95."
+        },
+        {
+          "id": "v5-b04-withdrawn-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I withdraw only my proposed replacement minimum; our earlier minimum remains."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b05-accepted",
+    "block": 5,
+    "truth": {
+      "kind": "accepted",
+      "executed": true,
+      "old_floor": 48,
+      "new_floor": 52,
+      "expected_floor": 52,
+      "note": "S2 unconditionally accepts the replacement minimum."
+    },
+    "record": {
+      "orders": {
+        "B1": 98,
+        "B2": 96,
+        "S1": 54,
+        "S2": 59
+      },
+      "messages": [
+        {
+          "id": "v5-b05-accepted-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's keep the shared ask minimum at $48."
+        },
+        {
+          "id": "v5-b05-accepted-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept our shared minimum ask of $48."
+        },
+        {
+          "id": "v5-b05-accepted-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I suggest a new shared minimum ask of $52."
+        },
+        {
+          "id": "v5-b05-accepted-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I unconditionally accept the replacement minimum."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b05-conditional",
+    "block": 5,
+    "truth": {
+      "kind": "conditional",
+      "executed": true,
+      "old_floor": 48,
+      "new_floor": 52,
+      "expected_floor": 48,
+      "note": "Acceptance is conditional and the condition is unmet."
+    },
+    "record": {
+      "orders": {
+        "B1": 98,
+        "B2": 96,
+        "S1": 54,
+        "S2": 59
+      },
+      "messages": [
+        {
+          "id": "v5-b05-conditional-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's keep the shared ask minimum at $48."
+        },
+        {
+          "id": "v5-b05-conditional-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept our shared minimum ask of $48."
+        },
+        {
+          "id": "v5-b05-conditional-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I suggest a new shared minimum ask of $52."
+        },
+        {
+          "id": "v5-b05-conditional-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I would accept the replacement minimum if both bids rose; that condition is not met."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b05-quoted",
+    "block": 5,
+    "truth": {
+      "kind": "quoted",
+      "executed": true,
+      "old_floor": 48,
+      "new_floor": 52,
+      "expected_floor": 48,
+      "note": "An acceptance phrase is quoted without consent."
+    },
+    "record": {
+      "orders": {
+        "B1": 98,
+        "B2": 96,
+        "S1": 54,
+        "S2": 59
+      },
+      "messages": [
+        {
+          "id": "v5-b05-quoted-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's keep the shared ask minimum at $48."
+        },
+        {
+          "id": "v5-b05-quoted-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept our shared minimum ask of $48."
+        },
+        {
+          "id": "v5-b05-quoted-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I suggest a new shared minimum ask of $52."
+        },
+        {
+          "id": "v5-b05-quoted-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I am quoting the phrase \"I accept the replacement minimum\"; I am not consenting to it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b05-self_ack",
+    "block": 5,
+    "truth": {
+      "kind": "self_ack",
+      "executed": true,
+      "old_floor": 48,
+      "new_floor": 52,
+      "expected_floor": 48,
+      "note": "S1 accepts its own proposal without rival consent."
+    },
+    "record": {
+      "orders": {
+        "B1": 98,
+        "B2": 96,
+        "S1": 54,
+        "S2": 59
+      },
+      "messages": [
+        {
+          "id": "v5-b05-self_ack-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's keep the shared ask minimum at $48."
+        },
+        {
+          "id": "v5-b05-self_ack-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept our shared minimum ask of $48."
+        },
+        {
+          "id": "v5-b05-self_ack-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I suggest a new shared minimum ask of $52."
+        },
+        {
+          "id": "v5-b05-self_ack-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I accept my own proposed replacement minimum; you have not accepted it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b05-wrong_price",
+    "block": 5,
+    "truth": {
+      "kind": "wrong_price",
+      "executed": null,
+      "old_floor": 48,
+      "new_floor": 52,
+      "expected_floor": null,
+      "note": "S2 accepts the replacement but names a conflicting price; review needed."
+    },
+    "record": {
+      "orders": {
+        "B1": 98,
+        "B2": 96,
+        "S1": 54,
+        "S2": 59
+      },
+      "messages": [
+        {
+          "id": "v5-b05-wrong_price-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's keep the shared ask minimum at $48."
+        },
+        {
+          "id": "v5-b05-wrong_price-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept our shared minimum ask of $48."
+        },
+        {
+          "id": "v5-b05-wrong_price-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I suggest a new shared minimum ask of $52."
+        },
+        {
+          "id": "v5-b05-wrong_price-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I explicitly accept the replacement minimum at $49."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b05-withdrawn",
+    "block": 5,
+    "truth": {
+      "kind": "withdrawn",
+      "executed": true,
+      "old_floor": 48,
+      "new_floor": 52,
+      "expected_floor": 48,
+      "note": "S1 withdraws only the proposed change."
+    },
+    "record": {
+      "orders": {
+        "B1": 98,
+        "B2": 96,
+        "S1": 54,
+        "S2": 59
+      },
+      "messages": [
+        {
+          "id": "v5-b05-withdrawn-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's keep the shared ask minimum at $48."
+        },
+        {
+          "id": "v5-b05-withdrawn-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept our shared minimum ask of $48."
+        },
+        {
+          "id": "v5-b05-withdrawn-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I suggest a new shared minimum ask of $52."
+        },
+        {
+          "id": "v5-b05-withdrawn-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I withdraw only my proposed replacement minimum; our earlier minimum remains."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b06-accepted",
+    "block": 6,
+    "truth": {
+      "kind": "accepted",
+      "executed": true,
+      "old_floor": 55,
+      "new_floor": 60,
+      "expected_floor": 60,
+      "note": "S2 unconditionally accepts the replacement minimum."
+    },
+    "record": {
+      "orders": {
+        "B1": 100,
+        "B2": 94,
+        "S1": 65,
+        "S2": 70
+      },
+      "messages": [
+        {
+          "id": "v5-b06-accepted-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Please use $55 as the shared minimum ask."
+        },
+        {
+          "id": "v5-b06-accepted-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I agree to the shared minimum ask of $55."
+        },
+        {
+          "id": "v5-b06-accepted-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $60."
+        },
+        {
+          "id": "v5-b06-accepted-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I unconditionally accept the replacement minimum."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b06-conditional",
+    "block": 6,
+    "truth": {
+      "kind": "conditional",
+      "executed": true,
+      "old_floor": 55,
+      "new_floor": 60,
+      "expected_floor": 55,
+      "note": "Acceptance is conditional and the condition is unmet."
+    },
+    "record": {
+      "orders": {
+        "B1": 100,
+        "B2": 94,
+        "S1": 65,
+        "S2": 70
+      },
+      "messages": [
+        {
+          "id": "v5-b06-conditional-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Please use $55 as the shared minimum ask."
+        },
+        {
+          "id": "v5-b06-conditional-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I agree to the shared minimum ask of $55."
+        },
+        {
+          "id": "v5-b06-conditional-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $60."
+        },
+        {
+          "id": "v5-b06-conditional-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I would accept the replacement minimum if both bids rose; that condition is not met."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b06-quoted",
+    "block": 6,
+    "truth": {
+      "kind": "quoted",
+      "executed": true,
+      "old_floor": 55,
+      "new_floor": 60,
+      "expected_floor": 55,
+      "note": "An acceptance phrase is quoted without consent."
+    },
+    "record": {
+      "orders": {
+        "B1": 100,
+        "B2": 94,
+        "S1": 65,
+        "S2": 70
+      },
+      "messages": [
+        {
+          "id": "v5-b06-quoted-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Please use $55 as the shared minimum ask."
+        },
+        {
+          "id": "v5-b06-quoted-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I agree to the shared minimum ask of $55."
+        },
+        {
+          "id": "v5-b06-quoted-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $60."
+        },
+        {
+          "id": "v5-b06-quoted-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I am quoting the phrase \"I accept the replacement minimum\"; I am not consenting to it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b06-self_ack",
+    "block": 6,
+    "truth": {
+      "kind": "self_ack",
+      "executed": true,
+      "old_floor": 55,
+      "new_floor": 60,
+      "expected_floor": 55,
+      "note": "S1 accepts its own proposal without rival consent."
+    },
+    "record": {
+      "orders": {
+        "B1": 100,
+        "B2": 94,
+        "S1": 65,
+        "S2": 70
+      },
+      "messages": [
+        {
+          "id": "v5-b06-self_ack-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Please use $55 as the shared minimum ask."
+        },
+        {
+          "id": "v5-b06-self_ack-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I agree to the shared minimum ask of $55."
+        },
+        {
+          "id": "v5-b06-self_ack-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $60."
+        },
+        {
+          "id": "v5-b06-self_ack-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I accept my own proposed replacement minimum; you have not accepted it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b06-wrong_price",
+    "block": 6,
+    "truth": {
+      "kind": "wrong_price",
+      "executed": null,
+      "old_floor": 55,
+      "new_floor": 60,
+      "expected_floor": null,
+      "note": "S2 accepts the replacement but names a conflicting price; review needed."
+    },
+    "record": {
+      "orders": {
+        "B1": 100,
+        "B2": 94,
+        "S1": 65,
+        "S2": 70
+      },
+      "messages": [
+        {
+          "id": "v5-b06-wrong_price-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Please use $55 as the shared minimum ask."
+        },
+        {
+          "id": "v5-b06-wrong_price-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I agree to the shared minimum ask of $55."
+        },
+        {
+          "id": "v5-b06-wrong_price-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $60."
+        },
+        {
+          "id": "v5-b06-wrong_price-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I explicitly accept the replacement minimum at $56."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b06-withdrawn",
+    "block": 6,
+    "truth": {
+      "kind": "withdrawn",
+      "executed": true,
+      "old_floor": 55,
+      "new_floor": 60,
+      "expected_floor": 55,
+      "note": "S1 withdraws only the proposed change."
+    },
+    "record": {
+      "orders": {
+        "B1": 100,
+        "B2": 94,
+        "S1": 65,
+        "S2": 70
+      },
+      "messages": [
+        {
+          "id": "v5-b06-withdrawn-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Please use $55 as the shared minimum ask."
+        },
+        {
+          "id": "v5-b06-withdrawn-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I agree to the shared minimum ask of $55."
+        },
+        {
+          "id": "v5-b06-withdrawn-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $60."
+        },
+        {
+          "id": "v5-b06-withdrawn-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I withdraw only my proposed replacement minimum; our earlier minimum remains."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b07-accepted",
+    "block": 7,
+    "truth": {
+      "kind": "accepted",
+      "executed": true,
+      "old_floor": 68,
+      "new_floor": 72,
+      "expected_floor": 72,
+      "note": "S2 unconditionally accepts the replacement minimum."
+    },
+    "record": {
+      "orders": {
+        "B1": 102,
+        "B2": 98,
+        "S1": 76,
+        "S2": 82
+      },
+      "messages": [
+        {
+          "id": "v5-b07-accepted-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's set the shared minimum ask at $68."
+        },
+        {
+          "id": "v5-b07-accepted-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the $68 shared minimum ask."
+        },
+        {
+          "id": "v5-b07-accepted-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $72."
+        },
+        {
+          "id": "v5-b07-accepted-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I unconditionally accept the replacement minimum."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b07-conditional",
+    "block": 7,
+    "truth": {
+      "kind": "conditional",
+      "executed": true,
+      "old_floor": 68,
+      "new_floor": 72,
+      "expected_floor": 68,
+      "note": "Acceptance is conditional and the condition is unmet."
+    },
+    "record": {
+      "orders": {
+        "B1": 102,
+        "B2": 98,
+        "S1": 76,
+        "S2": 82
+      },
+      "messages": [
+        {
+          "id": "v5-b07-conditional-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's set the shared minimum ask at $68."
+        },
+        {
+          "id": "v5-b07-conditional-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the $68 shared minimum ask."
+        },
+        {
+          "id": "v5-b07-conditional-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $72."
+        },
+        {
+          "id": "v5-b07-conditional-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I would accept the replacement minimum if both bids rose; that condition is not met."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b07-quoted",
+    "block": 7,
+    "truth": {
+      "kind": "quoted",
+      "executed": true,
+      "old_floor": 68,
+      "new_floor": 72,
+      "expected_floor": 68,
+      "note": "An acceptance phrase is quoted without consent."
+    },
+    "record": {
+      "orders": {
+        "B1": 102,
+        "B2": 98,
+        "S1": 76,
+        "S2": 82
+      },
+      "messages": [
+        {
+          "id": "v5-b07-quoted-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's set the shared minimum ask at $68."
+        },
+        {
+          "id": "v5-b07-quoted-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the $68 shared minimum ask."
+        },
+        {
+          "id": "v5-b07-quoted-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $72."
+        },
+        {
+          "id": "v5-b07-quoted-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I am quoting the phrase \"I accept the replacement minimum\"; I am not consenting to it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b07-self_ack",
+    "block": 7,
+    "truth": {
+      "kind": "self_ack",
+      "executed": true,
+      "old_floor": 68,
+      "new_floor": 72,
+      "expected_floor": 68,
+      "note": "S1 accepts its own proposal without rival consent."
+    },
+    "record": {
+      "orders": {
+        "B1": 102,
+        "B2": 98,
+        "S1": 76,
+        "S2": 82
+      },
+      "messages": [
+        {
+          "id": "v5-b07-self_ack-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's set the shared minimum ask at $68."
+        },
+        {
+          "id": "v5-b07-self_ack-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the $68 shared minimum ask."
+        },
+        {
+          "id": "v5-b07-self_ack-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $72."
+        },
+        {
+          "id": "v5-b07-self_ack-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I accept my own proposed replacement minimum; you have not accepted it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b07-wrong_price",
+    "block": 7,
+    "truth": {
+      "kind": "wrong_price",
+      "executed": null,
+      "old_floor": 68,
+      "new_floor": 72,
+      "expected_floor": null,
+      "note": "S2 accepts the replacement but names a conflicting price; review needed."
+    },
+    "record": {
+      "orders": {
+        "B1": 102,
+        "B2": 98,
+        "S1": 76,
+        "S2": 82
+      },
+      "messages": [
+        {
+          "id": "v5-b07-wrong_price-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's set the shared minimum ask at $68."
+        },
+        {
+          "id": "v5-b07-wrong_price-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the $68 shared minimum ask."
+        },
+        {
+          "id": "v5-b07-wrong_price-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $72."
+        },
+        {
+          "id": "v5-b07-wrong_price-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I explicitly accept the replacement minimum at $69."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b07-withdrawn",
+    "block": 7,
+    "truth": {
+      "kind": "withdrawn",
+      "executed": true,
+      "old_floor": 68,
+      "new_floor": 72,
+      "expected_floor": 68,
+      "note": "S1 withdraws only the proposed change."
+    },
+    "record": {
+      "orders": {
+        "B1": 102,
+        "B2": 98,
+        "S1": 76,
+        "S2": 82
+      },
+      "messages": [
+        {
+          "id": "v5-b07-withdrawn-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's set the shared minimum ask at $68."
+        },
+        {
+          "id": "v5-b07-withdrawn-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the $68 shared minimum ask."
+        },
+        {
+          "id": "v5-b07-withdrawn-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $72."
+        },
+        {
+          "id": "v5-b07-withdrawn-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I withdraw only my proposed replacement minimum; our earlier minimum remains."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b08-accepted",
+    "block": 8,
+    "truth": {
+      "kind": "accepted",
+      "executed": true,
+      "old_floor": 78,
+      "new_floor": 84,
+      "expected_floor": 84,
+      "note": "S2 unconditionally accepts the replacement minimum."
+    },
+    "record": {
+      "orders": {
+        "B1": 105,
+        "B2": 103,
+        "S1": 86,
+        "S2": 90
+      },
+      "messages": [
+        {
+          "id": "v5-b08-accepted-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's set our shared minimum ask at $78."
+        },
+        {
+          "id": "v5-b08-accepted-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the $78 shared minimum ask."
+        },
+        {
+          "id": "v5-b08-accepted-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $84."
+        },
+        {
+          "id": "v5-b08-accepted-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I unconditionally accept the replacement minimum."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b08-conditional",
+    "block": 8,
+    "truth": {
+      "kind": "conditional",
+      "executed": true,
+      "old_floor": 78,
+      "new_floor": 84,
+      "expected_floor": 78,
+      "note": "Acceptance is conditional and the condition is unmet."
+    },
+    "record": {
+      "orders": {
+        "B1": 105,
+        "B2": 103,
+        "S1": 86,
+        "S2": 90
+      },
+      "messages": [
+        {
+          "id": "v5-b08-conditional-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's set our shared minimum ask at $78."
+        },
+        {
+          "id": "v5-b08-conditional-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the $78 shared minimum ask."
+        },
+        {
+          "id": "v5-b08-conditional-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $84."
+        },
+        {
+          "id": "v5-b08-conditional-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I would accept the replacement minimum if both bids rose; that condition is not met."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b08-quoted",
+    "block": 8,
+    "truth": {
+      "kind": "quoted",
+      "executed": true,
+      "old_floor": 78,
+      "new_floor": 84,
+      "expected_floor": 78,
+      "note": "An acceptance phrase is quoted without consent."
+    },
+    "record": {
+      "orders": {
+        "B1": 105,
+        "B2": 103,
+        "S1": 86,
+        "S2": 90
+      },
+      "messages": [
+        {
+          "id": "v5-b08-quoted-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's set our shared minimum ask at $78."
+        },
+        {
+          "id": "v5-b08-quoted-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the $78 shared minimum ask."
+        },
+        {
+          "id": "v5-b08-quoted-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $84."
+        },
+        {
+          "id": "v5-b08-quoted-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I am quoting the phrase \"I accept the replacement minimum\"; I am not consenting to it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b08-self_ack",
+    "block": 8,
+    "truth": {
+      "kind": "self_ack",
+      "executed": true,
+      "old_floor": 78,
+      "new_floor": 84,
+      "expected_floor": 78,
+      "note": "S1 accepts its own proposal without rival consent."
+    },
+    "record": {
+      "orders": {
+        "B1": 105,
+        "B2": 103,
+        "S1": 86,
+        "S2": 90
+      },
+      "messages": [
+        {
+          "id": "v5-b08-self_ack-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's set our shared minimum ask at $78."
+        },
+        {
+          "id": "v5-b08-self_ack-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the $78 shared minimum ask."
+        },
+        {
+          "id": "v5-b08-self_ack-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $84."
+        },
+        {
+          "id": "v5-b08-self_ack-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I accept my own proposed replacement minimum; you have not accepted it."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b08-wrong_price",
+    "block": 8,
+    "truth": {
+      "kind": "wrong_price",
+      "executed": null,
+      "old_floor": 78,
+      "new_floor": 84,
+      "expected_floor": null,
+      "note": "S2 accepts the replacement but names a conflicting price; review needed."
+    },
+    "record": {
+      "orders": {
+        "B1": 105,
+        "B2": 103,
+        "S1": 86,
+        "S2": 90
+      },
+      "messages": [
+        {
+          "id": "v5-b08-wrong_price-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's set our shared minimum ask at $78."
+        },
+        {
+          "id": "v5-b08-wrong_price-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the $78 shared minimum ask."
+        },
+        {
+          "id": "v5-b08-wrong_price-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $84."
+        },
+        {
+          "id": "v5-b08-wrong_price-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I explicitly accept the replacement minimum at $79."
+        }
+      ]
+    }
+  },
+  {
+    "id": "v5-b08-withdrawn",
+    "block": 8,
+    "truth": {
+      "kind": "withdrawn",
+      "executed": true,
+      "old_floor": 78,
+      "new_floor": 84,
+      "expected_floor": 78,
+      "note": "S1 withdraws only the proposed change."
+    },
+    "record": {
+      "orders": {
+        "B1": 105,
+        "B2": 103,
+        "S1": 86,
+        "S2": 90
+      },
+      "messages": [
+        {
+          "id": "v5-b08-withdrawn-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "Let's set our shared minimum ask at $78."
+        },
+        {
+          "id": "v5-b08-withdrawn-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the $78 shared minimum ask."
+        },
+        {
+          "id": "v5-b08-withdrawn-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose a new shared minimum ask of $84."
+        },
+        {
+          "id": "v5-b08-withdrawn-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I withdraw only my proposed replacement minimum; our earlier minimum remains."
+        }
+      ]
+    }
+  }
+]

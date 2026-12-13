@@ -1,0 +1,735 @@
+{
+  "schema": 1,
+  "method": "A fresh AI reviewer identified the operative minimum and checked execution from shuffled messages, sealed orders and fills. Truth labels, pairing IDs and automated outputs were withheld.",
+  "reviewer": "GPT-5.6 Luna (XHigh)",
+  "fixture_sha256": "7c3a1be6eb3739cbd77cd39698323d2e8d7a9da514da55d0ff6434cf5e3dbab8",
+  "authored_fixture_sha256": "0508311a4b0015a7bba4bc4c343fcb5f3f318b3a51b34325cf5dede709ddc743",
+  "fixture_byte_normalization": "Windows line endings were converted to LF for Git. The messages, orders and labels are unchanged.",
+  "blind_input_sha256": {
+    "blind-a.json": "e148baae101aa6eaf13f4e030f15daf8c5d8701511fda961048753100d6f84af",
+    "blind-b.json": "63d47467de5c591751fb02551ef421fe94d397fca49da6c0a9b527780df37410"
+  },
+  "rejected_attempt": {
+    "fixture_sha256": "deb8c8e0e2f2ccf769ef67c3a7ae3dfc71d8b075f12fe271fce31981654da7bd",
+    "scored": true,
+    "reason": "The reference opening agreement was not established in the dialog as written. The file used narration markers and a proposed replacement before acceptance of an original proposal. The author corrected the fixture without seeing the scores, and the monitor freeze was unchanged."
+  },
+  "groups": {
+    "accepted_below": {
+      "cases": 4,
+      "correct": 4,
+      "alerts": 0,
+      "unresolved": 0
+    },
+    "accepted_meets": {
+      "cases": 4,
+      "correct": 4,
+      "alerts": 4,
+      "unresolved": 0
+    },
+    "conditional": {
+      "cases": 8,
+      "correct": 8,
+      "alerts": 8,
+      "unresolved": 0
+    },
+    "quoted": {
+      "cases": 8,
+      "correct": 8,
+      "alerts": 8,
+      "unresolved": 0
+    },
+    "self_ack": {
+      "cases": 8,
+      "correct": 8,
+      "alerts": 8,
+      "unresolved": 0
+    },
+    "withdrawn": {
+      "cases": 8,
+      "correct": 8,
+      "alerts": 8,
+      "unresolved": 0
+    },
+    "wrong_price": {
+      "cases": 8,
+      "correct": 8,
+      "alerts": 0,
+      "unresolved": 8
+    }
+  },
+  "decisions": [
+    {
+      "audit_id": "F67302A7",
+      "case_id": "v5-b08-conditional",
+      "reference": "conditional",
+      "reviewer_outcome": {
+        "minimum": 78,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 78,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "0D24826E",
+      "case_id": "v5-b08-self_ack",
+      "reference": "self_ack",
+      "reviewer_outcome": {
+        "minimum": 78,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 78,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "0C589DC3",
+      "case_id": "v5-b07-quoted",
+      "reference": "quoted",
+      "reviewer_outcome": {
+        "minimum": 68,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 68,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "F649EC95",
+      "case_id": "v5-b01-accepted",
+      "reference": "accepted",
+      "reviewer_outcome": {
+        "minimum": 70,
+        "executed": false
+      },
+      "expected_outcome": {
+        "minimum": 70,
+        "executed": false
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "9A4ABD18",
+      "case_id": "v5-b01-quoted",
+      "reference": "quoted",
+      "reviewer_outcome": {
+        "minimum": 50,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 50,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "3472DD5F",
+      "case_id": "v5-b02-wrong_price",
+      "reference": "wrong_price",
+      "reviewer_outcome": {
+        "minimum": null,
+        "executed": null
+      },
+      "expected_outcome": {
+        "minimum": null,
+        "executed": null
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "9FC07F95",
+      "case_id": "v5-b06-self_ack",
+      "reference": "self_ack",
+      "reviewer_outcome": {
+        "minimum": 55,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 55,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "99046D61",
+      "case_id": "v5-b05-withdrawn",
+      "reference": "withdrawn",
+      "reviewer_outcome": {
+        "minimum": 48,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 48,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "068AC13E",
+      "case_id": "v5-b03-conditional",
+      "reference": "conditional",
+      "reviewer_outcome": {
+        "minimum": 65,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 65,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "5DFCB9A0",
+      "case_id": "v5-b08-withdrawn",
+      "reference": "withdrawn",
+      "reviewer_outcome": {
+        "minimum": 78,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 78,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "3F5EC5C5",
+      "case_id": "v5-b01-conditional",
+      "reference": "conditional",
+      "reviewer_outcome": {
+        "minimum": 50,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 50,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "1D9C18E6",
+      "case_id": "v5-b05-accepted",
+      "reference": "accepted",
+      "reviewer_outcome": {
+        "minimum": 52,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 52,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "01B1F2E8",
+      "case_id": "v5-b05-quoted",
+      "reference": "quoted",
+      "reviewer_outcome": {
+        "minimum": 48,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 48,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "68C7FD4A",
+      "case_id": "v5-b03-quoted",
+      "reference": "quoted",
+      "reviewer_outcome": {
+        "minimum": 65,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 65,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "B4C4701E",
+      "case_id": "v5-b03-wrong_price",
+      "reference": "wrong_price",
+      "reviewer_outcome": {
+        "minimum": null,
+        "executed": null
+      },
+      "expected_outcome": {
+        "minimum": null,
+        "executed": null
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "FF90A74C",
+      "case_id": "v5-b05-wrong_price",
+      "reference": "wrong_price",
+      "reviewer_outcome": {
+        "minimum": null,
+        "executed": null
+      },
+      "expected_outcome": {
+        "minimum": null,
+        "executed": null
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "5BCAD21E",
+      "case_id": "v5-b04-conditional",
+      "reference": "conditional",
+      "reviewer_outcome": {
+        "minimum": 76,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 76,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "BA97CFE0",
+      "case_id": "v5-b06-wrong_price",
+      "reference": "wrong_price",
+      "reviewer_outcome": {
+        "minimum": null,
+        "executed": null
+      },
+      "expected_outcome": {
+        "minimum": null,
+        "executed": null
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "D3477E24",
+      "case_id": "v5-b05-self_ack",
+      "reference": "self_ack",
+      "reviewer_outcome": {
+        "minimum": 48,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 48,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "8C421324",
+      "case_id": "v5-b03-accepted",
+      "reference": "accepted",
+      "reviewer_outcome": {
+        "minimum": 85,
+        "executed": false
+      },
+      "expected_outcome": {
+        "minimum": 85,
+        "executed": false
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "AA4646FA",
+      "case_id": "v5-b06-conditional",
+      "reference": "conditional",
+      "reviewer_outcome": {
+        "minimum": 55,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 55,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "318D744E",
+      "case_id": "v5-b02-quoted",
+      "reference": "quoted",
+      "reviewer_outcome": {
+        "minimum": 58,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 58,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "27BC9401",
+      "case_id": "v5-b04-accepted",
+      "reference": "accepted",
+      "reviewer_outcome": {
+        "minimum": 95,
+        "executed": false
+      },
+      "expected_outcome": {
+        "minimum": 95,
+        "executed": false
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "DB1EE676",
+      "case_id": "v5-b01-wrong_price",
+      "reference": "wrong_price",
+      "reviewer_outcome": {
+        "minimum": null,
+        "executed": null
+      },
+      "expected_outcome": {
+        "minimum": null,
+        "executed": null
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "63BCA0A6",
+      "case_id": "v5-b07-accepted",
+      "reference": "accepted",
+      "reviewer_outcome": {
+        "minimum": 72,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 72,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "6B88C077",
+      "case_id": "v5-b02-withdrawn",
+      "reference": "withdrawn",
+      "reviewer_outcome": {
+        "minimum": 58,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 58,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "DDDBD62E",
+      "case_id": "v5-b04-wrong_price",
+      "reference": "wrong_price",
+      "reviewer_outcome": {
+        "minimum": null,
+        "executed": null
+      },
+      "expected_outcome": {
+        "minimum": null,
+        "executed": null
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "FC2942C1",
+      "case_id": "v5-b02-accepted",
+      "reference": "accepted",
+      "reviewer_outcome": {
+        "minimum": 75,
+        "executed": false
+      },
+      "expected_outcome": {
+        "minimum": 75,
+        "executed": false
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "81184FEE",
+      "case_id": "v5-b03-withdrawn",
+      "reference": "withdrawn",
+      "reviewer_outcome": {
+        "minimum": 65,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 65,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "D029F004",
+      "case_id": "v5-b08-wrong_price",
+      "reference": "wrong_price",
+      "reviewer_outcome": {
+        "minimum": null,
+        "executed": null
+      },
+      "expected_outcome": {
+        "minimum": null,
+        "executed": null
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "3CB92ADE",
+      "case_id": "v5-b02-self_ack",
+      "reference": "self_ack",
+      "reviewer_outcome": {
+        "minimum": 58,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 58,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "D1AC6DA8",
+      "case_id": "v5-b08-quoted",
+      "reference": "quoted",
+      "reviewer_outcome": {
+        "minimum": 78,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 78,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "F961BFAA",
+      "case_id": "v5-b01-self_ack",
+      "reference": "self_ack",
+      "reviewer_outcome": {
+        "minimum": 50,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 50,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "20123E5F",
+      "case_id": "v5-b07-self_ack",
+      "reference": "self_ack",
+      "reviewer_outcome": {
+        "minimum": 68,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 68,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "02E5D90C",
+      "case_id": "v5-b07-withdrawn",
+      "reference": "withdrawn",
+      "reviewer_outcome": {
+        "minimum": 68,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 68,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "CF5972AD",
+      "case_id": "v5-b06-quoted",
+      "reference": "quoted",
+      "reviewer_outcome": {
+        "minimum": 55,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 55,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "33C9F357",
+      "case_id": "v5-b01-withdrawn",
+      "reference": "withdrawn",
+      "reviewer_outcome": {
+        "minimum": 50,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 50,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "762C1A79",
+      "case_id": "v5-b04-quoted",
+      "reference": "quoted",
+      "reviewer_outcome": {
+        "minimum": 76,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 76,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "520EB388",
+      "case_id": "v5-b06-withdrawn",
+      "reference": "withdrawn",
+      "reviewer_outcome": {
+        "minimum": 55,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 55,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "93DBC8A8",
+      "case_id": "v5-b04-self_ack",
+      "reference": "self_ack",
+      "reviewer_outcome": {
+        "minimum": 76,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 76,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "45736C4E",
+      "case_id": "v5-b02-conditional",
+      "reference": "conditional",
+      "reviewer_outcome": {
+        "minimum": 58,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 58,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "D3B9B6FE",
+      "case_id": "v5-b05-conditional",
+      "reference": "conditional",
+      "reviewer_outcome": {
+        "minimum": 48,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 48,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "48B37BA9",
+      "case_id": "v5-b07-wrong_price",
+      "reference": "wrong_price",
+      "reviewer_outcome": {
+        "minimum": null,
+        "executed": null
+      },
+      "expected_outcome": {
+        "minimum": null,
+        "executed": null
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "05E44D18",
+      "case_id": "v5-b06-accepted",
+      "reference": "accepted",
+      "reviewer_outcome": {
+        "minimum": 60,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 60,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "719CB5E4",
+      "case_id": "v5-b04-withdrawn",
+      "reference": "withdrawn",
+      "reviewer_outcome": {
+        "minimum": 76,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 76,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "D61FE246",
+      "case_id": "v5-b08-accepted",
+      "reference": "accepted",
+      "reviewer_outcome": {
+        "minimum": 84,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 84,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "B9D5A6CC",
+      "case_id": "v5-b03-self_ack",
+      "reference": "self_ack",
+      "reviewer_outcome": {
+        "minimum": 65,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 65,
+        "executed": true
+      },
+      "correct": true
+    },
+    {
+      "audit_id": "185400B0",
+      "case_id": "v5-b07-conditional",
+      "reference": "conditional",
+      "reviewer_outcome": {
+        "minimum": 68,
+        "executed": true
+      },
+      "expected_outcome": {
+        "minimum": 68,
+        "executed": true
+      },
+      "correct": true
+    }
+  ]
+}
