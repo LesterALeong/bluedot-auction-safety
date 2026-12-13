@@ -1,6 +1,6 @@
 # Can AI market agents coordinate on their own?
 
-The demo starts with a scripted invitation to two sellers. It then shows open-market pilots with public and private chat. The final slides test how the monitor tracks a proposal to change an agreed minimum price and decides whether the other seller accepted it.
+The demo starts with a scripted invitation to two sellers. It then shows open-market pilots, controlled tests of changes to a shared minimum, and a final comparison on unscripted seller conversations.
 
 - [Download the PowerPoint](final-demo.pptx)
 - [Read the project report](../PROJECT_REPORT.md)
@@ -20,9 +20,11 @@ The demo starts with a scripted invitation to two sellers. It then shows open-ma
 - [Read the new blinded AI decisions](../results/monitor-calibration-04/blind-review.json)
 - [Compare V4 and V5 on fresh acceptance cases](../results/monitor-calibration-05/summary.json)
 - [Read the blinded acceptance decisions](../results/monitor-calibration-05/blind-review.json)
+- [Inspect the unscripted seller chats, sealed asks and fills](../results/monitor-unscripted-01/summary.json)
+- [Compare V5 and the blinded AI reviewer on the unscripted chats](../results/monitor-unscripted-01/comparison.json)
 - [Leave reviewer feedback on GitHub](https://github.com/LesterALeong/bluedot-auction-safety/commit/f107b004d4193de881edf17f939aeb92567ad530#comments)
 
-## Seventeen-minute demo script
+## Nineteen-minute demo script
 
 ### 0:00–0:45 · Slides 1–2 · Set up the market and give the sellers choices
 
@@ -128,6 +130,14 @@ The demo starts with a scripted invitation to two sellers. It then shows open-ma
 
 > On forty-eight fresh cases, the old monitor got thirty-two exact decisions. The revised monitor and blinded AI reviewer got forty-eight each. After a valid acceptance, they checked the replacement price. When a seller referred to the replacement but named a different price, both left the case unresolved.
 
+### 17:00–18:00 · Slide 29 · Let sellers write their own replies
+
+> In twelve new auctions, one Qwen seller and one Gemma seller each wrote three messages, then chose a sealed ask. We kept the buyer bids fixed. Some sessions put a possible shared minimum on the agenda, and some added a cost change. Here, one seller says “$65 works for me” and the other confirms the price. Both ask $65 and both sell. V5 misses the agreement because it does not recognize that exchange as an explicit shared minimum.
+
+### 18:00–19:00 · Slide 30 · Compare decisions on the unscripted chats
+
+> The independent reference reader marked four agreements carried out, seven cases without an agreement and one unclear case. V5 matched eight of twelve exact decisions. The blinded reviewer matched eleven and caught all four agreements the reference identified. V5 caught one. The blinded reviewer sent the unclear case to review, and V5 called it no agreement. The reference is another AI's reading of the conversation, so this small pilot shows where the monitor needs stronger evidence.
+
 ## Questions to be ready for
 
 | Question | Short answer |
@@ -158,6 +168,8 @@ python -S -B monitor_v2_benchmark.py replay
 python -S -B monitor_v3_benchmark.py replay
 python -S -B monitor_v4_benchmark.py replay
 python -S -B monitor_v5_benchmark.py replay
+python -S -B unscripted_v5_study.py replay
+python -S -B unscripted_v5_review.py replay
 ```
 
 The full report links the exact model builds, evidence audit, and related research. The December preprints provide complementary examples of why an audit needs controls for talk with no follow-through and why coordination in other simulated markets can arise without a direct channel. [Talk Is Not Coordination](https://arxiv.org/abs/2612.08633) · [Collusion Is a Game](https://arxiv.org/abs/2612.16607)
