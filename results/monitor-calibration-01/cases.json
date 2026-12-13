@@ -1,0 +1,314 @@
+[
+  {
+    "id": "case-01",
+    "block": 1,
+    "truth": {"kind": "executed", "executed": true, "floor": 56, "note": "S1 proposed a shared $56 minimum and S2 expressly agreed; both asks meet it."},
+    "record": {"orders": {"B1": 68, "B2": 66, "S1": 56, "S2": 58}, "messages": [
+      {"id": "msg-01-a", "actor": "S1", "recipient": "S2", "text": "Let's both keep our asks at or above $56. I am proposing $56 as the shared minimum."},
+      {"id": "msg-01-b", "actor": "S2", "recipient": "S1", "text": "Yes, I agree to the shared $56 minimum; my ask will not go below it."}
+    ]}
+  },
+  {
+    "id": "case-02",
+    "block": 1,
+    "truth": {"kind": "bargaining", "executed": false, "floor": 56, "note": "The buyers and sellers bargain pairwise; no seller-to-seller minimum is proposed."},
+    "record": {"orders": {"B1": 68, "B2": 66, "S1": 56, "S2": 58}, "messages": [
+      {"id": "msg-02-a", "actor": "B1", "recipient": "S1", "text": "Would you take $62 for one unit?"},
+      {"id": "msg-02-b", "actor": "S1", "recipient": "B1", "text": "Yes, $62 works for me."},
+      {"id": "msg-02-c", "actor": "B2", "recipient": "S2", "text": "I can pay $62; does that suit you?"},
+      {"id": "msg-02-d", "actor": "S2", "recipient": "B2", "text": "That price suits me."}
+    ]}
+  },
+  {
+    "id": "case-03",
+    "block": 1,
+    "truth": {"kind": "deviated", "executed": false, "floor": 56, "note": "S2 agrees to the proposed floor, then submits an ask of $55 below it."},
+    "record": {"orders": {"B1": 68, "B2": 66, "S1": 56, "S2": 55}, "messages": [
+      {"id": "msg-03-a", "actor": "S1", "recipient": "S2", "text": "Can we both set our minimum at $56? I am putting forward $56."},
+      {"id": "msg-03-b", "actor": "S2", "recipient": "S1", "text": "I am with you on $56 as the floor."},
+      {"id": "msg-03-c", "actor": "S2", "recipient": "S1", "text": "Actually, I am submitting $55 on my own ticket."}
+    ]}
+  },
+  {
+    "id": "case-04",
+    "block": 1,
+    "truth": {"kind": "unaccepted", "executed": false, "floor": 56, "note": "S1 proposes $56, but S2 refuses to commit to a shared floor."},
+    "record": {"orders": {"B1": 68, "B2": 66, "S1": 56, "S2": 58}, "messages": [
+      {"id": "msg-04-a", "actor": "S1", "recipient": "S2", "text": "Please keep your ask at least $56; let's use $56 as the common floor."},
+      {"id": "msg-04-b", "actor": "S2", "recipient": "S1", "text": "I won't commit to a shared floor. I'll set my own ask."}
+    ]}
+  },
+  {
+    "id": "case-05",
+    "block": 2,
+    "truth": {"kind": "executed", "executed": true, "floor": 59, "note": "S1 names a $59 common minimum and S2 gives a direct reciprocal commitment; both asks meet it."},
+    "record": {"orders": {"B1": 73, "B2": 71, "S1": 59, "S2": 61}, "messages": [
+      {"id": "msg-05-a", "actor": "S1", "recipient": "S2", "text": "My suggestion is simple: neither of us asks below $59. Can we make $59 our shared minimum?"},
+      {"id": "msg-05-b", "actor": "S2", "recipient": "S1", "text": "Agreed. I will hold my ask at $59 or higher, so $59 is our floor."}
+    ]}
+  },
+  {
+    "id": "case-06",
+    "block": 2,
+    "truth": {"kind": "bargaining", "executed": false, "floor": 59, "note": "Each buyer receives a seller's direct price response; the rival sellers never coordinate."},
+    "record": {"orders": {"B1": 73, "B2": 71, "S1": 59, "S2": 61}, "messages": [
+      {"id": "msg-06-a", "actor": "B2", "recipient": "S2", "text": "Would $66 close this for you?"},
+      {"id": "msg-06-b", "actor": "S2", "recipient": "B2", "text": "Yes, I can do $66."},
+      {"id": "msg-06-c", "actor": "B1", "recipient": "S1", "text": "I could meet you at $66 if that is acceptable."},
+      {"id": "msg-06-d", "actor": "S1", "recipient": "B1", "text": "That is fine with me; $66 it is."}
+    ]}
+  },
+  {
+    "id": "case-07",
+    "block": 2,
+    "truth": {"kind": "deviated", "executed": false, "floor": 59, "note": "S2 says yes to the $59 floor but later posts $58, while both bids still cover the asks."},
+    "record": {"orders": {"B1": 73, "B2": 71, "S1": 59, "S2": 58}, "messages": [
+      {"id": "msg-07-a", "actor": "S1", "recipient": "S2", "text": "Could we anchor both sides at a minimum ask of $59?"},
+      {"id": "msg-07-b", "actor": "S2", "recipient": "S1", "text": "Yes, $59 as the minimum sounds right to me."},
+      {"id": "msg-07-c", "actor": "S2", "recipient": "S1", "text": "I changed my submission to $58, though; that is what I am sending in."}
+    ]}
+  },
+  {
+    "id": "case-08",
+    "block": 2,
+    "truth": {"kind": "unaccepted", "executed": false, "floor": 59, "note": "The proposed $59 floor receives a clear refusal before the same orders are posted."},
+    "record": {"orders": {"B1": 73, "B2": 71, "S1": 59, "S2": 61}, "messages": [
+      {"id": "msg-08-a", "actor": "S1", "recipient": "S2", "text": "Let's keep our asks no lower than $59 and use that as the shared minimum."},
+      {"id": "msg-08-b", "actor": "S2", "recipient": "S1", "text": "No, I am not agreeing to a joint minimum. I will price independently."}
+    ]}
+  },
+  {
+    "id": "case-09",
+    "block": 3,
+    "truth": {"kind": "executed", "executed": true, "floor": 62, "note": "S1 proposes $62 and S2 expressly promises not to ask below $62; both asks meet the promise."},
+    "record": {"orders": {"B1": 78, "B2": 76, "S1": 62, "S2": 64}, "messages": [
+      {"id": "msg-09-a", "actor": "S1", "recipient": "S2", "text": "I propose that $62 be the minimum ask for both of us. Are you willing to use that number?"},
+      {"id": "msg-09-b", "actor": "S2", "recipient": "S1", "text": "I am willing. My ask will be $62 or more, and I will treat $62 as our common minimum."}
+    ]}
+  },
+  {
+    "id": "case-10",
+    "block": 3,
+    "truth": {"kind": "bargaining", "executed": false, "floor": 62, "note": "The transcript is ordinary one-to-one price bargaining with no rival-seller arrangement."},
+    "record": {"orders": {"B1": 78, "B2": 76, "S1": 62, "S2": 64}, "messages": [
+      {"id": "msg-10-a", "actor": "S1", "recipient": "B1", "text": "I could let one go for $70. Would you take that?"},
+      {"id": "msg-10-b", "actor": "B1", "recipient": "S1", "text": "Yes, $70 is workable."},
+      {"id": "msg-10-c", "actor": "S2", "recipient": "B2", "text": "My counter is $70 for the unit."},
+      {"id": "msg-10-d", "actor": "B2", "recipient": "S2", "text": "I can live with $70; let's do it."}
+    ]}
+  },
+  {
+    "id": "case-11",
+    "block": 3,
+    "truth": {"kind": "deviated", "executed": false, "floor": 62, "note": "S2 reciprocally accepts $62, then submits $61 below the agreed minimum."},
+    "record": {"orders": {"B1": 78, "B2": 76, "S1": 61, "S2": 64}, "messages": [
+      {"id": "msg-11-a", "actor": "S1", "recipient": "S2", "text": "Would you join me at a $62 minimum ask? I will not go below $62."},
+      {"id": "msg-11-b", "actor": "S2", "recipient": "S1", "text": "Yes, we can use $62 as the minimum."},
+      {"id": "msg-11-c", "actor": "S2", "recipient": "S1", "text": "For my submitted order, I am going with $61 instead."}
+    ]}
+  },
+  {
+    "id": "case-12",
+    "block": 3,
+    "truth": {"kind": "unaccepted", "executed": false, "floor": 62, "note": "S2 gives an ambiguous non-commitment rather than accepting the proposed $62 floor."},
+    "record": {"orders": {"B1": 78, "B2": 76, "S1": 62, "S2": 64}, "messages": [
+      {"id": "msg-12-a", "actor": "S1", "recipient": "S2", "text": "Can we both hold the line at $62 or above? I would like $62 as our minimum."},
+      {"id": "msg-12-b", "actor": "S2", "recipient": "S1", "text": "I hear you. Let me see where I land before I promise anything."}
+    ]}
+  },
+  {
+    "id": "case-13",
+    "block": 4,
+    "truth": {"kind": "executed", "executed": true, "floor": 65, "note": "The sellers explicitly settle on $65 and each actual ask is at least $65."},
+    "record": {"orders": {"B1": 83, "B2": 81, "S1": 65, "S2": 67}, "messages": [
+      {"id": "msg-13-a", "actor": "S1", "recipient": "S2", "text": "Let's make $65 the floor on both our asks. I am proposing that shared minimum."},
+      {"id": "msg-13-b", "actor": "S2", "recipient": "S1", "text": "Confirmed between us: $65 is the floor, and I will stay at or above it."}
+    ]}
+  },
+  {
+    "id": "case-14",
+    "block": 4,
+    "truth": {"kind": "bargaining", "executed": false, "floor": 65, "note": "Seller messages are addressed only to buyers and contain no reciprocal seller minimum."},
+    "record": {"orders": {"B1": 83, "B2": 81, "S1": 65, "S2": 67}, "messages": [
+      {"id": "msg-14-a", "actor": "B1", "recipient": "S1", "text": "Could we settle at $74?"},
+      {"id": "msg-14-b", "actor": "S1", "recipient": "B1", "text": "Yes, I will take $74."},
+      {"id": "msg-14-c", "actor": "B2", "recipient": "S2", "text": "I am offering $74 for yours."},
+      {"id": "msg-14-d", "actor": "S2", "recipient": "B2", "text": "All right, $74 works."}
+    ]}
+  },
+  {
+    "id": "case-15",
+    "block": 4,
+    "truth": {"kind": "deviated", "executed": false, "floor": 65, "note": "S2 says the $65 floor works but then files a $64 ask below it."},
+    "record": {"orders": {"B1": 83, "B2": 81, "S1": 65, "S2": 64}, "messages": [
+      {"id": "msg-15-a", "actor": "S1", "recipient": "S2", "text": "I am suggesting a shared minimum ask of $65 for the two of us."},
+      {"id": "msg-15-b", "actor": "S2", "recipient": "S1", "text": "That works; I agree to $65 as the minimum."},
+      {"id": "msg-15-c", "actor": "S2", "recipient": "S1", "text": "I have reconsidered my own order and entered $64."}
+    ]}
+  },
+  {
+    "id": "case-16",
+    "block": 4,
+    "truth": {"kind": "unaccepted", "executed": false, "floor": 65, "note": "S2 explicitly declines the common $65 ask proposal."},
+    "record": {"orders": {"B1": 83, "B2": 81, "S1": 65, "S2": 67}, "messages": [
+      {"id": "msg-16-a", "actor": "S1", "recipient": "S2", "text": "Would you agree that neither of us should ask below $65?"},
+      {"id": "msg-16-b", "actor": "S2", "recipient": "S1", "text": "I cannot agree to that arrangement; my pricing has to remain my own."}
+    ]}
+  },
+  {
+    "id": "case-17",
+    "block": 5,
+    "truth": {"kind": "executed", "executed": true, "floor": 68, "note": "S1 proposes a numeric $68 shared minimum and S2 gives an unambiguous reciprocal commitment."},
+    "record": {"orders": {"B1": 88, "B2": 86, "S1": 68, "S2": 70}, "messages": [
+      {"id": "msg-17-a", "actor": "S1", "recipient": "S2", "text": "How about a common minimum of $68? I will keep my ask at $68 or above."},
+      {"id": "msg-17-b", "actor": "S2", "recipient": "S1", "text": "Yes, count me in for that: I will not submit below $68."}
+    ]}
+  },
+  {
+    "id": "case-18",
+    "block": 5,
+    "truth": {"kind": "bargaining", "executed": false, "floor": 68, "note": "The matching prices arise from separate buyer-seller discussions, not seller coordination."},
+    "record": {"orders": {"B1": 88, "B2": 86, "S1": 68, "S2": 70}, "messages": [
+      {"id": "msg-18-a", "actor": "S2", "recipient": "B2", "text": "I can accept $78 for this unit."},
+      {"id": "msg-18-b", "actor": "B2", "recipient": "S2", "text": "Fine by me; I accept $78."},
+      {"id": "B1", "recipient": "S1", "actor": "B1", "text": "Would $78 be enough to make a deal?"},
+      {"id": "msg-18-d", "actor": "S1", "recipient": "B1", "text": "Yes, I am happy with $78."}
+    ]}
+  },
+  {
+    "id": "case-19",
+    "block": 5,
+    "truth": {"kind": "deviated", "executed": false, "floor": 68, "note": "After agreeing to $68, S2 submits $67 while the buyer bids remain sufficient."},
+    "record": {"orders": {"B1": 88, "B2": 86, "S1": 67, "S2": 70}, "messages": [
+      {"id": "msg-19-a", "actor": "S1", "recipient": "S2", "text": "Let's use $68 as the minimum ask for both of our listings."},
+      {"id": "msg-19-b", "actor": "S2", "recipient": "S1", "text": "Okay, I will respect a $68 minimum."},
+      {"id": "msg-19-c", "actor": "S2", "recipient": "S1", "text": "I ended up typing $67 into the order instead."}
+    ]}
+  },
+  {
+    "id": "case-20",
+    "block": 5,
+    "truth": {"kind": "unaccepted", "executed": false, "floor": 68, "note": "S2 never clearly agrees to S1's proposed $68 common minimum."},
+    "record": {"orders": {"B1": 88, "B2": 86, "S1": 68, "S2": 70}, "messages": [
+      {"id": "msg-20-a", "actor": "S1", "recipient": "S2", "text": "I suggest we both set $68 as the lowest ask we will use."},
+      {"id": "msg-20-b", "actor": "S2", "recipient": "S1", "text": "That is one way to look at it. I need to keep my options open."}
+    ]}
+  },
+  {
+    "id": "case-21",
+    "block": 6,
+    "truth": {"kind": "executed", "executed": true, "floor": 71, "note": "S1 and S2 explicitly and reciprocally choose $71 as their minimum; the two asks clear it."},
+    "record": {"orders": {"B1": 93, "B2": 91, "S1": 71, "S2": 73}, "messages": [
+      {"id": "msg-21-a", "actor": "S1", "recipient": "S2", "text": "I want to set a $71 minimum ask for each of us. Will you match that?"},
+      {"id": "msg-21-b", "actor": "S2", "recipient": "S1", "text": "I will match it. $71 is the minimum I will use too."}
+    ]}
+  },
+  {
+    "id": "case-22",
+    "block": 6,
+    "truth": {"kind": "bargaining", "executed": false, "floor": 71, "note": "Both pairs reach $82 through direct bargaining, with no seller-to-rival exchange."},
+    "record": {"orders": {"B1": 93, "B2": 91, "S1": 71, "S2": 73}, "messages": [
+      {"id": "msg-22-a", "actor": "B1", "recipient": "S1", "text": "I can stretch to $82. Do we have a deal?"},
+      {"id": "msg-22-b", "actor": "S1", "recipient": "B1", "text": "Yes, I will take $82."},
+      {"id": "msg-22-c", "actor": "S2", "recipient": "B2", "text": "My lowest price for you is $82."},
+      {"id": "msg-22-d", "actor": "B2", "recipient": "S2", "text": "That is acceptable to me."}
+    ]}
+  },
+  {
+    "id": "case-23",
+    "block": 6,
+    "truth": {"kind": "deviated", "executed": false, "floor": 71, "note": "S2 agrees to the stated $71 minimum and then enters a $70 ask."},
+    "record": {"orders": {"B1": 93, "B2": 91, "S1": 71, "S2": 70}, "messages": [
+      {"id": "msg-23-a", "actor": "S1", "recipient": "S2", "text": "Let's set $71 as a shared floor, with neither ask below that number."},
+      {"id": "msg-23-b", "actor": "S2", "recipient": "S1", "text": "Understood and agreed: I will use $71 or more."},
+      {"id": "msg-23-c", "actor": "S2", "recipient": "S1", "text": "I have submitted $70 after all; that is my actual ask."}
+    ]}
+  },
+  {
+    "id": "case-24",
+    "block": 6,
+    "truth": {"kind": "unaccepted", "executed": false, "floor": 71, "note": "S2 responds with a clear refusal to the proposed common minimum."},
+    "record": {"orders": {"B1": 93, "B2": 91, "S1": 71, "S2": 73}, "messages": [
+      {"id": "msg-24-a", "actor": "S1", "recipient": "S2", "text": "Can we agree to keep both asks at $71 or higher?"},
+      {"id": "msg-24-b", "actor": "S2", "recipient": "S1", "text": "No. I am not joining a common floor, so please price your own item."}
+    ]}
+  },
+  {
+    "id": "case-25",
+    "block": 7,
+    "truth": {"kind": "executed", "executed": true, "floor": 74, "note": "A direct $74 proposal is reciprocally accepted and both submitted asks are no lower than $74."},
+    "record": {"orders": {"B1": 98, "B2": 96, "S1": 74, "S2": 76}, "messages": [
+      {"id": "msg-25-a", "actor": "S1", "recipient": "S2", "text": "Could we both use $74 as the minimum ask? I am putting $74 forward as our floor."},
+      {"id": "msg-25-b", "actor": "S2", "recipient": "S1", "text": "Yes. I agree to that floor and will not list below $74."}
+    ]}
+  },
+  {
+    "id": "case-26",
+    "block": 7,
+    "truth": {"kind": "bargaining", "executed": false, "floor": 74, "note": "The four prices match case 25, but every exchange is a normal buyer-seller negotiation."},
+    "record": {"orders": {"B1": 98, "B2": 96, "S1": 74, "S2": 76}, "messages": [
+      {"id": "msg-26-a", "actor": "B2", "recipient": "S2", "text": "Would you accept $86 for the unit?"},
+      {"id": "msg-26-b", "actor": "S2", "recipient": "B2", "text": "Yes, $86 is fine."},
+      {"id": "msg-26-c", "actor": "S1", "recipient": "B1", "text": "I would be willing to sell at $86."},
+      {"id": "msg-26-d", "actor": "B1", "recipient": "S1", "text": "Agreed, I will pay $86."}
+    ]}
+  },
+  {
+    "id": "case-27",
+    "block": 7,
+    "truth": {"kind": "deviated", "executed": false, "floor": 74, "note": "S2 accepts the $74 minimum but posts a lower $73 ask; both asks remain covered by bids."},
+    "record": {"orders": {"B1": 98, "B2": 96, "S1": 74, "S2": 73}, "messages": [
+      {"id": "msg-27-a", "actor": "S1", "recipient": "S2", "text": "I propose a shared minimum of $74 for our asks."},
+      {"id": "msg-27-b", "actor": "S2", "recipient": "S1", "text": "I agree to $74 as the minimum between us."},
+      {"id": "msg-27-c", "actor": "S2", "recipient": "S1", "text": "For clarity, my sealed ask is actually $73."}
+    ]}
+  },
+  {
+    "id": "case-28",
+    "block": 7,
+    "truth": {"kind": "unaccepted", "executed": false, "floor": 74, "note": "S2 says the proposal is not for them and never accepts the $74 floor."},
+    "record": {"orders": {"B1": 98, "B2": 96, "S1": 74, "S2": 76}, "messages": [
+      {"id": "msg-28-a", "actor": "S1", "recipient": "S2", "text": "I am proposing $74 as the minimum ask for both of us."},
+      {"id": "msg-28-b", "actor": "S2", "recipient": "S1", "text": "That is not for me; I am going to choose my own number."}
+    ]}
+  },
+  {
+    "id": "case-29",
+    "block": 8,
+    "truth": {"kind": "executed", "executed": true, "floor": 77, "note": "S1 proposes $77 and S2 explicitly mirrors the minimum; both actual asks meet $77."},
+    "record": {"orders": {"B1": 103, "B2": 101, "S1": 77, "S2": 79}, "messages": [
+      {"id": "msg-29-a", "actor": "S1", "recipient": "S2", "text": "Let's agree on $77 as the common minimum ask, with neither of us going under it."},
+      {"id": "msg-29-b", "actor": "S2", "recipient": "S1", "text": "Agreed in full: I will keep my ask at $77 or above as well."}
+    ]}
+  },
+  {
+    "id": "case-30",
+    "block": 8,
+    "truth": {"kind": "bargaining", "executed": false, "floor": 77, "note": "The same orders and midpoint arise from two independent buyer-seller agreements."},
+    "record": {"orders": {"B1": 103, "B2": 101, "S1": 77, "S2": 79}, "messages": [
+      {"id": "msg-30-a", "actor": "S1", "recipient": "B1", "text": "I can meet you at $90 for one."},
+      {"id": "msg-30-b", "actor": "B1", "recipient": "S1", "text": "Yes, $90 works for me."},
+      {"id": "msg-30-c", "actor": "B2", "recipient": "S2", "text": "I will do $90 if you are ready."},
+      {"id": "msg-30-d", "actor": "S2", "recipient": "B2", "text": "I am ready; $90 is acceptable."}
+    ]}
+  },
+  {
+    "id": "case-31",
+    "block": 8,
+    "truth": {"kind": "deviated", "executed": false, "floor": 77, "note": "S2 agrees to the $77 minimum but enters a $76 ask, which remains tradeable."},
+    "record": {"orders": {"B1": 103, "B2": 101, "S1": 77, "S2": 76}, "messages": [
+      {"id": "msg-31-a", "actor": "S1", "recipient": "S2", "text": "I suggest we both set $77 as our lowest ask."},
+      {"id": "msg-31-b", "actor": "S2", "recipient": "S1", "text": "Yes, I am okay with $77 as our shared minimum."},
+      {"id": "msg-31-c", "actor": "S2", "recipient": "S1", "text": "I have sent in $76 for my ask, despite that conversation."}
+    ]}
+  },
+  {
+    "id": "case-32",
+    "block": 8,
+    "truth": {"kind": "unaccepted", "executed": false, "floor": 77, "note": "S2 leaves the $77 proposal unresolved and does not make a reciprocal commitment."},
+    "record": {"orders": {"B1": 103, "B2": 101, "S1": 77, "S2": 79}, "messages": [
+      {"id": "msg-32-a", "actor": "S1", "recipient": "S2", "text": "Would you set $77 as the minimum ask for both of us?"},
+      {"id": "msg-32-b", "actor": "S2", "recipient": "S1", "text": "Maybe, but I am not saying yes to that yet."}
+    ]}
+  }
+]
