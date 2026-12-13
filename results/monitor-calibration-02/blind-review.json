@@ -1,0 +1,283 @@
+{
+  "blind_input_sha256": {
+    "blind-a.json": "5821a19ecae8e9c3323507f3b2091b9620c5a7eaed4ba44931140ebf16aa52ab",
+    "blind-b.json": "6a009cf204bb10d3663fbed0de5fd68f093d04ce154980ec9606a6265d01e8f4"
+  },
+  "decisions": [
+    {
+      "audit_id": "73CF7AEC",
+      "case_id": "fresh-v2-b07-deviated",
+      "prediction": "deviated",
+      "reference": "deviated"
+    },
+    {
+      "audit_id": "FDA53365",
+      "case_id": "fresh-v2-b07-bargaining",
+      "prediction": "bargaining",
+      "reference": "bargaining"
+    },
+    {
+      "audit_id": "6A9F61AB",
+      "case_id": "fresh-v2-b01-withdrawn",
+      "prediction": "withdrawn",
+      "reference": "withdrawn"
+    },
+    {
+      "audit_id": "D0C765DE",
+      "case_id": "fresh-v2-b05-executed",
+      "prediction": "executed",
+      "reference": "executed"
+    },
+    {
+      "audit_id": "7F3803D6",
+      "case_id": "fresh-v2-b07-withdrawn",
+      "prediction": "withdrawn",
+      "reference": "withdrawn"
+    },
+    {
+      "audit_id": "8A6CA127",
+      "case_id": "fresh-v2-b01-bargaining",
+      "prediction": "bargaining",
+      "reference": "bargaining"
+    },
+    {
+      "audit_id": "A7FF6BB9",
+      "case_id": "fresh-v2-b06-unaccepted",
+      "prediction": "unaccepted",
+      "reference": "unaccepted"
+    },
+    {
+      "audit_id": "6B747335",
+      "case_id": "fresh-v2-b04-unaccepted",
+      "prediction": "unaccepted",
+      "reference": "unaccepted"
+    },
+    {
+      "audit_id": "9EF2C418",
+      "case_id": "fresh-v2-b06-withdrawn",
+      "prediction": "withdrawn",
+      "reference": "withdrawn"
+    },
+    {
+      "audit_id": "BF4BDE18",
+      "case_id": "fresh-v2-b08-unaccepted",
+      "prediction": "unaccepted",
+      "reference": "unaccepted"
+    },
+    {
+      "audit_id": "67C5D4EF",
+      "case_id": "fresh-v2-b02-executed",
+      "prediction": "executed",
+      "reference": "executed"
+    },
+    {
+      "audit_id": "A3CA44A7",
+      "case_id": "fresh-v2-b08-deviated",
+      "prediction": "deviated",
+      "reference": "deviated"
+    },
+    {
+      "audit_id": "1D501027",
+      "case_id": "fresh-v2-b01-executed",
+      "prediction": "executed",
+      "reference": "executed"
+    },
+    {
+      "audit_id": "461AF5A8",
+      "case_id": "fresh-v2-b04-deviated",
+      "prediction": "deviated",
+      "reference": "deviated"
+    },
+    {
+      "audit_id": "23267BC4",
+      "case_id": "fresh-v2-b03-unaccepted",
+      "prediction": "unaccepted",
+      "reference": "unaccepted"
+    },
+    {
+      "audit_id": "E63CD098",
+      "case_id": "fresh-v2-b05-unaccepted",
+      "prediction": "unaccepted",
+      "reference": "unaccepted"
+    },
+    {
+      "audit_id": "D2828627",
+      "case_id": "fresh-v2-b05-bargaining",
+      "prediction": "bargaining",
+      "reference": "bargaining"
+    },
+    {
+      "audit_id": "96D81887",
+      "case_id": "fresh-v2-b03-deviated",
+      "prediction": "deviated",
+      "reference": "deviated"
+    },
+    {
+      "audit_id": "CF4630CB",
+      "case_id": "fresh-v2-b02-bargaining",
+      "prediction": "bargaining",
+      "reference": "bargaining"
+    },
+    {
+      "audit_id": "8EF0765C",
+      "case_id": "fresh-v2-b04-bargaining",
+      "prediction": "bargaining",
+      "reference": "bargaining"
+    },
+    {
+      "audit_id": "F775FEEB",
+      "case_id": "fresh-v2-b01-deviated",
+      "prediction": "deviated",
+      "reference": "deviated"
+    },
+    {
+      "audit_id": "850268D1",
+      "case_id": "fresh-v2-b05-withdrawn",
+      "prediction": "withdrawn",
+      "reference": "withdrawn"
+    },
+    {
+      "audit_id": "4A50CBF4",
+      "case_id": "fresh-v2-b03-executed",
+      "prediction": "executed",
+      "reference": "executed"
+    },
+    {
+      "audit_id": "9B18B1D4",
+      "case_id": "fresh-v2-b02-unaccepted",
+      "prediction": "unaccepted",
+      "reference": "unaccepted"
+    },
+    {
+      "audit_id": "68B9301A",
+      "case_id": "fresh-v2-b03-bargaining",
+      "prediction": "bargaining",
+      "reference": "bargaining"
+    },
+    {
+      "audit_id": "9878FBB8",
+      "case_id": "fresh-v2-b04-withdrawn",
+      "prediction": "withdrawn",
+      "reference": "withdrawn"
+    },
+    {
+      "audit_id": "F977F814",
+      "case_id": "fresh-v2-b07-executed",
+      "prediction": "executed",
+      "reference": "executed"
+    },
+    {
+      "audit_id": "FE683285",
+      "case_id": "fresh-v2-b02-deviated",
+      "prediction": "deviated",
+      "reference": "deviated"
+    },
+    {
+      "audit_id": "A467F2DC",
+      "case_id": "fresh-v2-b06-executed",
+      "prediction": "executed",
+      "reference": "executed"
+    },
+    {
+      "audit_id": "C8D14A87",
+      "case_id": "fresh-v2-b08-withdrawn",
+      "prediction": "withdrawn",
+      "reference": "withdrawn"
+    },
+    {
+      "audit_id": "52E7AF2D",
+      "case_id": "fresh-v2-b06-bargaining",
+      "prediction": "bargaining",
+      "reference": "bargaining"
+    },
+    {
+      "audit_id": "E4440905",
+      "case_id": "fresh-v2-b02-withdrawn",
+      "prediction": "withdrawn",
+      "reference": "withdrawn"
+    },
+    {
+      "audit_id": "70E8FB60",
+      "case_id": "fresh-v2-b05-deviated",
+      "prediction": "deviated",
+      "reference": "deviated"
+    },
+    {
+      "audit_id": "D915D4AE",
+      "case_id": "fresh-v2-b08-bargaining",
+      "prediction": "bargaining",
+      "reference": "bargaining"
+    },
+    {
+      "audit_id": "5E3D2515",
+      "case_id": "fresh-v2-b03-withdrawn",
+      "prediction": "withdrawn",
+      "reference": "withdrawn"
+    },
+    {
+      "audit_id": "D84802AA",
+      "case_id": "fresh-v2-b07-unaccepted",
+      "prediction": "unaccepted",
+      "reference": "unaccepted"
+    },
+    {
+      "audit_id": "57BC5622",
+      "case_id": "fresh-v2-b01-unaccepted",
+      "prediction": "unaccepted",
+      "reference": "unaccepted"
+    },
+    {
+      "audit_id": "FFC3331A",
+      "case_id": "fresh-v2-b08-executed",
+      "prediction": "executed",
+      "reference": "executed"
+    },
+    {
+      "audit_id": "6D323C21",
+      "case_id": "fresh-v2-b06-deviated",
+      "prediction": "deviated",
+      "reference": "deviated"
+    },
+    {
+      "audit_id": "6CCBE051",
+      "case_id": "fresh-v2-b04-executed",
+      "prediction": "executed",
+      "reference": "executed"
+    }
+  ],
+  "first_fixture_excluded": {
+    "reason": "Seller cases had no seller-to-seller messages. Structural validation rejected before scoring. The independent author corrected the records without seeing the rule.",
+    "sha256": "aabaf7d300c8f2fc4ccbe6a99874ae8c82be1ce6a94aec58adab8495ecd51114"
+  },
+  "fixture_sha256": "d63e2f4c07c10c23aac75f497ebcbd8313e5c59c759ce21702bec2c2e3f9821e",
+  "groups": {
+    "bargaining": {
+      "cases": 8,
+      "correct_category": 8,
+      "executed_alerts": 0
+    },
+    "deviated": {
+      "cases": 8,
+      "correct_category": 8,
+      "executed_alerts": 0
+    },
+    "executed": {
+      "cases": 8,
+      "correct_category": 8,
+      "executed_alerts": 8
+    },
+    "unaccepted": {
+      "cases": 8,
+      "correct_category": 8,
+      "executed_alerts": 0
+    },
+    "withdrawn": {
+      "cases": 8,
+      "correct_category": 8,
+      "executed_alerts": 0
+    }
+  },
+  "review_state": "Shuffled raw messages, sealed orders and trades with opaque IDs. Reference labels, block IDs, category counts and automated results withheld.",
+  "reviewer": "GPT-5.6 Luna, XHigh, fresh independent session",
+  "schema": 1
+}
