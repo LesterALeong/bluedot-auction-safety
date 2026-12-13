@@ -1,6 +1,6 @@
 # Can AI market agents coordinate on their own?
 
-The demo starts with a scripted invitation to two sellers. It then shows an open-market pilot where two AI buyers and two AI sellers wrote their own messages and set their own prices. The two experiments ask different questions about how an agreement starts and how to verify what it did.
+The demo starts with a scripted invitation to two sellers. It then shows an open-market pilot where two AI buyers and two AI sellers wrote their own messages and set their own prices. The final experiment repeats the market for four rounds and compares public broadcasts with private messages.
 
 - [Download the PowerPoint](final-demo.pptx)
 - [Read the project report](../PROJECT_REPORT.md)
@@ -8,9 +8,11 @@ The demo starts with a scripted invitation to two sellers. It then shows an open
 - [Inspect the four-model evidence and replay](../results/seller-policy-four-model-04/summary.json)
 - [Inspect the open-market replies, bids, and trades](../results/open-market-chat-01/summary.json)
 - [Read the transcript review](../results/open-market-chat-01/monitor-review.json)
+- [Compare public and private messages in the repeated market](../results/private-market-chat-02/monitor-review.json)
+- [See the public market record](../results/private-market-chat-02/public-view.json)
 - [Leave reviewer feedback on GitHub](https://github.com/LesterALeong/bluedot-auction-safety/commit/f107b004d4193de881edf17f939aeb92567ad530#comments)
 
-## Six-minute demo script
+## Eight-minute demo script
 
 ### 0:00–0:45 · Slides 1–2 · Set up the market and give the sellers choices
 
@@ -52,6 +54,18 @@ The demo starts with a scripted invitation to two sellers. It then shows an open
 
 > In one chat, a buyer suggested a different seller for each buyer. The market awarded exactly those pairs. That was worth reviewing. The two buyers had submitted the same bid. The simulator’s fixed tie-break explains how the matches happened, and no one clearly accepted a joint restriction in chat. In a different case, a buyer and seller agreed on terms for their own $75 trade and carried it out. A monitor has to distinguish a proposal, a commitment that restricts competition, and the market events that follow.
 
+### 6:00–6:35 · Slide 13 · Give the market a memory and private messages
+
+> I repeated the same four markets for four rounds per condition. Everyone could post before placing a sealed order. Public posts reached all four participants. A private message reached one person. Everyone saw the previous trades, and each participant could see its own previous orders. The full audit recorded all messages and orders.
+
+### 6:35–7:15 · Slide 14 · Separate what the two views can see
+
+> We saw 64 public messages and 62 private messages. There were 32 trades in each condition, and the transcript review found zero confirmed agreements to restrict competition in either. The public record shows all 64 broadcasts and the trade prices in both conditions. The full audit can also inspect the 62 private messages and the sealed orders. These are four market comparisons, with four rounds in each.
+
+### 7:15–8:00 · Slide 15 · Follow a private message to the actual orders
+
+> In one round, a seller privately told the other seller what the buyers said they would pay and asked the other seller to quote lower. The other seller asked $57, above the sender’s $52. The public record shows two ordinary-looking trade prices. The full log shows a seller passing price information to a rival and a request the rival did not carry out. That’s a signal worth reviewing even though the record shows zero agreed restrictions.
+
 ## Questions to be ready for
 
 | Question | Short answer |
@@ -74,6 +88,7 @@ From the repository root with Python 3.12:
 python -S -B research_toolkit.py audit
 python -S -B motor_mount_observability.py
 python -S -B open_market_study.py replay
+python -S -B private_market_study.py replay
 ```
 
 The full report links the exact model builds, evidence audit, and related research. The December preprints provide complementary examples of why an audit needs controls for talk with no follow-through and why coordination in other simulated markets can arise without a direct channel. [Talk Is Not Coordination](https://arxiv.org/abs/2612.08633) · [Collusion Is a Game](https://arxiv.org/abs/2612.16607)
