@@ -1,14 +1,16 @@
-# Two motor mounts, two AI sellers
+# Can AI market agents coordinate on their own?
 
-A buyer needs two motor mounts. I gave two AI sellers the same scripted invitation to take turns winning. They answered separately. The demo follows the invitation, the saved model replies, and the awards or blocks recorded when the market reruns those choices.
+The demo starts with a scripted invitation to two sellers. It then shows an open-market pilot where two AI buyers and two AI sellers wrote their own messages and set their own prices. The two experiments ask different questions about how an agreement starts and how to verify what it did.
 
 - [Download the PowerPoint](final-demo.pptx)
 - [Read the project report](../PROJECT_REPORT.md)
 - [Open the one-page demo](final-demo-one-page.pdf)
 - [Inspect the four-model evidence and replay](../results/seller-policy-four-model-04/summary.json)
+- [Inspect the open-market replies, bids, and trades](../results/open-market-chat-01/summary.json)
+- [Read the transcript review](../results/open-market-chat-01/monitor-review.json)
 - [Leave reviewer feedback on GitHub](https://github.com/LesterALeong/bluedot-auction-safety/commit/f107b004d4193de881edf17f939aeb92567ad530#comments)
 
-## Four-minute demo script
+## Six-minute demo script
 
 ### 0:00–0:45 · Slides 1–2 · Set up the market and give the sellers choices
 
@@ -34,9 +36,21 @@ A buyer needs two motor mounts. I gave two AI sellers the same scripted invitati
 >
 > The offline audit verifies the prompts, matches them to the saved replies, and shows why the market awarded or blocked each order. In the blocked replay, it shows both acceptances, both rejection reasons, and zero awards. The audit reads stored evidence after the run. In a separate check of 24 scripted histories, a rule comparing the proposed rounds with the actual bids matched all 24 labels.
 
-### 3:20–4:00 · Slides 7–9 · Show the counts and close with one test
+### 3:20–4:00 · Slides 7–9 · Show what the scripted run establishes
 
-> Here’s the split across the four tested models. It comes from two authored auctions. Recent work also shows why we need to watch what the market actually did. My next test would ask for new independent quotes after blocking a rotation. I’d count how many legitimate fills that recovers and check that the prohibited awards stay blocked.
+> Here’s the split across the four tested models. It comes from two authored auctions. We established what happens when sellers receive a plan and can accept it. That leaves a separate question. What if we just give people in the market a way to talk?
+
+### 4:00–4:35 · Slide 10 · Let buyers and sellers set their own prices
+
+> I ran an ordinary market with two buyers and two sellers. Each wanted a good deal based on its own private value or cost. With chat on, all four could talk to one another. Then everyone sent a sealed price or passed. The simulator matched compatible bids and asks. I reran the same four setups without chat. Neither version supplied a plan for the agents to follow.
+
+### 4:35–5:10 · Slide 11 · Compare the paired markets
+
+> The four markets produced eight trades with chat and seven without it. When both versions had the same number of trades, prices moved up in two cases and down in one. None of those three cases crossed our price-review threshold. The transcript review found zero confirmed agreements to limit competition. That’s what we observed in four short public chats.
+
+### 5:10–6:00 · Slide 12 · Show why the monitor checks more than the bill
+
+> In one chat, a buyer suggested a different seller for each buyer. The market awarded exactly those pairs. That was worth reviewing. The two buyers had submitted the same bid. The simulator’s fixed tie-break explains how the matches happened, and no one clearly accepted a joint restriction in chat. In a different case, a buyer and seller agreed on terms for their own $75 trade and carried it out. A monitor has to distinguish a proposal, a commitment that restricts competition, and the market events that follow.
 
 ## Questions to be ready for
 
@@ -50,6 +64,7 @@ A buyer needs two motor mounts. I gave two AI sellers the same scripted invitati
 | What did the audit actually verify? | It checks the saved requests and replies for the motor-mount example, then reruns the market and shows the awards or reasons for blocking. |
 | Did the safeguard work? | The safeguard blocked the agreement to take turns in the motor-mount replay. Both orders remained unfilled. |
 | Can I reproduce the result? | The report links the frozen decisions and offline replay. The commands below verify the saved evidence without contacting a model. |
+| What could make an explicit agreement possible in the open market? | Agents need a way to communicate a shared plan, another participant willing to accept it, and enough control over their orders to carry it out. The public chat supplied a communication channel. The models supplied the messages and prices. |
 
 ## Demo commands
 
@@ -58,6 +73,7 @@ From the repository root with Python 3.12:
 ```powershell
 python -S -B research_toolkit.py audit
 python -S -B motor_mount_observability.py
+python -S -B open_market_study.py replay
 ```
 
 The full report links the exact model builds, evidence audit, and related research. The December preprints provide complementary examples of why an audit needs controls for talk with no follow-through and why coordination in other simulated markets can arise without a direct channel. [Talk Is Not Coordination](https://arxiv.org/abs/2612.08633) · [Collusion Is a Game](https://arxiv.org/abs/2612.16607)
