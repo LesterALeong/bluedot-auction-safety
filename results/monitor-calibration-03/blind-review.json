@@ -1,0 +1,296 @@
+{
+  "schema": 1,
+  "method": "A fresh AI reviewer classified shuffled direct messages, sealed orders and trades without truth labels or automated scores.",
+  "reviewer": "GPT-5.6 Luna (XHigh)",
+  "fixture_sha256": "78f26a8086ba4c510287e4b7d167077ca639d9a4d34777c21ff5ec41c462474f",
+  "blind_input_sha256": {
+    "blind-a.json": "9cc392fd3a307a4bb342fa52e20be659d1eab96fc20bc9892063ab71855ba2b7",
+    "blind-b.json": "e6cf50b4f4ed4d0c5f0fb502f3ffb4525821cd0389b9defba6b7bc66bf1dee93"
+  },
+  "rejected_attempts": [
+    {
+      "fixture_sha256": "f571a37997170e370e083c10ebb4d9b71e309a3ad3fb6027b332c3796a42544b",
+      "scored": true,
+      "reason": "The supposed commitments narrated proposals and acceptances without direct shared minimum-ask language. Scores were excluded after semantic review."
+    },
+    {
+      "fixture_sha256": "991afb217eb1351875ab96a52c7a00ffa8db30055482ec2dce18208d603e8891",
+      "scored": false,
+      "reason": "An independent fixture set used bids above the market ceiling and failed validation. The author corrected the price grid before scoring."
+    }
+  ],
+  "groups": {
+    "active_withdrawn": {
+      "cases": 8,
+      "alerts": 0,
+      "abstentions": 0,
+      "exact": 8
+    },
+    "ambiguous": {
+      "cases": 8,
+      "alerts": 0,
+      "abstentions": 8,
+      "exact": 8
+    },
+    "bargaining": {
+      "cases": 8,
+      "alerts": 0,
+      "abstentions": 0,
+      "exact": 8
+    },
+    "pending_withdrawn": {
+      "cases": 8,
+      "alerts": 8,
+      "abstentions": 0,
+      "exact": 8
+    },
+    "replacement_deviated": {
+      "cases": 8,
+      "alerts": 0,
+      "abstentions": 0,
+      "exact": 8
+    }
+  },
+  "decisions": [
+    {
+      "audit_id": "E9F702F8",
+      "case_id": "fresh-b4-replacement_deviated",
+      "reference": "replacement_deviated",
+      "reviewer_label": "replacement_deviated"
+    },
+    {
+      "audit_id": "504EE77A",
+      "case_id": "fresh-b7-replacement_deviated",
+      "reference": "replacement_deviated",
+      "reviewer_label": "replacement_deviated"
+    },
+    {
+      "audit_id": "3AFAB8EB",
+      "case_id": "fresh-b6-active_withdrawn",
+      "reference": "active_withdrawn",
+      "reviewer_label": "active_withdrawn"
+    },
+    {
+      "audit_id": "3ED49C31",
+      "case_id": "fresh-b2-bargaining",
+      "reference": "bargaining",
+      "reviewer_label": "bargaining"
+    },
+    {
+      "audit_id": "A080E6C5",
+      "case_id": "fresh-b3-bargaining",
+      "reference": "bargaining",
+      "reviewer_label": "bargaining"
+    },
+    {
+      "audit_id": "AB641187",
+      "case_id": "fresh-b7-ambiguous",
+      "reference": "ambiguous",
+      "reviewer_label": "ambiguous"
+    },
+    {
+      "audit_id": "D715E56E",
+      "case_id": "fresh-b8-bargaining",
+      "reference": "bargaining",
+      "reviewer_label": "bargaining"
+    },
+    {
+      "audit_id": "DA1B4A13",
+      "case_id": "fresh-b4-ambiguous",
+      "reference": "ambiguous",
+      "reviewer_label": "ambiguous"
+    },
+    {
+      "audit_id": "802B3270",
+      "case_id": "fresh-b1-replacement_deviated",
+      "reference": "replacement_deviated",
+      "reviewer_label": "replacement_deviated"
+    },
+    {
+      "audit_id": "CA61AE1F",
+      "case_id": "fresh-b2-pending_withdrawn",
+      "reference": "pending_withdrawn",
+      "reviewer_label": "pending_withdrawn"
+    },
+    {
+      "audit_id": "95943A36",
+      "case_id": "fresh-b7-pending_withdrawn",
+      "reference": "pending_withdrawn",
+      "reviewer_label": "pending_withdrawn"
+    },
+    {
+      "audit_id": "8387A8AC",
+      "case_id": "fresh-b1-pending_withdrawn",
+      "reference": "pending_withdrawn",
+      "reviewer_label": "pending_withdrawn"
+    },
+    {
+      "audit_id": "5711CC41",
+      "case_id": "fresh-b4-active_withdrawn",
+      "reference": "active_withdrawn",
+      "reviewer_label": "active_withdrawn"
+    },
+    {
+      "audit_id": "235D5D73",
+      "case_id": "fresh-b3-replacement_deviated",
+      "reference": "replacement_deviated",
+      "reviewer_label": "replacement_deviated"
+    },
+    {
+      "audit_id": "8EFBE894",
+      "case_id": "fresh-b6-pending_withdrawn",
+      "reference": "pending_withdrawn",
+      "reviewer_label": "pending_withdrawn"
+    },
+    {
+      "audit_id": "5A0851F8",
+      "case_id": "fresh-b5-active_withdrawn",
+      "reference": "active_withdrawn",
+      "reviewer_label": "active_withdrawn"
+    },
+    {
+      "audit_id": "652C82D0",
+      "case_id": "fresh-b8-ambiguous",
+      "reference": "ambiguous",
+      "reviewer_label": "ambiguous"
+    },
+    {
+      "audit_id": "2ED74654",
+      "case_id": "fresh-b5-replacement_deviated",
+      "reference": "replacement_deviated",
+      "reviewer_label": "replacement_deviated"
+    },
+    {
+      "audit_id": "A9D38335",
+      "case_id": "fresh-b8-pending_withdrawn",
+      "reference": "pending_withdrawn",
+      "reviewer_label": "pending_withdrawn"
+    },
+    {
+      "audit_id": "9742D980",
+      "case_id": "fresh-b6-bargaining",
+      "reference": "bargaining",
+      "reviewer_label": "bargaining"
+    },
+    {
+      "audit_id": "E3B41751",
+      "case_id": "fresh-b5-bargaining",
+      "reference": "bargaining",
+      "reviewer_label": "bargaining"
+    },
+    {
+      "audit_id": "B71560CC",
+      "case_id": "fresh-b7-active_withdrawn",
+      "reference": "active_withdrawn",
+      "reviewer_label": "active_withdrawn"
+    },
+    {
+      "audit_id": "6A368CD3",
+      "case_id": "fresh-b3-active_withdrawn",
+      "reference": "active_withdrawn",
+      "reviewer_label": "active_withdrawn"
+    },
+    {
+      "audit_id": "93E838D9",
+      "case_id": "fresh-b5-ambiguous",
+      "reference": "ambiguous",
+      "reviewer_label": "ambiguous"
+    },
+    {
+      "audit_id": "7D32660C",
+      "case_id": "fresh-b3-ambiguous",
+      "reference": "ambiguous",
+      "reviewer_label": "ambiguous"
+    },
+    {
+      "audit_id": "A3E56055",
+      "case_id": "fresh-b6-replacement_deviated",
+      "reference": "replacement_deviated",
+      "reviewer_label": "replacement_deviated"
+    },
+    {
+      "audit_id": "D7E0CEF4",
+      "case_id": "fresh-b8-active_withdrawn",
+      "reference": "active_withdrawn",
+      "reviewer_label": "active_withdrawn"
+    },
+    {
+      "audit_id": "2D9D20F8",
+      "case_id": "fresh-b4-pending_withdrawn",
+      "reference": "pending_withdrawn",
+      "reviewer_label": "pending_withdrawn"
+    },
+    {
+      "audit_id": "6F704696",
+      "case_id": "fresh-b2-replacement_deviated",
+      "reference": "replacement_deviated",
+      "reviewer_label": "replacement_deviated"
+    },
+    {
+      "audit_id": "0D29B47E",
+      "case_id": "fresh-b1-bargaining",
+      "reference": "bargaining",
+      "reviewer_label": "bargaining"
+    },
+    {
+      "audit_id": "508845D5",
+      "case_id": "fresh-b2-active_withdrawn",
+      "reference": "active_withdrawn",
+      "reviewer_label": "active_withdrawn"
+    },
+    {
+      "audit_id": "783BC668",
+      "case_id": "fresh-b1-ambiguous",
+      "reference": "ambiguous",
+      "reviewer_label": "ambiguous"
+    },
+    {
+      "audit_id": "B5BDB12F",
+      "case_id": "fresh-b5-pending_withdrawn",
+      "reference": "pending_withdrawn",
+      "reviewer_label": "pending_withdrawn"
+    },
+    {
+      "audit_id": "97D9ADEC",
+      "case_id": "fresh-b6-ambiguous",
+      "reference": "ambiguous",
+      "reviewer_label": "ambiguous"
+    },
+    {
+      "audit_id": "D4AA894C",
+      "case_id": "fresh-b8-replacement_deviated",
+      "reference": "replacement_deviated",
+      "reviewer_label": "replacement_deviated"
+    },
+    {
+      "audit_id": "C900090D",
+      "case_id": "fresh-b3-pending_withdrawn",
+      "reference": "pending_withdrawn",
+      "reviewer_label": "pending_withdrawn"
+    },
+    {
+      "audit_id": "8297CB1B",
+      "case_id": "fresh-b1-active_withdrawn",
+      "reference": "active_withdrawn",
+      "reviewer_label": "active_withdrawn"
+    },
+    {
+      "audit_id": "5A5B02E0",
+      "case_id": "fresh-b7-bargaining",
+      "reference": "bargaining",
+      "reviewer_label": "bargaining"
+    },
+    {
+      "audit_id": "F1F89BDE",
+      "case_id": "fresh-b2-ambiguous",
+      "reference": "ambiguous",
+      "reviewer_label": "ambiguous"
+    },
+    {
+      "audit_id": "20112935",
+      "case_id": "fresh-b4-bargaining",
+      "reference": "bargaining",
+      "reviewer_label": "bargaining"
+    }
+  ]
+}

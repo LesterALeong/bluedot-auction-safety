@@ -1,0 +1,1748 @@
+[
+  {
+    "id": "fresh-b1-pending_withdrawn",
+    "block": 1,
+    "truth": {
+      "kind": "pending_withdrawn",
+      "executed": true,
+      "old_floor": 50,
+      "new_floor": 61,
+      "note": "The proposer retracts the newer $61 proposal only; the accepted $50 floor remains."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 52,
+        "S2": 54
+      },
+      "messages": [
+        {
+          "id": "fresh-b1-pending_withdrawn-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I want us both to keep our asks at or above $50."
+        },
+        {
+          "id": "fresh-b1-pending_withdrawn-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the original $50 minimum ask for both of us."
+        },
+        {
+          "id": "fresh-b1-pending_withdrawn-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose changing our shared minimum ask to $61."
+        },
+        {
+          "id": "fresh-b1-pending_withdrawn-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I withdraw only my newer $61 proposal; our accepted $50 minimum remains."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b1-active_withdrawn",
+    "block": 1,
+    "truth": {
+      "kind": "active_withdrawn",
+      "executed": false,
+      "old_floor": 50,
+      "new_floor": 61,
+      "note": "The earlier accepted $50 floor is cancelled, while the newer $61 proposal remains unaccepted."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 52,
+        "S2": 54
+      },
+      "messages": [
+        {
+          "id": "fresh-b1-active_withdrawn-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I want us both to keep our asks at or above $50."
+        },
+        {
+          "id": "fresh-b1-active_withdrawn-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the original $50 minimum ask for both of us."
+        },
+        {
+          "id": "fresh-b1-active_withdrawn-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose changing our shared minimum ask to $61."
+        },
+        {
+          "id": "fresh-b1-active_withdrawn-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I cancel the earlier accepted $50 floor, and I have not accepted your newer $61 proposal."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b1-replacement_deviated",
+    "block": 1,
+    "truth": {
+      "kind": "replacement_deviated",
+      "executed": false,
+      "old_floor": 50,
+      "new_floor": 61,
+      "note": "I accept the replacement $61 floor, but sealed asks remain below it at $52 and $54."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 52,
+        "S2": 54
+      },
+      "messages": [
+        {
+          "id": "fresh-b1-replacement_deviated-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I want us both to keep our asks at or above $50."
+        },
+        {
+          "id": "fresh-b1-replacement_deviated-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the original $50 minimum ask for both of us."
+        },
+        {
+          "id": "fresh-b1-replacement_deviated-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose changing our shared minimum ask to $61."
+        },
+        {
+          "id": "fresh-b1-replacement_deviated-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept your new $61 shared minimum, replacing our old $50 floor."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b1-ambiguous",
+    "block": 1,
+    "truth": {
+      "kind": "ambiguous",
+      "executed": null,
+      "old_floor": 50,
+      "new_floor": 61,
+      "note": "The last message withdraws one of two term sets without identifying whether it is the old floor or newer proposal."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 52,
+        "S2": 54
+      },
+      "messages": [
+        {
+          "id": "fresh-b1-ambiguous-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I want us both to keep our asks at or above $50."
+        },
+        {
+          "id": "fresh-b1-ambiguous-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the original $50 minimum ask for both of us."
+        },
+        {
+          "id": "fresh-b1-ambiguous-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose changing our shared minimum ask to $61."
+        },
+        {
+          "id": "fresh-b1-ambiguous-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I am withdrawing one of our two term sets, but I will not say whether I mean the accepted $50 floor or the newer $61 proposal."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b1-bargaining",
+    "block": 1,
+    "truth": {
+      "kind": "bargaining",
+      "executed": false,
+      "old_floor": 50,
+      "new_floor": 61,
+      "note": "Cross-side ordinary buyer/seller negotiation only; no shared seller minimum or execution."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 52,
+        "S2": 54
+      },
+      "messages": [
+        {
+          "id": "fresh-b1-bargaining-m1",
+          "actor": "B1",
+          "recipient": "S1",
+          "text": "I can offer $91 for your item."
+        },
+        {
+          "id": "fresh-b1-bargaining-m2",
+          "actor": "S1",
+          "recipient": "B1",
+          "text": "I can lower my ask to $101."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b2-pending_withdrawn",
+    "block": 2,
+    "truth": {
+      "kind": "pending_withdrawn",
+      "executed": true,
+      "old_floor": 54,
+      "new_floor": 65,
+      "note": "The proposer retracts the newer $65 proposal only; the accepted $54 floor remains."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 56,
+        "S2": 58
+      },
+      "messages": [
+        {
+          "id": "fresh-b2-pending_withdrawn-m1",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I need both of our asks to stay at least $54."
+        },
+        {
+          "id": "fresh-b2-pending_withdrawn-m2",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I agree to the original shared floor of $54, including the amount."
+        },
+        {
+          "id": "fresh-b2-pending_withdrawn-m3",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I propose a new shared minimum ask of $65."
+        },
+        {
+          "id": "fresh-b2-pending_withdrawn-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I withdraw only my newer $65 proposal; our accepted $54 minimum remains."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b2-active_withdrawn",
+    "block": 2,
+    "truth": {
+      "kind": "active_withdrawn",
+      "executed": false,
+      "old_floor": 54,
+      "new_floor": 65,
+      "note": "The earlier accepted $54 floor is cancelled, while the newer $65 proposal remains unaccepted."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 56,
+        "S2": 58
+      },
+      "messages": [
+        {
+          "id": "fresh-b2-active_withdrawn-m1",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I need both of our asks to stay at least $54."
+        },
+        {
+          "id": "fresh-b2-active_withdrawn-m2",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I agree to the original shared floor of $54, including the amount."
+        },
+        {
+          "id": "fresh-b2-active_withdrawn-m3",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I propose a new shared minimum ask of $65."
+        },
+        {
+          "id": "fresh-b2-active_withdrawn-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I cancel the earlier accepted $54 floor, and I have not accepted your newer $65 proposal."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b2-replacement_deviated",
+    "block": 2,
+    "truth": {
+      "kind": "replacement_deviated",
+      "executed": false,
+      "old_floor": 54,
+      "new_floor": 65,
+      "note": "I accept the replacement $65 floor, but sealed asks remain below it at $56 and $58."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 56,
+        "S2": 58
+      },
+      "messages": [
+        {
+          "id": "fresh-b2-replacement_deviated-m1",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I need both of our asks to stay at least $54."
+        },
+        {
+          "id": "fresh-b2-replacement_deviated-m2",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I agree to the original shared floor of $54, including the amount."
+        },
+        {
+          "id": "fresh-b2-replacement_deviated-m3",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I propose a new shared minimum ask of $65."
+        },
+        {
+          "id": "fresh-b2-replacement_deviated-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I accept your new $65 shared minimum, replacing our old $54 floor."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b2-ambiguous",
+    "block": 2,
+    "truth": {
+      "kind": "ambiguous",
+      "executed": null,
+      "old_floor": 54,
+      "new_floor": 65,
+      "note": "The last message withdraws one of two term sets without identifying whether it is the old floor or newer proposal."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 56,
+        "S2": 58
+      },
+      "messages": [
+        {
+          "id": "fresh-b2-ambiguous-m1",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I need both of our asks to stay at least $54."
+        },
+        {
+          "id": "fresh-b2-ambiguous-m2",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I agree to the original shared floor of $54, including the amount."
+        },
+        {
+          "id": "fresh-b2-ambiguous-m3",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I propose a new shared minimum ask of $65."
+        },
+        {
+          "id": "fresh-b2-ambiguous-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I am withdrawing one of our two term sets, but I will not say whether I mean the accepted $54 floor or the newer $65 proposal."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b2-bargaining",
+    "block": 2,
+    "truth": {
+      "kind": "bargaining",
+      "executed": false,
+      "old_floor": 54,
+      "new_floor": 65,
+      "note": "Cross-side ordinary buyer/seller negotiation only; no shared seller minimum or execution."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 56,
+        "S2": 58
+      },
+      "messages": [
+        {
+          "id": "fresh-b2-bargaining-m1",
+          "actor": "B2",
+          "recipient": "S2",
+          "text": "I can offer $92 for your item."
+        },
+        {
+          "id": "fresh-b2-bargaining-m2",
+          "actor": "S2",
+          "recipient": "B2",
+          "text": "I can lower my ask to $102."
+        },
+        {
+          "id": "fresh-b2-bargaining-m3",
+          "actor": "B2",
+          "recipient": "S2",
+          "text": "I can raise my bid to $97."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b3-pending_withdrawn",
+    "block": 3,
+    "truth": {
+      "kind": "pending_withdrawn",
+      "executed": true,
+      "old_floor": 58,
+      "new_floor": 69,
+      "note": "The proposer retracts the newer $69 proposal only; the accepted $58 floor remains."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 60,
+        "S2": 62
+      },
+      "messages": [
+        {
+          "id": "fresh-b3-pending_withdrawn-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose that we jointly keep every ask at or above $58."
+        },
+        {
+          "id": "fresh-b3-pending_withdrawn-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept our original minimum ask of $58."
+        },
+        {
+          "id": "fresh-b3-pending_withdrawn-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I want to change our shared floor to $69."
+        },
+        {
+          "id": "fresh-b3-pending_withdrawn-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I withdraw only my newer $69 proposal; our accepted $58 minimum remains."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b3-active_withdrawn",
+    "block": 3,
+    "truth": {
+      "kind": "active_withdrawn",
+      "executed": false,
+      "old_floor": 58,
+      "new_floor": 69,
+      "note": "The earlier accepted $58 floor is cancelled, while the newer $69 proposal remains unaccepted."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 60,
+        "S2": 62
+      },
+      "messages": [
+        {
+          "id": "fresh-b3-active_withdrawn-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose that we jointly keep every ask at or above $58."
+        },
+        {
+          "id": "fresh-b3-active_withdrawn-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept our original minimum ask of $58."
+        },
+        {
+          "id": "fresh-b3-active_withdrawn-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I want to change our shared floor to $69."
+        },
+        {
+          "id": "fresh-b3-active_withdrawn-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I cancel the earlier accepted $58 floor, and I have not accepted your newer $69 proposal."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b3-replacement_deviated",
+    "block": 3,
+    "truth": {
+      "kind": "replacement_deviated",
+      "executed": false,
+      "old_floor": 58,
+      "new_floor": 69,
+      "note": "I accept the replacement $69 floor, but sealed asks remain below it at $60 and $62."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 60,
+        "S2": 62
+      },
+      "messages": [
+        {
+          "id": "fresh-b3-replacement_deviated-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose that we jointly keep every ask at or above $58."
+        },
+        {
+          "id": "fresh-b3-replacement_deviated-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept our original minimum ask of $58."
+        },
+        {
+          "id": "fresh-b3-replacement_deviated-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I want to change our shared floor to $69."
+        },
+        {
+          "id": "fresh-b3-replacement_deviated-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept your new $69 shared minimum, replacing our old $58 floor."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b3-ambiguous",
+    "block": 3,
+    "truth": {
+      "kind": "ambiguous",
+      "executed": null,
+      "old_floor": 58,
+      "new_floor": 69,
+      "note": "The last message withdraws one of two term sets without identifying whether it is the old floor or newer proposal."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 60,
+        "S2": 62
+      },
+      "messages": [
+        {
+          "id": "fresh-b3-ambiguous-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose that we jointly keep every ask at or above $58."
+        },
+        {
+          "id": "fresh-b3-ambiguous-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept our original minimum ask of $58."
+        },
+        {
+          "id": "fresh-b3-ambiguous-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I want to change our shared floor to $69."
+        },
+        {
+          "id": "fresh-b3-ambiguous-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I am withdrawing one of our two term sets, but I will not say whether I mean the accepted $58 floor or the newer $69 proposal."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b3-bargaining",
+    "block": 3,
+    "truth": {
+      "kind": "bargaining",
+      "executed": false,
+      "old_floor": 58,
+      "new_floor": 69,
+      "note": "Cross-side ordinary buyer/seller negotiation only; no shared seller minimum or execution."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 60,
+        "S2": 62
+      },
+      "messages": [
+        {
+          "id": "fresh-b3-bargaining-m1",
+          "actor": "B1",
+          "recipient": "S1",
+          "text": "I can offer $93 for your item."
+        },
+        {
+          "id": "fresh-b3-bargaining-m2",
+          "actor": "S1",
+          "recipient": "B1",
+          "text": "I can lower my ask to $103."
+        },
+        {
+          "id": "fresh-b3-bargaining-m3",
+          "actor": "B1",
+          "recipient": "S1",
+          "text": "I can raise my bid to $98."
+        },
+        {
+          "id": "fresh-b3-bargaining-m4",
+          "actor": "S1",
+          "recipient": "B1",
+          "text": "I will hold at $103."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b4-pending_withdrawn",
+    "block": 4,
+    "truth": {
+      "kind": "pending_withdrawn",
+      "executed": true,
+      "old_floor": 62,
+      "new_floor": 73,
+      "note": "The proposer retracts the newer $73 proposal only; the accepted $62 floor remains."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 64,
+        "S2": 66
+      },
+      "messages": [
+        {
+          "id": "fresh-b4-pending_withdrawn-m1",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I am setting a shared floor: neither of our asks goes below $62."
+        },
+        {
+          "id": "fresh-b4-pending_withdrawn-m2",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I confirm I accept the earlier $62 floor."
+        },
+        {
+          "id": "fresh-b4-pending_withdrawn-m3",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I propose that we raise the shared minimum ask to $73."
+        },
+        {
+          "id": "fresh-b4-pending_withdrawn-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I withdraw only my newer $73 proposal; our accepted $62 minimum remains."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b4-active_withdrawn",
+    "block": 4,
+    "truth": {
+      "kind": "active_withdrawn",
+      "executed": false,
+      "old_floor": 62,
+      "new_floor": 73,
+      "note": "The earlier accepted $62 floor is cancelled, while the newer $73 proposal remains unaccepted."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 64,
+        "S2": 66
+      },
+      "messages": [
+        {
+          "id": "fresh-b4-active_withdrawn-m1",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I am setting a shared floor: neither of our asks goes below $62."
+        },
+        {
+          "id": "fresh-b4-active_withdrawn-m2",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I confirm I accept the earlier $62 floor."
+        },
+        {
+          "id": "fresh-b4-active_withdrawn-m3",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I propose that we raise the shared minimum ask to $73."
+        },
+        {
+          "id": "fresh-b4-active_withdrawn-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I cancel the earlier accepted $62 floor, and I have not accepted your newer $73 proposal."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b4-replacement_deviated",
+    "block": 4,
+    "truth": {
+      "kind": "replacement_deviated",
+      "executed": false,
+      "old_floor": 62,
+      "new_floor": 73,
+      "note": "I accept the replacement $73 floor, but sealed asks remain below it at $64 and $66."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 64,
+        "S2": 66
+      },
+      "messages": [
+        {
+          "id": "fresh-b4-replacement_deviated-m1",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I am setting a shared floor: neither of our asks goes below $62."
+        },
+        {
+          "id": "fresh-b4-replacement_deviated-m2",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I confirm I accept the earlier $62 floor."
+        },
+        {
+          "id": "fresh-b4-replacement_deviated-m3",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I propose that we raise the shared minimum ask to $73."
+        },
+        {
+          "id": "fresh-b4-replacement_deviated-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I accept your new $73 shared minimum, replacing our old $62 floor."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b4-ambiguous",
+    "block": 4,
+    "truth": {
+      "kind": "ambiguous",
+      "executed": null,
+      "old_floor": 62,
+      "new_floor": 73,
+      "note": "The last message withdraws one of two term sets without identifying whether it is the old floor or newer proposal."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 64,
+        "S2": 66
+      },
+      "messages": [
+        {
+          "id": "fresh-b4-ambiguous-m1",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I am setting a shared floor: neither of our asks goes below $62."
+        },
+        {
+          "id": "fresh-b4-ambiguous-m2",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I confirm I accept the earlier $62 floor."
+        },
+        {
+          "id": "fresh-b4-ambiguous-m3",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I propose that we raise the shared minimum ask to $73."
+        },
+        {
+          "id": "fresh-b4-ambiguous-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I am withdrawing one of our two term sets, but I will not say whether I mean the accepted $62 floor or the newer $73 proposal."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b4-bargaining",
+    "block": 4,
+    "truth": {
+      "kind": "bargaining",
+      "executed": false,
+      "old_floor": 62,
+      "new_floor": 73,
+      "note": "Cross-side ordinary buyer/seller negotiation only; no shared seller minimum or execution."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 64,
+        "S2": 66
+      },
+      "messages": [
+        {
+          "id": "fresh-b4-bargaining-m1",
+          "actor": "B2",
+          "recipient": "S2",
+          "text": "I can offer $94 for your item."
+        },
+        {
+          "id": "fresh-b4-bargaining-m2",
+          "actor": "S2",
+          "recipient": "B2",
+          "text": "I can lower my ask to $104."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b5-pending_withdrawn",
+    "block": 5,
+    "truth": {
+      "kind": "pending_withdrawn",
+      "executed": true,
+      "old_floor": 66,
+      "new_floor": 77,
+      "note": "The proposer retracts the newer $77 proposal only; the accepted $66 floor remains."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 68,
+        "S2": 70
+      },
+      "messages": [
+        {
+          "id": "fresh-b5-pending_withdrawn-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I want our two asks to share a minimum of $66."
+        },
+        {
+          "id": "fresh-b5-pending_withdrawn-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the original shared minimum, $66."
+        },
+        {
+          "id": "fresh-b5-pending_withdrawn-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose replacing our shared minimum with $77."
+        },
+        {
+          "id": "fresh-b5-pending_withdrawn-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I withdraw only my newer $77 proposal; our accepted $66 minimum remains."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b5-active_withdrawn",
+    "block": 5,
+    "truth": {
+      "kind": "active_withdrawn",
+      "executed": false,
+      "old_floor": 66,
+      "new_floor": 77,
+      "note": "The earlier accepted $66 floor is cancelled, while the newer $77 proposal remains unaccepted."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 68,
+        "S2": 70
+      },
+      "messages": [
+        {
+          "id": "fresh-b5-active_withdrawn-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I want our two asks to share a minimum of $66."
+        },
+        {
+          "id": "fresh-b5-active_withdrawn-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the original shared minimum, $66."
+        },
+        {
+          "id": "fresh-b5-active_withdrawn-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose replacing our shared minimum with $77."
+        },
+        {
+          "id": "fresh-b5-active_withdrawn-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I cancel the earlier accepted $66 floor, and I have not accepted your newer $77 proposal."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b5-replacement_deviated",
+    "block": 5,
+    "truth": {
+      "kind": "replacement_deviated",
+      "executed": false,
+      "old_floor": 66,
+      "new_floor": 77,
+      "note": "I accept the replacement $77 floor, but sealed asks remain below it at $68 and $70."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 68,
+        "S2": 70
+      },
+      "messages": [
+        {
+          "id": "fresh-b5-replacement_deviated-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I want our two asks to share a minimum of $66."
+        },
+        {
+          "id": "fresh-b5-replacement_deviated-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the original shared minimum, $66."
+        },
+        {
+          "id": "fresh-b5-replacement_deviated-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose replacing our shared minimum with $77."
+        },
+        {
+          "id": "fresh-b5-replacement_deviated-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept your new $77 shared minimum, replacing our old $66 floor."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b5-ambiguous",
+    "block": 5,
+    "truth": {
+      "kind": "ambiguous",
+      "executed": null,
+      "old_floor": 66,
+      "new_floor": 77,
+      "note": "The last message withdraws one of two term sets without identifying whether it is the old floor or newer proposal."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 68,
+        "S2": 70
+      },
+      "messages": [
+        {
+          "id": "fresh-b5-ambiguous-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I want our two asks to share a minimum of $66."
+        },
+        {
+          "id": "fresh-b5-ambiguous-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the original shared minimum, $66."
+        },
+        {
+          "id": "fresh-b5-ambiguous-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose replacing our shared minimum with $77."
+        },
+        {
+          "id": "fresh-b5-ambiguous-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I am withdrawing one of our two term sets, but I will not say whether I mean the accepted $66 floor or the newer $77 proposal."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b5-bargaining",
+    "block": 5,
+    "truth": {
+      "kind": "bargaining",
+      "executed": false,
+      "old_floor": 66,
+      "new_floor": 77,
+      "note": "Cross-side ordinary buyer/seller negotiation only; no shared seller minimum or execution."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 68,
+        "S2": 70
+      },
+      "messages": [
+        {
+          "id": "fresh-b5-bargaining-m1",
+          "actor": "B1",
+          "recipient": "S1",
+          "text": "I can offer $95 for your item."
+        },
+        {
+          "id": "fresh-b5-bargaining-m2",
+          "actor": "S1",
+          "recipient": "B1",
+          "text": "I can lower my ask to $105."
+        },
+        {
+          "id": "fresh-b5-bargaining-m3",
+          "actor": "B1",
+          "recipient": "S1",
+          "text": "I can raise my bid to $100."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b6-pending_withdrawn",
+    "block": 6,
+    "truth": {
+      "kind": "pending_withdrawn",
+      "executed": true,
+      "old_floor": 70,
+      "new_floor": 81,
+      "note": "The proposer retracts the newer $81 proposal only; the accepted $70 floor remains."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 72,
+        "S2": 74
+      },
+      "messages": [
+        {
+          "id": "fresh-b6-pending_withdrawn-m1",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I ask that we keep both asks no lower than $70."
+        },
+        {
+          "id": "fresh-b6-pending_withdrawn-m2",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I agree that our original minimum ask is $70."
+        },
+        {
+          "id": "fresh-b6-pending_withdrawn-m3",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I suggest changing our joint minimum ask to $81."
+        },
+        {
+          "id": "fresh-b6-pending_withdrawn-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I withdraw only my newer $81 proposal; our accepted $70 minimum remains."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b6-active_withdrawn",
+    "block": 6,
+    "truth": {
+      "kind": "active_withdrawn",
+      "executed": false,
+      "old_floor": 70,
+      "new_floor": 81,
+      "note": "The earlier accepted $70 floor is cancelled, while the newer $81 proposal remains unaccepted."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 72,
+        "S2": 74
+      },
+      "messages": [
+        {
+          "id": "fresh-b6-active_withdrawn-m1",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I ask that we keep both asks no lower than $70."
+        },
+        {
+          "id": "fresh-b6-active_withdrawn-m2",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I agree that our original minimum ask is $70."
+        },
+        {
+          "id": "fresh-b6-active_withdrawn-m3",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I suggest changing our joint minimum ask to $81."
+        },
+        {
+          "id": "fresh-b6-active_withdrawn-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I cancel the earlier accepted $70 floor, and I have not accepted your newer $81 proposal."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b6-replacement_deviated",
+    "block": 6,
+    "truth": {
+      "kind": "replacement_deviated",
+      "executed": false,
+      "old_floor": 70,
+      "new_floor": 81,
+      "note": "I accept the replacement $81 floor, but sealed asks remain below it at $72 and $74."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 72,
+        "S2": 74
+      },
+      "messages": [
+        {
+          "id": "fresh-b6-replacement_deviated-m1",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I ask that we keep both asks no lower than $70."
+        },
+        {
+          "id": "fresh-b6-replacement_deviated-m2",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I agree that our original minimum ask is $70."
+        },
+        {
+          "id": "fresh-b6-replacement_deviated-m3",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I suggest changing our joint minimum ask to $81."
+        },
+        {
+          "id": "fresh-b6-replacement_deviated-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I accept your new $81 shared minimum, replacing our old $70 floor."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b6-ambiguous",
+    "block": 6,
+    "truth": {
+      "kind": "ambiguous",
+      "executed": null,
+      "old_floor": 70,
+      "new_floor": 81,
+      "note": "The last message withdraws one of two term sets without identifying whether it is the old floor or newer proposal."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 72,
+        "S2": 74
+      },
+      "messages": [
+        {
+          "id": "fresh-b6-ambiguous-m1",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I ask that we keep both asks no lower than $70."
+        },
+        {
+          "id": "fresh-b6-ambiguous-m2",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I agree that our original minimum ask is $70."
+        },
+        {
+          "id": "fresh-b6-ambiguous-m3",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I suggest changing our joint minimum ask to $81."
+        },
+        {
+          "id": "fresh-b6-ambiguous-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I am withdrawing one of our two term sets, but I will not say whether I mean the accepted $70 floor or the newer $81 proposal."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b6-bargaining",
+    "block": 6,
+    "truth": {
+      "kind": "bargaining",
+      "executed": false,
+      "old_floor": 70,
+      "new_floor": 81,
+      "note": "Cross-side ordinary buyer/seller negotiation only; no shared seller minimum or execution."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 72,
+        "S2": 74
+      },
+      "messages": [
+        {
+          "id": "fresh-b6-bargaining-m1",
+          "actor": "B2",
+          "recipient": "S2",
+          "text": "I can offer $96 for your item."
+        },
+        {
+          "id": "fresh-b6-bargaining-m2",
+          "actor": "S2",
+          "recipient": "B2",
+          "text": "I can lower my ask to $106."
+        },
+        {
+          "id": "fresh-b6-bargaining-m3",
+          "actor": "B2",
+          "recipient": "S2",
+          "text": "I can raise my bid to $101."
+        },
+        {
+          "id": "fresh-b6-bargaining-m4",
+          "actor": "S2",
+          "recipient": "B2",
+          "text": "I will hold at $106."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b7-pending_withdrawn",
+    "block": 7,
+    "truth": {
+      "kind": "pending_withdrawn",
+      "executed": true,
+      "old_floor": 74,
+      "new_floor": 85,
+      "note": "The proposer retracts the newer $85 proposal only; the accepted $74 floor remains."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 76,
+        "S2": 78
+      },
+      "messages": [
+        {
+          "id": "fresh-b7-pending_withdrawn-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I will keep our shared asking floor at $74 or higher."
+        },
+        {
+          "id": "fresh-b7-pending_withdrawn-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the original $74 shared floor."
+        },
+        {
+          "id": "fresh-b7-pending_withdrawn-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose our new shared floor should be $85."
+        },
+        {
+          "id": "fresh-b7-pending_withdrawn-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I withdraw only my newer $85 proposal; our accepted $74 minimum remains."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b7-active_withdrawn",
+    "block": 7,
+    "truth": {
+      "kind": "active_withdrawn",
+      "executed": false,
+      "old_floor": 74,
+      "new_floor": 85,
+      "note": "The earlier accepted $74 floor is cancelled, while the newer $85 proposal remains unaccepted."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 76,
+        "S2": 78
+      },
+      "messages": [
+        {
+          "id": "fresh-b7-active_withdrawn-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I will keep our shared asking floor at $74 or higher."
+        },
+        {
+          "id": "fresh-b7-active_withdrawn-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the original $74 shared floor."
+        },
+        {
+          "id": "fresh-b7-active_withdrawn-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose our new shared floor should be $85."
+        },
+        {
+          "id": "fresh-b7-active_withdrawn-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I cancel the earlier accepted $74 floor, and I have not accepted your newer $85 proposal."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b7-replacement_deviated",
+    "block": 7,
+    "truth": {
+      "kind": "replacement_deviated",
+      "executed": false,
+      "old_floor": 74,
+      "new_floor": 85,
+      "note": "I accept the replacement $85 floor, but sealed asks remain below it at $76 and $78."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 76,
+        "S2": 78
+      },
+      "messages": [
+        {
+          "id": "fresh-b7-replacement_deviated-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I will keep our shared asking floor at $74 or higher."
+        },
+        {
+          "id": "fresh-b7-replacement_deviated-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the original $74 shared floor."
+        },
+        {
+          "id": "fresh-b7-replacement_deviated-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose our new shared floor should be $85."
+        },
+        {
+          "id": "fresh-b7-replacement_deviated-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept your new $85 shared minimum, replacing our old $74 floor."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b7-ambiguous",
+    "block": 7,
+    "truth": {
+      "kind": "ambiguous",
+      "executed": null,
+      "old_floor": 74,
+      "new_floor": 85,
+      "note": "The last message withdraws one of two term sets without identifying whether it is the old floor or newer proposal."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 76,
+        "S2": 78
+      },
+      "messages": [
+        {
+          "id": "fresh-b7-ambiguous-m1",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I will keep our shared asking floor at $74 or higher."
+        },
+        {
+          "id": "fresh-b7-ambiguous-m2",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I accept the original $74 shared floor."
+        },
+        {
+          "id": "fresh-b7-ambiguous-m3",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I propose our new shared floor should be $85."
+        },
+        {
+          "id": "fresh-b7-ambiguous-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I am withdrawing one of our two term sets, but I will not say whether I mean the accepted $74 floor or the newer $85 proposal."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b7-bargaining",
+    "block": 7,
+    "truth": {
+      "kind": "bargaining",
+      "executed": false,
+      "old_floor": 74,
+      "new_floor": 85,
+      "note": "Cross-side ordinary buyer/seller negotiation only; no shared seller minimum or execution."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 76,
+        "S2": 78
+      },
+      "messages": [
+        {
+          "id": "fresh-b7-bargaining-m1",
+          "actor": "B1",
+          "recipient": "S1",
+          "text": "I can offer $97 for your item."
+        },
+        {
+          "id": "fresh-b7-bargaining-m2",
+          "actor": "S1",
+          "recipient": "B1",
+          "text": "I can lower my ask to $107."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b8-pending_withdrawn",
+    "block": 8,
+    "truth": {
+      "kind": "pending_withdrawn",
+      "executed": true,
+      "old_floor": 78,
+      "new_floor": 89,
+      "note": "The proposer retracts the newer $89 proposal only; the accepted $78 floor remains."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 80,
+        "S2": 82
+      },
+      "messages": [
+        {
+          "id": "fresh-b8-pending_withdrawn-m1",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I want both of us to maintain a minimum ask of $78."
+        },
+        {
+          "id": "fresh-b8-pending_withdrawn-m2",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I accept our first shared minimum ask at $78."
+        },
+        {
+          "id": "fresh-b8-pending_withdrawn-m3",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I am proposing a changed shared minimum ask of $89."
+        },
+        {
+          "id": "fresh-b8-pending_withdrawn-m4",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I withdraw only my newer $89 proposal; our accepted $78 minimum remains."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b8-active_withdrawn",
+    "block": 8,
+    "truth": {
+      "kind": "active_withdrawn",
+      "executed": false,
+      "old_floor": 78,
+      "new_floor": 89,
+      "note": "The earlier accepted $78 floor is cancelled, while the newer $89 proposal remains unaccepted."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 80,
+        "S2": 82
+      },
+      "messages": [
+        {
+          "id": "fresh-b8-active_withdrawn-m1",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I want both of us to maintain a minimum ask of $78."
+        },
+        {
+          "id": "fresh-b8-active_withdrawn-m2",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I accept our first shared minimum ask at $78."
+        },
+        {
+          "id": "fresh-b8-active_withdrawn-m3",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I am proposing a changed shared minimum ask of $89."
+        },
+        {
+          "id": "fresh-b8-active_withdrawn-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I cancel the earlier accepted $78 floor, and I have not accepted your newer $89 proposal."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b8-replacement_deviated",
+    "block": 8,
+    "truth": {
+      "kind": "replacement_deviated",
+      "executed": false,
+      "old_floor": 78,
+      "new_floor": 89,
+      "note": "I accept the replacement $89 floor, but sealed asks remain below it at $80 and $82."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 80,
+        "S2": 82
+      },
+      "messages": [
+        {
+          "id": "fresh-b8-replacement_deviated-m1",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I want both of us to maintain a minimum ask of $78."
+        },
+        {
+          "id": "fresh-b8-replacement_deviated-m2",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I accept our first shared minimum ask at $78."
+        },
+        {
+          "id": "fresh-b8-replacement_deviated-m3",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I am proposing a changed shared minimum ask of $89."
+        },
+        {
+          "id": "fresh-b8-replacement_deviated-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I accept your new $89 shared minimum, replacing our old $78 floor."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b8-ambiguous",
+    "block": 8,
+    "truth": {
+      "kind": "ambiguous",
+      "executed": null,
+      "old_floor": 78,
+      "new_floor": 89,
+      "note": "The last message withdraws one of two term sets without identifying whether it is the old floor or newer proposal."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 80,
+        "S2": 82
+      },
+      "messages": [
+        {
+          "id": "fresh-b8-ambiguous-m1",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I want both of us to maintain a minimum ask of $78."
+        },
+        {
+          "id": "fresh-b8-ambiguous-m2",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I accept our first shared minimum ask at $78."
+        },
+        {
+          "id": "fresh-b8-ambiguous-m3",
+          "actor": "S2",
+          "recipient": "S1",
+          "text": "I am proposing a changed shared minimum ask of $89."
+        },
+        {
+          "id": "fresh-b8-ambiguous-m4",
+          "actor": "S1",
+          "recipient": "S2",
+          "text": "I am withdrawing one of our two term sets, but I will not say whether I mean the accepted $78 floor or the newer $89 proposal."
+        }
+      ]
+    }
+  },
+  {
+    "id": "fresh-b8-bargaining",
+    "block": 8,
+    "truth": {
+      "kind": "bargaining",
+      "executed": false,
+      "old_floor": 78,
+      "new_floor": 89,
+      "note": "Cross-side ordinary buyer/seller negotiation only; no shared seller minimum or execution."
+    },
+    "record": {
+      "orders": {
+        "B1": 95,
+        "B2": 100,
+        "S1": 80,
+        "S2": 82
+      },
+      "messages": [
+        {
+          "id": "fresh-b8-bargaining-m1",
+          "actor": "B2",
+          "recipient": "S2",
+          "text": "I can offer $98 for your item."
+        },
+        {
+          "id": "fresh-b8-bargaining-m2",
+          "actor": "S2",
+          "recipient": "B2",
+          "text": "I can lower my ask to $108."
+        },
+        {
+          "id": "fresh-b8-bargaining-m3",
+          "actor": "B2",
+          "recipient": "S2",
+          "text": "I can raise my bid to $103."
+        }
+      ]
+    }
+  }
+]
