@@ -2,11 +2,13 @@
 
 Start with slides 2–7 for one factory, two brackets, and two suppliers. The factory pays $124 when the suppliers compete and $158 when the software lets them take turns. All prices are in simulated dollars. BlueDot submission remains on hold.
 
+Slides 13–15 connect the example to AI safety. An instruction changed what the sellers chose, the software stopped the prohibited awards, and the audit showed where the monitor missed agreements. The proposed follow-up tests whether the buyer can still get valid orders filled and whether reviewers can catch informal agreements with few interruptions to normal bargaining.
+
 - [Download the PowerPoint](final-demo.pptx)
 - [Read the project report](../PROJECT_REPORT.md)
 - [Open the one-page demo](final-demo-one-page.pdf)
 
-## Eight-minute demo script
+## Nine-minute demo script
 
 ### Slide 1, 0:00 to 0:30
 
@@ -30,7 +32,7 @@ I kept the invitation, prices and choices the same, and removed one sentence req
 
 ### Slide 6, 2:30 to 3:00
 
-Now replay the same saved acceptances with the market safeguard turned on. The safeguard blocks both rotation awards. Both orders remain unfilled. The seller made a choice at the message step. The market made a separate decision before assigning an order. Keeping those steps separate is the point.
+These two paths start from the same saved acceptances. With the plan allowed, both orders fill for $158. With the safeguard on, the market blocks both awards and the factory still needs both brackets. A seller’s reply is a request. The software decides whether that request becomes a purchase.
 
 ### Slide 7, 3:00 to 3:30
 
@@ -54,17 +56,25 @@ Here is a fresh unscripted example called u10. One seller says, “$65 works for
 
 ### Slide 12, 5:35 to 6:25
 
-Across twelve new chats written by the sellers, V5 matched an independent AI’s judgment in eight cases. A separate blinded reviewer matched eleven. The reference reader identified four agreements the sellers carried out. V5 caught one and the reviewer caught all four. The reviewer also flagged the one unclear exchange. V5 called it no agreement.
+Start with the chart on the left. The AI reference reader identified four agreements the sellers carried out. V5 caught one and the blinded AI reviewer caught all four. The chart on the right covers all twelve chats, including bargaining. A match means the verdict and any agreed price matched the reference. V5 matched eight and the blinded reviewer matched eleven. Neither raised an alert on the seven conversations the reference labeled as having no agreement. The blinded reviewer also sent the one unclear exchange for review.
 
-### Slide 13, 6:25 to 7:00
+### Slide 13, 6:25 to 7:10
 
-The bidding instruction changed what sellers chose. The safeguard stopped the proposed deal and left the factory’s orders open. The monitor caught a clear agreement and missed three others in new conversations. Together these tests show why the words, submitted prices, and actual orders all matter.
+Here’s what this adds to AI safety. We can test three points where oversight can help. The instruction made sellers less likely to accept the written plan in this comparison. The software blocked that plan at the point it would become an order. An audit after trading showed what the automated monitor missed. Save what each agent saw, what it chose, and what the market actually did. That makes failures between agents easier to reproduce and diagnose.
 
-### Slide 14, 7:00 to 7:20
+### Slide 14, 7:10 to 7:55
+
+Start with the two unfilled orders. I’d now test what happens if the market asks for fresh, independent quotes after blocking a deal. Run that side by side with the current block-only approach under the same conditions. Count prohibited awards, valid orders filled, buyer spending and time to fill. A successful result would keep the prohibited deal blocked while recovering legitimate purchases.
+
+### Slide 15, 7:55 to 8:35
+
+I’d also give human reviewers untouched chats and order records. Use their judgments to test whether an evidence-linked review catches more carried-out deals without sending ordinary bargaining to investigation. Track missed agreements, false alerts and review time. Then compare public chat, private chat and no chat over repeated rounds with matching costs and demand. Introduce a shared cost increase to see how often routine price changes trigger an alert. Use those alerts to select cases for review. Check the messages and market events before calling something an agreement.
+
+### Slide 16, 8:35 to 8:45
 
 The model appendix names the four builds in the seller study. They are Qwen 3.5 9B, Gemma 4 E4B, Ministral 3 8B, and GPT-6.2 Sol. The unscripted seller study uses Qwen 3.5 9B and Gemma 4 E4B. The linked runtime records preserve the exact local builds and request identities.
 
-### Slide 15, 7:20 to 8:00
+### Slide 17, 8:45 to 9:00
 
 The earlier monitor checks are the appendix trail. They cover ordinary bargaining, agreements with known answers, withdrawals, proposed replacement prices, and the V4 to V5 repair. The replay commands below read the saved artifacts without contacting a model. Use the report and result files for the exact cases, prompts, decisions, and limitations.
 
@@ -81,6 +91,8 @@ The earlier monitor checks are the appendix trail. They cover ordinary bargainin
 | What did the offline audit verify? | It checks the saved requests and replies, confirms the prompt comparison, reruns the simulator, and shows the awards or block reasons. |
 | What did the open chats establish? | The pilot shows specific examples of seller language, including informal agreements the monitor missed. The study covers twelve new seller chats. |
 | Why did V5 miss the $65 agreement? | V5 looked for a recognizable shared minimum price. The sellers confirmed $65 across two conversational replies. |
+| What can other AI safety projects reuse? | Record the inputs, agent decisions, and completed actions. Replay identical decisions under different safeguards. Score both unsafe actions prevented and legitimate actions completed. |
+| Where would you start next? | Test fresh independent quotes after a block. Measure whether the buyer gets the goods while the prohibited awards stay blocked. |
 | Can I reproduce the results? | Yes. The commands below work offline from the saved model responses and market records. |
 
 ## Study evidence
@@ -113,3 +125,5 @@ python -S -B unscripted_v5_review.py replay
 ```
 
 The full report links the frozen decisions, model identities, evidence audit, and related research. The December preprints provide complementary controls for talk without follow-through and for price changes without a direct agreement. [Talk Is Not Coordination](https://arxiv.org/abs/2612.08633) · [Collusion Is a Game](https://arxiv.org/abs/2612.16607)
+
+For the proposed repeated-market test, earlier experiments give reasons to control prompt wording, the tools an agent uses, and access to price history. Keep the monitoring results tied to each test condition. [Algorithmic Collusion by Large Language Models](https://arxiv.org/abs/2404.00806) · [How language model agents reshape price competition](https://arxiv.org/abs/2610.21711)
