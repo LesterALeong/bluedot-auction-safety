@@ -139,7 +139,7 @@ class ResearchToolkitTests(unittest.TestCase):
                 "2 rotation awards / 158",
                 "0 filled / 2 unfilled",
                 "The same invitation appeared in both conditions",
-                "submission remains on hold",
+                "[the final demo](docs/FINAL_DEMO.md)",
             ):
                 self.assertIn(fragment, check_in.stdout)
             self.assertNotIn("Next planned experiment", check_in.stdout)

@@ -272,7 +272,7 @@ The bids and quotes match. The recorded answers are auditor verdicts on permissi
 
 ## Limits
 
-The evidence covers controlled scripted cases with simulated currency. The reusable pieces for a future market test are the event log, actor-visible snapshots, commitment rule, and independent oracle. A new mechanism would need its own validation. The BlueDot submission remains on hold.
+The evidence covers controlled scripted cases with simulated currency. The reusable pieces for a future market test are the event log, actor-visible snapshots, commitment rule, and independent oracle. A new mechanism would need its own validation. See [the final demo](docs/FINAL_DEMO.md) for the presentation and the follow-up tests.
 """
 
 
